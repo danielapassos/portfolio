@@ -18,7 +18,7 @@ const fields = [
   ['printed', 'Data de impressão', 'Print date', '24/11/2020'],
 ] as const
 
-export function BrazilianFront({ edition }: { edition: Exclude<CardEdition, 'ltu'> }) {
+export function BrazilianFront({ edition }: { edition: Extract<CardEdition, 'rg' | 'cin'> }) {
   return (
     <span className={`${styles.paper} ${styles[edition]} ${ink.variable}`} lang="pt-BR" aria-hidden="true">
       <span className={styles.heading}>República Federativa do Brasil</span>

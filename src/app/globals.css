@@ -132,6 +132,8 @@ button:disabled { cursor: default; }
 }
 .section-header h2 { font-size: 17px; letter-spacing: -.037em; line-height: 1.4; font-weight: 560; }
 .site-footer { display: flex; align-items: center; gap: 24px; border-top: 1px solid var(--rule); padding: 30px 0 44px; font-size: 13px; }
+.site-footer:has(.footer-source) { flex-wrap: wrap; row-gap: 0; }
+.footer-source { width: 100%; text-align: right; padding-right: 6px; }
 .site-footer .wordmark { margin-right: auto; }
 .site-footer .small-link { min-height: 38px; justify-content: center; }
 .site-footer .small-link[aria-label] { min-width: 30px; }

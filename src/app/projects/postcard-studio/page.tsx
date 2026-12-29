@@ -4,7 +4,7 @@ import { SiteHeader } from '@/components/site-header'
 import { PostcardStudio } from '@/components/postcards/postcard-studio'
 
 const hand = localFont({ src: '../../fonts/OoohBaby.woff2', variable: '--hand', adjustFontFallback: false })
-const description = 'Make a postcard with Dani’s collection of travel stamps. Write a note and save it to send to a friend.'
+const description = 'Make a postcard with Dani’s collection of travel stamps, club badges and vintage coasters. Write a note and save it to send to a friend.'
 const url = '/projects/postcard-studio'
 
 export const metadata: Metadata = {

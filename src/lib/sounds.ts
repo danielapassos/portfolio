@@ -1,15 +1,15 @@
 // Milliseconds between strikes. A sweep over the dock or the stamps
 // should sound like individual detents, even with a high polling rate mouse.
 const interval = {
-  tick: 75, flip: 220, stamp: 105, snow: 1600,
-  foil: 360, hover: 75, press: 95, jump: 1200, cut: 500, peel: 130,
+  foil: 360, flip: 220, stamp: 105, snow: 1600, tick: 75,
+  hover: 75, press: 95, jump: 1200, cut: 500, peel: 130,
 }
 type Cue = keyof typeof interval
 type Motion = 'glide' | 'print'
 type Clip = Cue | Motion
 const all: Clip[] = [...(Object.keys(interval) as Cue[]), 'glide', 'print']
-const first: Clip[] = ['foil', 'flip', 'stamp', 'snow', 'tick', 'peel']
 const last = new Map<Cue, number>()
+let latest: Cue | undefined
 const clips = new Map<Clip, Promise<AudioBuffer | undefined>>()
 const loops = new Map<Motion, {
   source: AudioBufferSourceNode
@@ -52,21 +52,23 @@ function leadIn(name: keyof typeof samples, buffer: AudioBuffer) {
   return buffer.duration > samples[name] / 48000 + .01 ? 1105 / 48000 : 0
 }
 
-// Decode ahead of the first card flip, without opening an output device.
-// A saved mute skips even these small downloads.
-export function prepareSounds(decoder?: BaseAudioContext) {
-  if (typeof AudioContext === 'undefined') return
-  const names = decoder ? all : first
-  if (clips.size >= names.length) return
-  if (!decoder) {
-    try { decoder = new OfflineAudioContext(1, 1, 44100) } catch { return }
-  }
-  for (const name of names) {
+// The whole bank is small. Decode the landing, hover and scroll effects
+// on the same clock so the first visit to any section is audible.
+function prepareSounds(audio: AudioContext) {
+  for (const name of all) {
     if (clips.has(name)) continue
-    clips.set(name, fetch('/sounds/' + name + '.mp3')
-      .then(response => response.arrayBuffer())
-      .then(bytes => decoder.decodeAudioData(bytes))
-      .catch(() => undefined))
+    const loading = fetch('/sounds/' + name + '.mp3')
+      .then(response => {
+        if (!response.ok) throw new Error('Could not load ' + name)
+        return response.arrayBuffer()
+      })
+      .then(bytes => audio.decodeAudioData(bytes))
+      .catch(() => {
+        // A transient network error can retry on the next interaction.
+        if (clips.get(name) === loading) clips.delete(name)
+        return undefined
+      })
+    clips.set(name, loading)
   }
 }
 
@@ -82,7 +84,7 @@ export function wakeSounds(event: Event) {
     const pointer = event as PointerEvent
     if (!pointer.isPrimary || pointer.button !== 0) return
     if (pointer.pointerType !== 'mouse' && event.type === 'pointerdown') {
-      if (!context) firstTouch = {}
+      if (context?.state !== 'running' || touchSession()?.type === 'auto') firstTouch = {}
       return
     }
   }
@@ -92,10 +94,21 @@ export function wakeSounds(event: Event) {
   if (cue) playSound(cue)
 }
 
+// Try the real output on load and return. A browser can leave resume()
+// pending until activation. Never queue scroll effects behind that promise.
+export function syncSoundOutput() {
+  if (document.hidden) stopOutput()
+  else openOutput(false)
+}
+
 export function enableSounds() {
+  openOutput(true)
+}
+
+function openOutput(activated: boolean) {
   if (typeof AudioContext === 'undefined' || document.hidden) return
   // Set the route within the gesture, before creating or resuming audio.
-  const session = touchSession()
+  const session = activated ? touchSession() : undefined
   try {
     if (session?.type === 'auto') {
       session.type = 'playback'
@@ -109,9 +122,15 @@ export function enableSounds() {
       releasePlayback()
       return
     }
-    prepareSounds(context)
   }
-  if (context.state !== 'running') resuming = context.resume().catch(() => {})
+  if (clips.size !== all.length) prepareSounds(context)
+  if (context.state !== 'running') {
+    const pending = context.resume().catch(() => {})
+    if (activated) {
+      resuming = pending
+      void pending.then(() => { if (resuming === pending) resuming = undefined })
+    }
+  }
 }
 
 function stopOutput() {
@@ -119,19 +138,28 @@ function stopOutput() {
   context = undefined
   resuming = undefined
   firstTouch = undefined
+  latest = undefined
   last.clear()
   loops.clear()
   releasePlayback()
 }
 
-export function pauseHiddenPlayback() {
-  // Keep decoded clips for the next tap, but give other apps the output.
-  if (document.hidden && playback) stopOutput()
-}
-
 export function disableSounds() {
   stopOutput()
   clips.clear()
+}
+
+// A cold load may take longer to decode than a hover lasts. Wait for
+// the file, but never replay the entrance on a later tap or offscreen.
+export async function playCardEntrance(card: HTMLElement) {
+  const audio = context
+  if (!audio || document.hidden) return
+  const started = performance.now()
+  const foil = await clips.get('foil')
+  if (!foil || audio !== context || audio.state !== 'running' || document.hidden) return
+  if (firstTouch || last.size || performance.now() - started > 1500 || !card.isConnected) return
+  const rect = card.getBoundingClientRect()
+  if (rect.top >= 0 && rect.bottom <= window.innerHeight) playSound('foil')
 }
 
 export function playSound(cue: Cue | 'unmute', rate = 1) {
@@ -140,25 +168,24 @@ export function playSound(cue: Cue | 'unmute', rate = 1) {
     firstTouch.cue = name
     return
   }
-  // Some browsers allow a real hover before the first click. A saved
-  // mute leaves the bank empty. Never try to unlock sound on scroll.
-  const hover = name === 'foil' || name === 'hover' || name === 'jump'
-  if (hover && !context && clips.size && !document.hidden && !touchSession()) {
-    enableSounds()
-  }
   const audio = context
   if (!audio || document.hidden) return
+  const waking = audio.state !== 'running'
+  if (waking && !resuming) return
   const now = performance.now()
   if (now - (last.get(name) ?? -Infinity) < interval[name]) return
   last.set(name, now)
+  latest = name
   // Align the snap with the edge-on moment of the 740ms card turn.
   const delay = name === 'flip' && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 170 : 0
   void Promise.all([clips.get(name), resuming]).then(([buffer]) => {
     if (!buffer || audio !== context || audio.state !== 'running' || document.hidden) return
     const remaining = now + delay - performance.now()
-    // Re-enabling sound starts a fresh download. Allow the confirmation
-    // to arrive late only while no newer effect has played.
-    const grace = cue === 'unmute' && last.size === 1 ? 1500 : 300
+    // WebKit can take a moment to open the output on a first tap.
+    // Give only the latest action extra time, never an old scroll cue.
+    const direct = name === 'foil' || name === 'flip' || name === 'peel' || name === 'press' || name === 'stamp'
+    const canCatchUp = latest === name && (cue === 'unmute' || (waking && direct))
+    const grace = canCatchUp ? 2500 : 300
     if (last.get(name) !== now || remaining < -grace) return
     const voice = audio.createBufferSource()
     voice.buffer = buffer

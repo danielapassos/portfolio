@@ -4,8 +4,11 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { PointerEvent } from 'react'
 import { ArrowDown, RefreshCw } from 'lucide-react'
 import { track } from '@/lib/analytics'
-import { playSound } from '@/lib/sounds'
+import { playCardEntrance, playSound } from '@/lib/sounds'
 import { IdFront } from './id-front'
+import { CardOptions } from './card-options'
+import type { Collection } from '@/lib/stamp-collection'
+import { StampPicker } from '../stamp-picker'
 import { VisaPage } from './visa-page'
 import { useStickerKit } from './sticker-kit'
 import { Powder, type Brush } from './powder'
@@ -13,6 +16,7 @@ import { Snowfall } from './snowfall'
 import styles from './passport.module.css'
 
 export function Passport({ snow }: { snow: boolean }) {
+  const [collection, setCollection] = useState<Collection>('Travel')
   const [reverse, setReverse] = useState(false)
   const [cleared, setCleared] = useState(false)
   const surface = useRef<HTMLButtonElement>(null)
@@ -23,6 +27,14 @@ export function Passport({ snow }: { snow: boolean }) {
   const clearHint = useCallback(() => setCleared(true), [])
 
   useEffect(() => { if (!snow) setCleared(false) }, [snow])
+
+  useEffect(() => {
+    if (location.hash && location.hash !== '#id') return
+    const frame = requestAnimationFrame(() => {
+      if (surface.current) void playCardEntrance(surface.current)
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [])
 
   useEffect(() => {
     function followHash() {
@@ -78,6 +90,7 @@ export function Passport({ snow }: { snow: boolean }) {
     <section id="visas" className={styles.stage} aria-label="Dani’s ID" data-editing={open}>
       {snow && <Snowfall />}
       <div ref={holder} className={styles.holder}>
+        {!open && !reverse && <CardOptions />}
         <button type="button" className={styles.flipIcon} aria-label="Flip ID"
           aria-pressed={reverse} onClick={() => {
             if (open) close(false)
@@ -124,7 +137,7 @@ export function Passport({ snow }: { snow: boolean }) {
                 {snow && <Powder kind="card" onClear={clearHint} ref={layer} />}
               </span>
               <span className={[styles.face, styles.back].join(' ')} aria-hidden={!reverse}>
-                <VisaPage visible={reverse} />
+                <VisaPage key={collection} visible={reverse} collection={collection} />
                 <span className={styles.gloss}/>
               </span>
             </span>
@@ -132,12 +145,12 @@ export function Passport({ snow }: { snow: boolean }) {
         </div>
         <span id="card-content" className="sr-only" aria-live="polite">
           {reverse
-            ? 'Visas. Use the arrow keys to explore the passport stamps and Escape to close the enlargement.'
+            ? collection + ' stamps. Use the arrow keys to explore and Escape to close the enlargement.'
             : <IdFront description />}
         </span>
         {floating}
         <div className={styles.controls}>
-          {open ? editor : !reverse && toggle}
+          {open ? editor : reverse ? <StampPicker value={collection} onChange={setCollection} /> : toggle}
         </div>
         {snow && !reverse && !cleared && !open && (
           <span className={styles.hint} aria-hidden="true">

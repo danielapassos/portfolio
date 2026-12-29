@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1554" height="915" viewBox="0 0 518 305" fill="none">
+  <defs>
+    <linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="0" y1="166" x2="508" y2="284">
+      <stop stop-color="#6a9fc7"/>
+      <stop offset=".13" stop-color="#8586c7"/>
+      <stop offset=".24" stop-color="#5db6c8"/>
+      <stop offset=".34" stop-color="#76c3bc"/>
+      <stop offset=".43" stop-color="#c7b3a0"/>
+      <stop offset=".52" stop-color="#968ed1"/>
+      <stop offset=".7" stop-color="#608ebd"/>
+      <stop offset=".84" stop-color="#4cb7b9"/>
+      <stop offset=".93" stop-color="#acabd3"/>
+      <stop offset="1" stop-color="#707fb9"/>
+    </linearGradient>
+    <linearGradient id="mist" x1="0" y1=".4" x2="1" y2=".7">
+      <stop stop-color="#ad94bf"/>
+      <stop offset=".3" stop-color="#60abcc"/>
+      <stop offset=".68" stop-color="#6dc1b7"/>
+      <stop offset="1" stop-color="#8e92dc"/>
+    </linearGradient>
+    <linearGradient id="gilt" gradientUnits="userSpaceOnUse" x1="-40" y1="-18" x2="36" y2="30">
+      <stop stop-color="#6a96bd"/>
+      <stop offset=".28" stop-color="#64bdbb"/>
+      <stop offset=".45" stop-color="#d1b275"/>
+      <stop offset=".65" stop-color="#9b81c3"/>
+      <stop offset="1" stop-color="#5488b5"/>
+    </linearGradient>
+    <!-- The two banks of lines share the same curves, with a slight
+         horizontal shift on each pass to weave the edges together. -->
+    <path id="tide" d="M-100 182 C-22 75 13 269 101 256 S178 249 244 277 S354 272 398 245 S486 267 565 86"/>
+    <path id="curl" d="M-90 169 C25 181 17 33 121 45 S201 -43 310 -116"/>
+    <g id="pass">
+      <use xlink:href="#tide" stroke="url(#ink)"/>
+      <use xlink:href="#curl" stroke="url(#mist)"/>
+    </g>
+    <g id="four">
+      <use xlink:href="#pass"/>
+      <use xlink:href="#pass" x="-2" y="3.8"/>
+      <use xlink:href="#pass" x="-4" y="7.6"/>
+      <use xlink:href="#pass" x="-6" y="11.4"/>
+    </g>
+    <g id="band">
+      <use xlink:href="#four"/>
+      <use xlink:href="#four" x="-8" y="15.2"/>
+      <use xlink:href="#four" x="-16" y="30.4"/>
+      <use xlink:href="#four" x="-24" y="45.6"/>
+      <use xlink:href="#four" x="-32" y="60.8"/>
+    </g>
+    <g id="rays">
+      <ellipse id="ray" cy="-29.6" rx="6.2" ry="10.4"/>
+      <use xlink:href="#ray" transform="rotate(10)"/>
+      <use xlink:href="#ray" transform="rotate(20)"/>
+      <use xlink:href="#ray" transform="rotate(30)"/>
+      <use xlink:href="#ray" transform="rotate(40)"/>
+      <use xlink:href="#ray" transform="rotate(50)"/>
+    </g>
+  </defs>
+  <g stroke-width=".92" opacity=".78">
+    <use xlink:href="#band"/>
+    <use xlink:href="#band" transform="translate(0 286) scale(1 -1)" opacity=".38"/>
+  </g>
+  <g transform="translate(453 62)" stroke="url(#gilt)" stroke-width=".91">
+    <circle r="45"/>
+    <circle r="42.6" stroke-dasharray="1 2.05" stroke-width="1.7"/>
+    <use xlink:href="#rays"/>
+    <use xlink:href="#rays" transform="rotate(60)"/>
+    <use xlink:href="#rays" transform="rotate(120)"/>
+    <use xlink:href="#rays" transform="rotate(180)"/>
+    <use xlink:href="#rays" transform="rotate(240)"/>
+    <use xlink:href="#rays" transform="rotate(300)"/>
+    <circle r="18.2" fill="#f1f5f7"/>
+    <circle r="18.2" fill="url(#gilt)" fill-opacity=".56"/>
+  </g>
+</svg>

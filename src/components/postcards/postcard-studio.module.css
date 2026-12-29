@@ -216,3 +216,10 @@
   .heading button svg, .reset svg { display: none; }
   .controls button { min-width: 29px; }
 }
+.tray { margin-top: 22px; }
+.collection { align-items: center; }
+.collection > span { font-size: 14px; color: var(--muted); }
+@media (max-width: 680px) {
+  .collection[data-count='6'] { column-gap: 9%; }
+  .collection[data-count='6'] .sample { width: 23%; }
+}

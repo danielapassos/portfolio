@@ -1,4 +1,4 @@
-import countries from '@/content/countries.json'
+import { albums, findStamp } from '@/lib/stamp-collection'
 
 // Coordinates are in the stationery's native pixels, independent of screen size.
 export const width = 1683
@@ -18,10 +18,12 @@ export const initial: Card = {
 }
 
 const first = ['AT', 'CL', 'CA', 'FR', 'EC', 'PT', 'FI']
-export const tray = [...first, ...countries.map(c => c.code).filter(code => !first.includes(code))]
-const regions = new Intl.DisplayNames('en', { type: 'region' })
-export const country = (code: string) => regions.of(code) ?? code
-export const wide = (code: string) => countries.some(c => c.code === code && c.shape === 'wide')
+export const trays = {
+  Travel: [...first, ...albums.Travel.map(c => c.code).filter(code => !first.includes(code))],
+  Clubs: albums.Clubs.map(c => c.code),
+  Vintage: albums.Vintage.map(c => c.code),
+}
+export const wide = (code: string) => findStamp(code)?.shape === 'wide'
 export const ratio = (code: string) => wide(code) ? 1.45 : 1
 export const radians = (angle: number) => angle * Math.PI / 180
 
@@ -33,7 +35,7 @@ export function fit(stamp: Stamp): Stamp {
   const angle = radians(stamp.angle)
   const cos = Math.abs(Math.cos(angle))
   const sin = Math.abs(Math.sin(angle))
-  const round = countries.some(c => c.code === stamp.code && c.shape === 'round')
+  const round = findStamp(stamp.code)?.shape === 'round'
   const h = size / ratio(stamp.code)
   const dx = round ? size / 2 : (size * cos + h * sin) / 2
   const dy = round ? size / 2 : (size * sin + h * cos) / 2

@@ -1,0 +1,106 @@
+[
+  {
+    "group": "Developers",
+    "collection": "Clubs",
+    "shape": "round",
+    "items": {
+      "1t-token-club": "1T Token Club",
+      "merged": "Merged",
+      "code-review": "Code Review",
+      "localhost-3000": "Localhost 3000",
+      "open-source": "Open Source",
+      "ship-it": "Ship It"
+    }
+  },
+  {
+    "group": "Wine country",
+    "collection": "Clubs",
+    "shape": "round",
+    "items": {
+      "napa-valley": "Napa Valley",
+      "ridge": "Ridge",
+      "aum-cellar": "Aum Cellar",
+      "heintz-cellar": "Heintz Cellar",
+      "one-more-glass": "One More Glass",
+      "orange-wine-club": "Orange Wine Club"
+    }
+  },
+  {
+    "group": "Off the clock",
+    "collection": "Clubs",
+    "shape": "round",
+    "items": {
+      "cat-person": "Cat Person",
+      "dog-person": "Dog Person",
+      "powder-day": "Powder Day",
+      "coffee-club": "Coffee Club",
+      "frequent-flyer": "Frequent Flyer",
+      "trail-club": "Trail Club"
+    }
+  },
+  {
+    "group": "Cities",
+    "collection": "Clubs",
+    "shape": "round",
+    "items": {
+      "rio": "Rio",
+      "san-francisco": "San Francisco",
+      "new-york": "New York",
+      "vilnius": "Vilnius",
+      "tokyo": "Tokyo",
+      "lisboa": "Lisboa"
+    }
+  },
+  {
+    "group": "Bottle caps",
+    "collection": "Vintage",
+    "shape": "round",
+    "items": {
+      "write-more-code": "Write More Code",
+      "main-branch": "Main Branch",
+      "shortage-of-sleep": "Shortage of Sleep",
+      "full-stack": "Full Stack",
+      "weekend-builder": "Weekend Builder",
+      "review-my-pr": "Review My PR"
+    }
+  },
+  {
+    "group": "Coasters",
+    "collection": "Vintage",
+    "shape": "square",
+    "items": {
+      "one-more-commit": "One More Commit",
+      "happy-hour": "Happy Hour",
+      "this-bugs-for-you": "This Bug’s for You",
+      "off-duty": "Off Duty",
+      "push-to-prod": "Push to Prod",
+      "works-on-my-machine": "Works on My Machine"
+    }
+  },
+  {
+    "group": "Developer dairy",
+    "collection": "Vintage",
+    "shape": "round",
+    "items": {
+      "fresh-builds": "Fresh Builds",
+      "farm-to-table-sql": "Farm to Table SQL",
+      "heavy-cache": "Heavy Cache",
+      "hot-fix": "Hot Fix",
+      "dark-mode": "Dark Mode",
+      "zero-bugs": "Zero Bugs"
+    }
+  },
+  {
+    "group": "After hours",
+    "collection": "Vintage",
+    "shape": "round",
+    "items": {
+      "night-owl": "Night Owl",
+      "book-club": "Book Club",
+      "cafezinho": "Cafezinho",
+      "plant-parent": "Plant Parent",
+      "gone-surfing": "Gone Surfing",
+      "vinyl-social-club": "Vinyl Social Club"
+    }
+  }
+]

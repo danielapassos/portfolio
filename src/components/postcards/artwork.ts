@@ -1,4 +1,4 @@
-import countries from '@/content/countries.json'
+import { findStamp, type Postmark } from '@/lib/stamp-collection'
 import { type Card, height, radians, ratio, width } from './card'
 
 type Context = CanvasRenderingContext2D
@@ -19,7 +19,7 @@ async function load(src: string) {
 
 // Punch the edges out of each paper shape once. The tray, movable stamps and
 // PNG all use the very same cutouts from the passport's full-resolution plates.
-function cutout(sheet: HTMLImageElement, mark: typeof countries[number]) {
+function cutout(sheet: HTMLImageElement, mark: Extract<Postmark, { crop: number[] }>) {
   const round = mark.shape === 'round'
   const w = 540
   const h = Math.round(w / ratio(mark.code))
@@ -76,13 +76,26 @@ export async function prepare(element: HTMLElement) {
     Promise.all([1, 2, 3, 4].map(i => load(`/images/passport/postmarks-${i}.avif`))),
     document.fonts.load('400 120px ' + hand).catch(() => undefined),
   ])
-  const cache = new Map<string, HTMLCanvasElement>()
-  function stamp(code: string) {
-    const mark = countries.find(c => c.code === code)!
-    if (!cache.has(code)) cache.set(code, cutout(sheets[mark.sheet - 1], mark))
-    return cache.get(code)!
+  // A placed stamp must always be ready for a synchronous PNG export. Load
+  // optional collections one tray at a time and keep placed cutouts cached.
+  const cache = new Map<string, HTMLCanvasElement | HTMLImageElement>()
+  async function preload(codes: string[]) {
+    await Promise.all(codes.map(async code => {
+      const mark = findStamp(code)
+      if (!mark || cache.has(code) || !('src' in mark)) return
+      cache.set(code, await load(mark.src))
+    }))
   }
-  return { hand, paper, stamp }
+  function stamp(code: string) {
+    const cached = cache.get(code)
+    if (cached) return cached
+    const mark = findStamp(code)
+    if (!mark || !('crop' in mark)) throw new Error('Stamp unavailable')
+    const cut = cutout(sheets[mark.sheet - 1], mark)
+    cache.set(code, cut)
+    return cut
+  }
+  return { hand, paper, stamp, preload }
 }
 
 export type Artwork = Awaited<ReturnType<typeof prepare>>

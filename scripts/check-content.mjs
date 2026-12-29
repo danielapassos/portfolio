@@ -4,13 +4,13 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { runInNewContext } from 'node:vm'
-import { cardScript } from '../src/components/passport/card-edition.ts'
+import { cardScript, cardStorage, defaultCard, editions } from '../src/components/passport/card-edition.ts'
 import { spread } from '../src/components/passport/stamp-layout.ts'
 import { cardRatio, designs, initial, position, restore, sheet } from '../src/components/passport/sticker-layout.ts'
 import { ticket } from '../src/components/receipt/ticket.ts'
 import { bend, columns, points, rows, sheetRatio, stride, stub, triangles, visibleFeed } from '../src/components/receipt/ribbon.ts'
 import { canMeasure, cleanEvent, linkDetails } from '../src/lib/analytics.ts'
-import { disableSounds, enableSounds, pauseHiddenPlayback, playSound, soundPreference, wakeSounds } from '../src/lib/sounds.ts'
+import { disableSounds, enableSounds, playSound, soundPreference, syncSoundOutput, wakeSounds } from '../src/lib/sounds.ts'
 
 const content = name => JSON.parse(readFileSync(new URL('../src/content/' + name + '.json', import.meta.url), 'utf8'))
 const originals = content('writing')
@@ -188,6 +188,72 @@ function extent(mark, axis) {
   return half * Math.abs(Math.cos(angle)) + height * Math.abs(Math.sin(angle))
 }
 
+test('A reload starts the output, skips blocked cues and retries a failed clip on the first tap', async t => {
+  const page = { hidden: false }
+  let blocked = true
+  let clock = 0
+  const played = []
+  const outputs = []
+  class Output {
+    state = 'suspended'
+    currentTime = 0
+    constructor() { outputs.push(this) }
+    async resume() {
+      if (blocked) return
+      await Promise.resolve()
+      clock += 1900
+      this.state = 'running'
+    }
+    async close() { this.state = 'closed' }
+    async decodeAudioData(bytes) { return new TextDecoder().decode(bytes) }
+    createBufferSource() {
+      return { playbackRate: {}, connect() {}, start() { played.push(this.buffer) } }
+    }
+  }
+  for (const [key, value] of Object.entries({ document: page, AudioContext: Output, performance: { now: () => clock } })) {
+    const original = Object.getOwnPropertyDescriptor(globalThis, key)
+    Object.defineProperty(globalThis, key, { value, configurable: true })
+    t.after(() => {
+      if (original) Object.defineProperty(globalThis, key, original)
+      else delete globalThis[key]
+    })
+  }
+  let attempts = 0
+  const downloads = t.mock.method(globalThis, 'fetch', async path => {
+    if (path.endsWith('/foil.mp3') && !attempts++) return new Response(null, { status: 503 })
+    return new Response(path)
+  })
+  t.after(disableSounds)
+  const settle = () => new Promise(resolve => setImmediate(resolve))
+  syncSoundOutput()
+  await settle()
+  const count = downloads.mock.callCount()
+  assert.equal(outputs[0].state, 'suspended')
+  playSound('snow')
+  blocked = false
+  wakeSounds({ type: 'keydown', isTrusted: true })
+  // Only the latest direct action survives a slow first wake.
+  playSound('press')
+  playSound('foil')
+  await settle()
+  assert.deepEqual(played, ['/sounds/foil.mp3'])
+  assert.equal(downloads.mock.callCount(), count + 1)
+  page.hidden = true
+  syncSoundOutput()
+  assert.equal(outputs[0].state, 'closed')
+  page.hidden = false
+  syncSoundOutput()
+  await settle()
+  playSound('snow')
+  await settle()
+  assert.deepEqual(played, ['/sounds/foil.mp3', '/sounds/snow.mp3'])
+  assert.equal(downloads.mock.callCount(), count + 1)
+  disableSounds()
+  playSound('stamp')
+  await settle()
+  assert.equal(played.length, 2)
+})
+
 test('Mobile sound defaults on, waits for a tap, and releases playback on mute or hide', t => {
   const session = { type: 'auto' }
   const page = { hidden: false }
@@ -225,7 +291,7 @@ test('Mobile sound defaults on, waits for a tap, and releases playback on mute o
   wakeSounds({ type: 'click', isTrusted: true })
   assert.deepEqual(routes, ['playback'])
   page.hidden = true
-  pauseHiddenPlayback()
+  syncSoundOutput()
   assert.equal(session.type, 'auto')
   enableSounds()
   assert.equal(routes.length, 1)
@@ -243,23 +309,41 @@ test('Mobile sound defaults on, waits for a tap, and releases playback on mute o
   assert.equal(soundPreference('off'), false)
 })
 
-test('Each fresh document draws one of the three ID fronts in equal thirds', () => {
+test('Shuffle mode draws one ID front in equal quarters', () => {
   for (const [draw, expected] of [
-    [0, 'ltu'], [1 / 3 - Number.EPSILON, 'ltu'],
-    [1 / 3, 'rg'], [2 / 3 - Number.EPSILON, 'rg'],
-    [2 / 3, 'cin'], [1 - Number.EPSILON, 'cin'],
+    [0, 'ltu'], [.25 - Number.EPSILON, 'ltu'],
+    [.25, 'rg'], [.5 - Number.EPSILON, 'rg'],
+    [.5, 'cin'], [.75 - Number.EPSILON, 'cin'],
+    [.75, 'classic'], [1 - Number.EPSILON, 'classic'],
   ]) {
     const dataset = { theme: 'dark' }
     let draws = 0
     const math = Object.create(Math)
     math.random = () => { draws++; return draw }
-    runInNewContext(cardScript, { document: { documentElement: { dataset } }, Math: math })
+    runInNewContext(cardScript, { document: { documentElement: { dataset } }, Math: math, localStorage: { getItem: () => 'shuffle' } })
     assert.deepEqual(dataset, { theme: 'dark', card: expected })
     assert.equal(draws, 1)
   }
-  for (const asset of ['paper.svg', 'rg.svg', 'rg-seal.svg', 'cin.svg', 'stickers/computer.webp']) {
+  for (const asset of ['paper.svg', 'tide.svg', 'rg.svg', 'rg-seal.svg', 'cin.svg', 'stickers/computer.webp']) {
     assert.ok(existsSync('public/images/passport/' + asset), asset)
   }
+})
+
+test('A pinned front wins before paint and bad or blocked storage uses the configured default', () => {
+  const apply = getItem => {
+    const dataset = {}
+    const math = Object.create(Math)
+    math.random = () => 0.5
+    runInNewContext(cardScript, { document: { documentElement: { dataset } }, Math: math, localStorage: { getItem } })
+    return dataset.card
+  }
+  for (const id of editions) {
+    assert.equal(apply(key => key === cardStorage ? id : null), id)
+  }
+  const fallback = defaultCard === 'shuffle' ? 'cin' : defaultCard
+  assert.equal(apply(() => null), fallback)
+  assert.equal(apply(() => '__proto__'), fallback)
+  assert.equal(apply(() => { throw new Error('blocked') }), fallback)
 })
 
 test('Each ID sticker has artwork and stays inside the card', () => {

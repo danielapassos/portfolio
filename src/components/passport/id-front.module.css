@@ -1,8 +1,10 @@
 /* LTU is the no-script fallback. Hide the other sheets before the browser
    fetches their backgrounds. These rules also select the spoken description. */
-.rg, .cin,
+.rg, .cin, .classic,
+:global(html[data-card="classic"]) .ltu,
 :global(html[data-card="rg"]) .ltu,
 :global(html[data-card="cin"]) .ltu { display: none; }
+:global(html[data-card="classic"]) .classic,
 :global(html[data-card="rg"]) .rg,
 :global(html[data-card="cin"]) .cin { display: inline; }
 

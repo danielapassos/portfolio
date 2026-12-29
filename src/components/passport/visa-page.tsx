@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { playSound } from '@/lib/sounds'
-import { countryName, placement, stamps, TravelStamp } from './stamps'
+import { albums, stampName, type Collection, type Postmark } from '@/lib/stamp-collection'
+import { placement, TravelStamp } from './stamps'
 import styles from './passport.module.css'
 
-function nearestInRow(index: number, direction: number) {
+function nearestInRow(stamps: Postmark[], index: number, direction: number) {
   const { sheet, x } = stamps[index]
   let nearest = index
   let distance = Infinity
@@ -19,14 +20,15 @@ function nearestInRow(index: number, direction: number) {
   return nearest
 }
 
-export function VisaPage({ visible }: { visible: boolean }) {
+export function VisaPage({ visible, collection }: { visible: boolean; collection: Collection }) {
+  const stamps = albums[collection]
   const grid = useRef<HTMLSpanElement>(null)
   const pointer = useRef('')
   const [active, setActive] = useState<number | null>(null)
   const [tabStop, setTabStop] = useState(0)
 
   const pending = useRef<{ timer: number; index: number | null; x: number; y: number }>()
-  const positions = placement(active)
+  const positions = useMemo(() => placement(stamps, active), [stamps, active])
 
   useEffect(() => {
     if (visible && active !== null) playSound('stamp', .95 + (active % 5) * .025)
@@ -79,7 +81,7 @@ export function VisaPage({ visible }: { visible: boolean }) {
     const last = stamps.length - 1
     const next: Record<string, number> = {
       ArrowRight: index + 1, ArrowLeft: index - 1,
-      ArrowDown: nearestInRow(index, 1), ArrowUp: nearestInRow(index, -1),
+      ArrowDown: nearestInRow(stamps, index, 1), ArrowUp: nearestInRow(stamps, index, -1),
       Home: 0, End: last,
     }
     if (!(event.key in next)) return
@@ -92,8 +94,8 @@ export function VisaPage({ visible }: { visible: boolean }) {
   return (
     <>
       <span className={styles.visaHeading}>
-        <span>Visas</span>
-        <span>{active !== null && countryName(stamps[active].code)}</span>
+        <span>{collection === 'Travel' ? 'Visas' : collection}</span>
+        <span>{active !== null && stampName(stamps[active].code)}</span>
       </span>
       <span ref={grid} className={styles.grid} role="toolbar" aria-label="Passport stamps"
         onBlur={event => {
@@ -117,7 +119,7 @@ export function VisaPage({ visible }: { visible: boolean }) {
         {stamps.map((mark, i) => (
           <button className={styles.travelStamp} key={mark.code} type="button" disabled={!visible}
             data-shape={mark.shape} style={positions[i]}
-            tabIndex={tabStop === i ? 0 : -1} aria-label={countryName(mark.code)} aria-pressed={active === i}
+            tabIndex={tabStop === i ? 0 : -1} aria-label={stampName(mark.code)} aria-pressed={active === i}
             onPointerDown={event => { pointer.current = event.pointerType }}
             onPointerMove={event => {
               if (event.pointerType === 'mouse') hover(i, event.clientX, event.clientY)

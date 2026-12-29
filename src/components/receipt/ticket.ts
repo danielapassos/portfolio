@@ -23,6 +23,7 @@ export function ticket(items: Reading[], now = new Date()) {
 
   return {
     order: hour + minute,
+    shortDate: day + '/' + month + '/' + year + '   SF   ' + hour + ':' + minute,
     stamp: day + ' ' + months[+month - 1] + ' ' + year + '   ' +
       two(+hour % 12 || 12) + ':' + minute + (+hour > 11 ? 'PM' : 'AM'),
     total,

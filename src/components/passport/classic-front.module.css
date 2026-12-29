@@ -1,0 +1,91 @@
+.stock {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --plate: url(/images/passport/tide.svg);
+  background: var(--plate) center / 100% 100% no-repeat;
+  mask-image: radial-gradient(ellipse 29% 43% at 24% 48%, transparent 14%, #0002 56%, black 98%);
+}
+.stock::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  mask: var(--plate) center / 100% 100% no-repeat;
+  background: linear-gradient(114deg, transparent 33%, #b9e6f46b 42%, #fffdeeec 47%, #ffe2a3cd 49%, #b0a2ffb8 52%, #428bbe77 56%, transparent 62%);
+  background-size: 220% 100%;
+  background-position: var(--band-x) center;
+  transition: background-position .34s ease-out;
+}
+
+.idHeading, .fields {
+  z-index: 1;
+  position: absolute;
+  mix-blend-mode: multiply;
+}
+.idHeading {
+  left: 43%;
+  top: 10.2%;
+  font: 500 2.52cqw/1 var(--terminal), var(--mono), monospace;
+  color: var(--label);
+  letter-spacing: .1em;
+  white-space: nowrap;
+  -webkit-text-stroke: .018cqw;
+}
+.fields {
+  display: grid;
+  top: 23.2%;
+  left: 43%;
+  width: 51.5%;
+  row-gap: 2.98cqw;
+  font-size: 3.26cqw;
+  font-weight: 550;
+  line-height: 1.075;
+  letter-spacing: -.035em;
+}
+.fields span { display: block; text-wrap: balance; }
+.fields > span:first-child > span {
+  font-size: 3.92cqw;
+  font-weight: 680;
+  letter-spacing: -.048em;
+}
+.fields small {
+  display: block;
+  color: var(--label);
+  font-size: 2.25cqw;
+  font-weight: 510;
+  letter-spacing: .115em;
+  line-height: 1.11;
+  margin-bottom: .38cqw;
+}
+.photo {
+  position: absolute;
+  width: 35.6%;
+  height: 62%;
+  left: 6.9%;
+  top: 19.5%;
+  overflow: hidden;
+  mix-blend-mode: multiply;
+  mask-image: radial-gradient(ellipse 57% 55% at 50% 47%,black 68%,transparent 98%);
+  opacity: .65;
+}
+.photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg,#485d7d,#202f43 68%,#52637b);
+  mix-blend-mode: screen;
+}
+.cutout {
+  position: absolute;
+  /* Center the embossed flower in the rosette on the 518 × 305 plate. */
+  left: calc(453 / 518 * 100%);
+  top: calc(62 / 305 * 100%);
+  color: #fffe;
+  filter: drop-shadow(0 -.21cqw .12cqw #25304499);
+  transform: translate(-50%, -50%) rotate(-12deg);
+}
+.cutout svg { width: 5cqw; height: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stock::after { display: none; }
+}

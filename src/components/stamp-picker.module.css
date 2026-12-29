@@ -1,0 +1,29 @@
+.choices {
+  width: fit-content;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-inline: auto;
+  gap: 2px;
+  background: var(--quiet);
+  border-radius: 13px;
+  padding: 3px;
+  font: 450 14px/1.25 var(--sans), sans-serif;
+  color: var(--muted);
+}
+.choices button {
+  padding: 0 clamp(10px, 3vw, 16px);
+  min-height: 36px;
+  border-radius: 10px;
+  letter-spacing: -.02em;
+}
+.choices button:hover { color: var(--ink); }
+.choices button[aria-pressed=true] {
+  color: var(--ink);
+  background: var(--raised);
+  box-shadow: 0 .5px 1px #0001, 0 1px 4px #0001;
+}
+@media (forced-colors: active) {
+  .choices button[aria-pressed=true] { border: 2px solid Highlight; }
+}

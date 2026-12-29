@@ -1,6 +1,7 @@
-import { print, rowTop, rowBottom, height, margin, width } from './print'
+import { print } from './print'
+import { designs, width, type Design } from './designs'
 import type { Reading } from './ticket'
-import { bend, columns, points, rows, sheetRatio, stride, stub, visibleFeed } from './ribbon'
+import { bend, columns, points, rows, stride, stub, visibleFeed } from './ribbon'
 import { renderer } from './renderer'
 import { track } from '@/lib/analytics'
 import { playMotion, playSound } from '@/lib/sounds'
@@ -32,11 +33,17 @@ function spring(frequency: number, damping: number) {
   }
 }
 
-export async function mountPaper(holder: HTMLElement, items: Reading[]) {
+export async function mountPaper(
+  holder: HTMLElement, items: Reading[], design: Design, photo: HTMLCanvasElement | undefined,
+  ready: (canvas: HTMLCanvasElement) => void,
+) {
+  const { rowTop, rowBottom, height, margin } = designs[design]
+  const sheetRatio = height / width
   const surface = holder.querySelector('canvas')
   const links = Array.from(holder.querySelectorAll('a'))
-  const paper = await print(holder, items)
+  const paper = await print(holder, items, design, photo)
   if (!surface || !paper || !holder.isConnected) return
+  ready(paper.canvas)
   const canvas = surface
   const layer = renderer(canvas, paper.canvas)
   if (!layer) return
@@ -140,7 +147,7 @@ export async function mountPaper(holder: HTMLElement, items: Reading[]) {
     bend(vertices, {
       feed: travel,
       sway: sway.value, lift: lift.value, twist: twist.value, flutter: ripple.value,
-    })
+    }, sheetRatio)
     sheet.draw(vertices, document.documentElement.dataset.theme === 'dark')
     positionLinks(travel)
     if (!holder.hasAttribute('data-live')) holder.dataset.live = ''
@@ -220,6 +227,7 @@ export async function mountPaper(holder: HTMLElement, items: Reading[]) {
   for (const [i, link] of links.entries()) {
     link.style.height = pitch * 100 + '%'
     link.style.width = (1 - 2 * margin / width) * 100 + '%'
+    link.style.setProperty('--indent', paper.indent / width * 100 + 'cqw')
     link.style.setProperty('--underline', paper.underlines[i] * 100 + 'cqw')
   }
   canvas.addEventListener('webglcontextlost', release, { signal, once: true })

@@ -2,9 +2,13 @@
 
 The [MIT License](LICENSE) covers the original application code, tests, build scripts and documentation. The material below has separate terms.
 
-## Artwork and editorial material
+## Reusable asset kit
 
-The portfolio name and identity, personal writing, images, sounds, illustrations, logos and third-party trademarks remain with their respective owners. They are included to show how the portfolio works. Replace the sample content and media with your own before publishing a portfolio. The artwork in `public/`, the screenshots and component images in `docs/` and the editorial content in `src/content/` are outside the code license.
+The [asset kit](public/kit/README.md#reuse) grants separate reuse permission for the 60 button WebPs in `public/buttons/icons/` and the 48 collectible stamp WebPs in `public/stamps/`. The stamp illustrations were made with OpenAI image generation. No third-party trademark rights or endorsements are implied.
+
+## Other artwork and editorial material
+
+The portfolio name and identity, personal writing, images, sounds, illustrations, logos and third-party trademarks remain with their respective owners. They are included to show how the portfolio works. Replace the sample content and media with your own before publishing a portfolio. The other artwork in `public/`, the screenshots and component images in `docs/` and the editorial content in `src/content/` are outside the code license.
 
 The writing examples link to the published articles. The source and original bylines for the excerpts are kept in [the archive data](src/content/lead-devrel.json). The three dates on the calendar identify features of the live portfolio.
 
@@ -15,6 +19,8 @@ The following font files retain their original licenses and copyright notices.
 - [Geist and Geist Mono](src/app/fonts/Geist-OFL.txt), SIL Open Font License 1.1
 - [Caveat](src/app/fonts/Caveat-OFL.txt), SIL Open Font License 1.1
 - [Instrument Serif](src/app/fonts/InstrumentSerif-OFL.txt), SIL Open Font License 1.1
+- [IBM Plex Mono](src/app/fonts/IBMPlexMono-OFL.txt), SIL Open Font License 1.1
+- [Inconsolata](src/app/fonts/Inconsolata-OFL.txt), SIL Open Font License 1.1
 - [Kalam](src/app/fonts/Kalam-OFL.txt), SIL Open Font License 1.1
 - [M PLUS 1 Code](src/app/fonts/MPlus1Code-OFL.txt), SIL Open Font License 1.1
 - [Oooh Baby](src/app/fonts/OoohBaby-OFL.txt), SIL Open Font License 1.1

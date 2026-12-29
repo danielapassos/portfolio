@@ -5,13 +5,13 @@ const button = (page, name) => page.getByRole('button', { name, exact: true })
 
 test('changing the face keeps the sticker and the same 23 stamps', async ({ page }) => {
   await page.goto('/')
-  await expect(page.locator('html')).toHaveAttribute('data-card', /^(ltu|rg|cin)$/)
+  await expect(page.locator('html')).toHaveAttribute('data-card', /^(ltu|rg|cin|classic)$/)
   await button(page, 'Stickers').click()
   await button(page, 'Airplane').press('Enter')
   await button(page, 'Close stickers').press('Enter')
   const sticker = button(page, 'Peel off Airplane sticker')
   const flip = button(page, 'Flip ID')
-  for (const [edition, label] of [['rg', 'Classic Brazilian'], ['cin', 'Contemporary Brazilian'], ['ltu', 'Lithuanian']]) {
+  for (const [edition, label] of [['rg', 'Classic Brazilian'], ['cin', 'Contemporary Brazilian'], ['ltu', 'Lithuanian'], ['classic', 'Engraved ID']]) {
     await page.evaluate(id => { document.documentElement.dataset.card = id }, edition)
     await expect(page.locator('[aria-describedby="card-content"]')).toHaveAccessibleDescription(new RegExp(label))
     await expect(sticker).toBeVisible()

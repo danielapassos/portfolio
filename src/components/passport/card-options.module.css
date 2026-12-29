@@ -1,0 +1,41 @@
+.root { position: absolute; bottom: calc(100% + 3px); left: -6px; z-index: 8; }
+.trigger {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  border-radius: 50%;
+}
+.trigger svg { stroke-width: 1.7; }
+.trigger:hover, .trigger[aria-expanded=true] { color: var(--ink); }
+.menu {
+  position: absolute;
+  top: 100%;
+  left: 4px;
+  width: min(228px, 82vw);
+  padding: 5px;
+  text-align: left;
+  background: var(--raised);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  box-shadow: 0 2px 5px #0001, 0 12px 34px #19232e21;
+  font: 440 14px/1.25 var(--sans), sans-serif;
+  letter-spacing: -.02em;
+}
+.menu button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 42px;
+  padding: 0 11px;
+  border-radius: 11px;
+}
+.menu button:hover, .menu button:focus-visible { background: var(--quiet); }
+.menu p { margin: 4px 10px 8px; font-size: 12px; color: var(--muted); }
+.switch { width: 31px; height: 19px; padding: 3px; background: var(--muted); border-radius: 16px; }
+.switch::before { content: ''; display: block; width: 13px; height: 13px; background: white; border-radius: 50%; }
+button[aria-checked=true] .switch { background: #167958; }
+button[aria-checked=true] .switch::before { transform: translateX(12px); }

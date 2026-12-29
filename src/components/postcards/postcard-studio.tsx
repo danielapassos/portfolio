@@ -5,10 +5,12 @@ import {
   ChevronLeft, ChevronRight, Download, Minus, Plus, Redo2, RotateCcw,
   RotateCw, Shuffle, Trash2, Undo2,
 } from 'lucide-react'
+import { StampPicker } from '../stamp-picker'
+import { stampName, type Collection } from '@/lib/stamp-collection'
 import { type Artwork, prepare, saveCard, write } from './artwork'
 import {
-  addStamp, type Card, country, type Field, fit, height, initial, ratio, shuffled,
-  type Stamp, tray, width,
+  addStamp, type Card, type Field, fit, height, initial, ratio, shuffled,
+  type Stamp, trays, width,
 } from './card'
 import styles from './postcard-studio.module.css'
 
@@ -74,11 +76,18 @@ export function PostcardStudio() {
   const [selected, select] = useState<number | null>(null)
   const [dragged, drag] = useState<Stamp | null>(null)
   const [start, setStart] = useState(0)
-  const [count, setCount] = useState(7)
+  const [collection, setCollection] = useState<Collection>('Travel')
+  const [loaded, setLoaded] = useState('')
+  const [failed, setFailed] = useState(false)
+  const [columns, setColumns] = useState(7)
   const [notice, announce] = useState('')
   const card = history.cards[history.index]
   const active = card.stamps.find(s => s.id === selected)
   const stamps = dragged ? [...card.stamps.filter(s => s.id !== dragged.id), dragged] : card.stamps
+  const tray = trays[collection]
+  const count = collection === 'Travel' ? columns : 6
+  const trayKey = collection + start
+  const ready = collection === 'Travel' || loaded === trayKey
   const stampsOnTray = tray.slice(start, start + count)
   const last = Math.floor((tray.length - 1) / count) * count
 
@@ -92,7 +101,7 @@ export function PostcardStudio() {
 
   useEffect(() => {
     const query = matchMedia('(max-width: 680px)')
-    const resize = () => { setCount(query.matches ? 8 : 7); setStart(0) }
+    const resize = () => { setColumns(query.matches ? 8 : 7); setStart(0) }
     resize()
     query.addEventListener('change', resize)
     return () => query.removeEventListener('change', resize)
@@ -101,6 +110,21 @@ export function PostcardStudio() {
   useEffect(() => {
     if (art) write(paper.current!.getContext('2d')!, art, card.message, card.recipient)
   }, [art, card.message, card.recipient])
+
+  useEffect(() => {
+    if (!art || ready || failed) return
+    let current = true
+    art.preload(tray.slice(start, start + count))
+      .then(() => { if (current) setLoaded(trayKey) })
+      .catch(() => { if (current) setFailed(true) })
+    return () => { current = false }
+  }, [art, count, failed, ready, start, tray, trayKey])
+
+  function changeTray(next: Collection, index: number) {
+    setCollection(next)
+    setStart(index)
+    setFailed(false)
+  }
 
   function commit(edits: Partial<Card>) {
     setHistory(prev => {
@@ -122,13 +146,13 @@ export function PostcardStudio() {
   function place(stamp: Stamp) {
     commit({ stamps: [...card.stamps.filter(s => s.id !== stamp.id), fit(stamp)] })
     select(stamp.id)
-    announce(country(stamp.code) + ' stamp placed')
+    announce(stampName(stamp.code) + ' stamp placed')
   }
 
   function remove(stamp: Stamp) {
     commit({ stamps: card.stamps.filter(s => s.id !== stamp.id) })
     select(null)
-    announce(country(stamp.code) + ' stamp removed')
+    announce(stampName(stamp.code) + ' stamp removed')
   }
 
   function position(e: PointerEvent) {
@@ -214,7 +238,7 @@ export function PostcardStudio() {
             <Inscription field="message" text={card.message} onSave={message => commit({ message })} />
             <Inscription field="recipient" text={card.recipient} onSave={recipient => commit({ recipient })} />
             {stamps.map((s, i) => (
-              <button key={s.id} className={styles.stamp} aria-label={country(s.code) + ' stamp'}
+              <button key={s.id} className={styles.stamp} aria-label={stampName(s.code) + ' stamp'}
                 data-stamp={s.code} aria-pressed={selected === s.id} aria-describedby="stamp-keys"
                 data-moving={dragged?.id === s.id}
                 style={{
@@ -236,7 +260,7 @@ export function PostcardStudio() {
         <button title="Undo" aria-label="Undo" disabled={!history.index} onClick={() => change(-1)}><Undo2 {...icon} /></button>
         <button title="Redo" aria-label="Redo" disabled={history.index === history.cards.length - 1} onClick={() => change(1)}><Redo2 {...icon} /></button>
         {active && (
-          <div role="group" aria-label={country(active.code) + ' stamp controls'}>
+          <div role="group" aria-label={stampName(active.code) + ' stamp controls'}>
             <button title="Smaller" aria-label="Smaller" disabled={active.size <= 140} onClick={() => place({ ...active, size: active.size - 36 })}><Minus {...icon} /></button>
             <button title="Larger" aria-label="Larger" disabled={active.size >= 510} onClick={() => place({ ...active, size: active.size + 36 })}><Plus {...icon} /></button>
             <button title="Rotate left" aria-label="Rotate left" onClick={() => place({ ...active, angle: active.angle - 15 })}><RotateCcw {...icon} /></button>
@@ -244,17 +268,21 @@ export function PostcardStudio() {
             <button title="Remove stamp" aria-label="Remove stamp" onClick={() => remove(active)}><Trash2 {...icon} /></button>
           </div>
         )}
-        <button className={styles.reset} onClick={() => { select(null); commit(initial); setStart(0) }}>
+        <button className={styles.reset} onClick={() => { select(null); commit(initial); changeTray('Travel', 0) }}>
           <RotateCcw {...icon} /> Reset
         </button>
       </div>
-      <div className={styles.tray} aria-label="Stamps" role="group">
-        <button aria-label="Previous stamps" onClick={() => setStart(start === 0 ? last : start - count)}>
+      <StampPicker value={collection} onChange={name => changeTray(name, 0)} />
+      <div className={styles.tray} aria-label="Stamps" role="group" aria-busy={!ready && !failed}>
+        <button aria-label="Previous stamps" onClick={() => changeTray(collection, start === 0 ? last : start - count)}>
           <ChevronLeft size={32} strokeWidth={1.3} />
         </button>
-        <div className={styles.collection}>
-          {art && stampsOnTray.map((code, i) => (
-            <button key={code} className={styles.sample} title={country(code)} aria-label={'Add ' + country(code)}
+        <div className={styles.collection} data-count={count}>
+          {!ready && (failed
+            ? <button onClick={() => setFailed(false)}>Retry loading stamps</button>
+            : <span role="status">Loading stamps…</span>)}
+          {art && ready && stampsOnTray.map((code, i) => (
+            <button key={code} className={styles.sample} title={stampName(code)} aria-label={'Add ' + stampName(code)}
               style={{ '--delay': i * 41 + 'ms', '--angle': [-4, 5, -2, 4, -5, 3, -4, 2][i] + 'deg' } as CSSProperties}
               onPointerDown={e => begin(e, addStamp(card.stamps, code, nextId.current++), true)}
               onClick={e => { if (!e.detail) place(addStamp(card.stamps, code, nextId.current++)) }}>
@@ -262,7 +290,7 @@ export function PostcardStudio() {
             </button>
           ))}
         </div>
-        <button aria-label="Next stamps" onClick={() => setStart(start === last ? 0 : start + count)}>
+        <button aria-label="Next stamps" onClick={() => changeTray(collection, start === last ? 0 : start + count)}>
           <ChevronRight size={32} strokeWidth={1.3} />
         </button>
       </div>

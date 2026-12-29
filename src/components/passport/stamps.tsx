@@ -1,18 +1,13 @@
 import type { CSSProperties } from 'react'
 import { fullWidth, spread } from './stamp-layout'
-import countries from '@/content/countries.json'
+import type { Postmark } from '@/lib/stamp-collection'
 import styles from './passport.module.css'
 
-const regions = new Intl.DisplayNames(['en'], { type: 'region' })
-export const countryName = (code: string) => regions.of(code) ?? code
-
-type Postmark = typeof countries[number]
-export const stamps = countries
 const cardUnits = (value: number) => `${100 * value / 518}cqw`
 
 // Build the destination only when that stamp is first explored. CSS handles
 // motion between the poses, including a change of direction in mid-flight.
-function layout(active: number | null) {
+export function placement(stamps: Postmark[], active: number | null) {
   const prints = active === null ? stamps.map(mark => ({ ...mark, delay: 0 })) : spread(stamps, active)
   return prints.map(({ shape, x, y, angle, width, delay }, i) => ({
     '--x': cardUnits(x),
@@ -25,14 +20,16 @@ function layout(active: number | null) {
   } as CSSProperties))
 }
 
-const resting = layout(null)
-const expanded: CSSProperties[][] = []
-export function placement(active: number | null) {
-  if (active === null) return resting
-  return (expanded[active] ??= layout(active))
-}
-
 export function TravelStamp({ mark }: { mark: Postmark }) {
+  if ('src' in mark) {
+    const image = 'url(' + mark.src + ')'
+    return (
+      <span className={styles.seal} aria-hidden="true">
+        <span className={styles.print}
+          style={{ '--thumb': image, '--detail': image, backgroundSize: '100% 100%' } as CSSProperties} />
+      </span>
+    )
+  }
   // Background positions are percentages of the space left after scaling.
   const [x, y, w, h] = mark.crop
   const width = 1536

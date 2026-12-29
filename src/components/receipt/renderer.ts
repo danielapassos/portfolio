@@ -1,6 +1,6 @@
-import { columns, rows, sheetRatio, stride, triangles } from './ribbon'
+import { columns, rows, stride, triangles } from './ribbon'
 
-const vertex = `#version 300 es
+const vertex = (sheetRatio: number) => `#version 300 es
 layout(location = 0) in vec3 position;
 layout(location = 1) in vec2 uv;
 layout(location = 2) in vec2 slope;
@@ -17,7 +17,7 @@ void main() {
   gl_Position = vec4(p.x / .9, 1. - p.y * 2. / (${sheetRatio} * 1.15), 0., 1.);
 }`
 
-const fragment = `#version 300 es
+const fragment = (sheetRatio: number) => `#version 300 es
 precision highp float;
 uniform sampler2D stock;
 uniform bool dark;
@@ -57,7 +57,7 @@ export function renderer(canvas: HTMLCanvasElement, paper: HTMLCanvasElement) {
   if (!gl) return strips(canvas, paper)
   const program = gl.createProgram()
   if (!program) return
-  for (const [kind, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]] as const) {
+  for (const [kind, source] of [[gl.VERTEX_SHADER, vertex(paper.height / paper.width)], [gl.FRAGMENT_SHADER, fragment(paper.height / paper.width)]] as const) {
     const shader = gl.createShader(kind)
     if (!shader) return
     gl.shaderSource(shader, source)

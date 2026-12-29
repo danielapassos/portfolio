@@ -1,0 +1,39 @@
+/* Optional interaction for a transparent icon inside a real button or link. */
+.button-3d {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 18%;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.button-3d:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.button-3d img {
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 3px 2px rgb(51 33 15 / 14%));
+  transform-origin: 50% 80%;
+  transition: transform 360ms cubic-bezier(.26, 1.72, .36, 1), filter 180ms;
+}
+@media (hover: hover) {
+  .button-3d:hover img {
+    transform: translateY(-5%) rotate(-6deg) scale(1.08);
+    filter: drop-shadow(2px 6px 4px rgb(51 33 15 / 17%));
+  }
+}
+.button-3d:active img {
+  transform: translateY(2%) scale(1.11, .74);
+  transition-duration: 80ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .button-3d img { transition: none; }
+  .button-3d:is(:hover, :active) img { transform: none; }
+  .button-3d:active img { filter: brightness(.88); }
+}

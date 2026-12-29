@@ -41,8 +41,8 @@ export function triangles() {
 const band = (columns + 1) * stride
 const peak = (x: number) => Math.exp(-x * x)
 
-export function bend(vertices: Float32Array, { feed, sway, lift, twist, flutter }: Pose) {
-  const length = feed * sheetRatio
+export function bend(vertices: Float32Array, { feed, sway, lift, twist, flutter }: Pose, ratio = sheetRatio) {
+  const length = feed * ratio
   const step = length / rows
   const curl = Math.min(.225, length * .45)
   const angle = .37 + .53 * lift + .25 * flutter
@@ -57,7 +57,7 @@ export function bend(vertices: Float32Array, { feed, sway, lift, twist, flutter 
     const pin = 1 - Math.exp(-s * 19)
     // A fixed bend at the roller, then shallow creases that travel with
     // the fibres instead of sliding over the text during the feed.
-    const material = sheetRatio - fromEnd
+    const material = ratio - fromEnd
     const wave = Math.sin(s * 9 + flutter * 2) * .022 * flutter * t
     const tip = Math.max(0, 1 - fromEnd / curl)
     const turn = 1.6 * swing * t / length
