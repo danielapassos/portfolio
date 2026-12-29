@@ -1,11 +1,15 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
-import { Volume2, VolumeX } from 'lucide-react'
-import { disableSounds, enableSounds, playSound, soundPreference, syncSoundOutput, wakeSounds } from '@/lib/sounds'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { Volume, Volume2, VolumeX } from 'lucide-react'
+import {
+  disableSounds, enableSounds, playSound, soundPreference, soundRunning,
+  subscribeSoundOutput, syncSoundOutput, wakeSounds,
+} from '@/lib/sounds'
 
 export function SoundToggle() {
   const [enabled, setEnabled] = useState(true)
+  const running = useSyncExternalStore(subscribeSoundOutput, soundRunning, () => false)
   const active = useRef(true)
   const speaker = useRef<HTMLButtonElement>(null)
 
@@ -38,7 +42,8 @@ export function SoundToggle() {
   }, [])
 
   function toggle() {
-    active.current = !active.current
+    // If autoplay was blocked, the first press must start playback.
+    active.current = !running
     setEnabled(active.current)
     if (active.current) {
       enableSounds()
@@ -49,10 +54,11 @@ export function SoundToggle() {
     try { localStorage.setItem('danizer-sound', active.current ? 'on' : 'off') } catch {}
   }
 
-  const Icon = enabled ? Volume2 : VolumeX
+  const Icon = running ? Volume2 : enabled ? Volume : VolumeX
+  const title = running ? 'Mute sound effects' : enabled ? 'Start sound effects' : 'Enable sound effects'
   return (
     <button ref={speaker} className="tool" type="button" onClick={toggle} aria-label="Sound effects"
-      title={enabled ? 'Mute sound effects' : 'Enable sound effects'} aria-pressed={enabled}>
+      title={title} aria-pressed={running}>
       <Icon size={17} strokeWidth={1.7} />
     </button>
   )

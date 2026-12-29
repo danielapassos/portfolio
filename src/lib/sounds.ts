@@ -20,6 +20,21 @@ const loops = new Map<Motion, {
 let context: AudioContext | undefined
 let resuming: Promise<void> | undefined
 let firstTouch: { cue?: 'foil' | 'peel' } | undefined
+const outputListeners = new Set<() => void>()
+
+// A saved "on" is permission to try. The browser may still suspend audio.
+export function soundRunning() {
+  return context?.state === 'running'
+}
+
+export function subscribeSoundOutput(listener: () => void) {
+  outputListeners.add(listener)
+  return () => { outputListeners.delete(listener) }
+}
+
+function outputChanged() {
+  for (const listener of outputListeners) listener()
+}
 
 // WebKit normally routes Web Audio as ambient sound, which the iPhone
 // silence switch mutes. A playback session uses the media volume instead.
@@ -115,6 +130,7 @@ function openOutput(activated: boolean) {
       playback = session
     }
   } catch { /* Ordinary Web Audio still works without the optional API. */ }
+  const opening = !context
   if (!context) {
     try {
       context = new AudioContext()
@@ -122,8 +138,10 @@ function openOutput(activated: boolean) {
       releasePlayback()
       return
     }
+    context.onstatechange = outputChanged
   }
   if (clips.size !== all.length) prepareSounds(context)
+  if (opening) outputChanged()
   if (context.state !== 'running') {
     const pending = context.resume().catch(() => {})
     if (activated) {
@@ -134,6 +152,7 @@ function openOutput(activated: boolean) {
 }
 
 function stopOutput() {
+  if (context) context.onstatechange = null
   void context?.close().catch(() => {})
   context = undefined
   resuming = undefined
@@ -142,6 +161,7 @@ function stopOutput() {
   last.clear()
   loops.clear()
   releasePlayback()
+  outputChanged()
 }
 
 export function disableSounds() {
@@ -149,8 +169,8 @@ export function disableSounds() {
   clips.clear()
 }
 
-// A cold load may take longer to decode than a hover lasts. Wait for
-// the file, but never replay the entrance on a later tap or offscreen.
+// Start the one-time entrance when audio is available. A card tap or
+// another sound on that same gesture takes precedence over the entrance.
 export async function playCardEntrance(card: HTMLElement) {
   const audio = context
   if (!audio || document.hidden) return

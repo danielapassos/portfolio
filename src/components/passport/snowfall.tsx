@@ -191,7 +191,9 @@ export function Snowfall({ bio = false }: { bio?: boolean }) {
       handle = requestAnimationFrame(render)
     }
     const update = () => {
-      if (surface) {
+      // Scroll restoration can run before the first ResizeObserver callback.
+      // A zero baseline then makes even a one-pixel scroll skip the drop.
+      if (surface && height) {
         const distance = Math.max(0, window.scrollY)
         visible = distance > 0 && distance < snowEnd
         const taper = smooth((snowEnd - distance) / Math.max(1, Math.min(650, height * .78)))

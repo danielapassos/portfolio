@@ -10,7 +10,10 @@ import { cardRatio, designs, initial, position, restore, sheet } from '../src/co
 import { ticket } from '../src/components/receipt/ticket.ts'
 import { bend, columns, points, rows, sheetRatio, stride, stub, triangles, visibleFeed } from '../src/components/receipt/ribbon.ts'
 import { canMeasure, cleanEvent, linkDetails } from '../src/lib/analytics.ts'
-import { disableSounds, enableSounds, playSound, soundPreference, syncSoundOutput, wakeSounds } from '../src/lib/sounds.ts'
+import {
+  disableSounds, enableSounds, playSound, soundPreference, soundRunning,
+  subscribeSoundOutput, syncSoundOutput, wakeSounds,
+} from '../src/lib/sounds.ts'
 
 const content = name => JSON.parse(readFileSync(new URL('../src/content/' + name + '.json', import.meta.url), 'utf8'))
 const originals = content('writing')
@@ -187,6 +190,37 @@ function extent(mark, axis) {
   const height = mark.shape === 'wide' ? half / 1.45 : half
   return half * Math.abs(Math.cos(angle)) + height * Math.abs(Math.sin(angle))
 }
+
+test('The speaker follows actual playback even if the saved preference is on', async t => {
+  const output = { state: 'suspended', async resume() {}, async close() {}, async decodeAudioData() {} }
+  for (const [key, value] of Object.entries({ document: { hidden: false }, AudioContext: function () { return output } })) {
+    const original = Object.getOwnPropertyDescriptor(globalThis, key)
+    Object.defineProperty(globalThis, key, { value, configurable: true })
+    t.after(() => {
+      if (original) Object.defineProperty(globalThis, key, original)
+      else delete globalThis[key]
+    })
+  }
+  t.mock.method(globalThis, 'fetch', async () => new Response(new Uint8Array(1)))
+  const states = []
+  const unsubscribe = subscribeSoundOutput(() => states.push(soundRunning()))
+  t.after(unsubscribe)
+  t.after(disableSounds)
+  assert.equal(soundPreference('on'), true)
+  syncSoundOutput()
+  assert.equal(soundRunning(), false)
+  output.state = 'running'
+  output.onstatechange()
+  assert.equal(states.at(-1), true)
+  output.state = 'suspended'
+  output.onstatechange()
+  assert.equal(states.at(-1), false)
+  unsubscribe()
+  const count = states.length
+  disableSounds()
+  assert.equal(states.length, count)
+  assert.equal(output.onstatechange, null)
+})
 
 test('A reload starts the output, skips blocked cues and retries a failed clip on the first tap', async t => {
   const page = { hidden: false }

@@ -153,7 +153,9 @@ Source: [JsBarcode by Johan Lindell](https://github.com/lindell/JsBarcode), [Ple
 
 <a href="https://www.danizer.es/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/components/sound-effects.jpg"><img src="docs/components/sound-effects.gif" width="100%" alt="Waveforms for the ID flip, sticker peel, snow and receipt printer."></picture></a>
 
-The [speaker button](src/components/sound-toggle.tsx) remembers your preference. Muted visits skip all sound downloads. The [audio code](src/lib/sounds.ts) pans the skier’s glide as he crosses the screen. The waveforms above come from the [actual clips](public/sounds). The GIF is silent.
+The [speaker button](src/components/sound-toggle.tsx) remembers your preference. Waves mean audio is running. A plain speaker means the browser is waiting for a tap, click or keypress. Tap it once to start sound. An X means you muted the site and it skips audio downloads.
+
+The [audio code](src/lib/sounds.ts) pans the skier’s glide as he crosses the screen. The waveforms above come from the [actual clips](public/sounds). The GIF is silent.
 
 Source: [Sound interactions by Dani Bauer](src/lib/sounds.ts), [Web Audio guide by MDN contributors](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Using_Web_Audio_API)
 

@@ -42,6 +42,8 @@ test('a phone can mute, skip the animation and clear the snow', async ({ browser
     await page.goto('/')
     const audio = button(page, 'Sound effects')
     await page.waitForFunction(() => document.querySelector('#snow canvas')?.style.opacity === '1')
+    await button(page, 'Flip ID').tap()
+    await expect(audio).toHaveAttribute('aria-pressed', 'true')
     await audio.tap()
     await expect(audio).toHaveAttribute('aria-pressed', 'false')
     await page.reload()

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { PointerEvent } from 'react'
 import { ArrowDown, RefreshCw } from 'lucide-react'
 import { track } from '@/lib/analytics'
-import { playCardEntrance, playSound } from '@/lib/sounds'
+import { playCardEntrance, playSound, soundRunning, subscribeSoundOutput } from '@/lib/sounds'
 import { IdFront } from './id-front'
 import { CardOptions } from './card-options'
 import type { Collection } from '@/lib/stamp-collection'
@@ -30,10 +30,14 @@ export function Passport({ snow }: { snow: boolean }) {
 
   useEffect(() => {
     if (location.hash && location.hash !== '#id') return
-    const frame = requestAnimationFrame(() => {
+    const unsubscribe = subscribeSoundOutput(onReady)
+    function onReady() {
+      if (!soundRunning()) return
+      unsubscribe()
       if (surface.current) void playCardEntrance(surface.current)
-    })
-    return () => cancelAnimationFrame(frame)
+    }
+    onReady()
+    return unsubscribe
   }, [])
 
   useEffect(() => {

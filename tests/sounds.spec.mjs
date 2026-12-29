@@ -1,34 +1,12 @@
 import { test, expect } from '@playwright/test'
+import { observeAudio } from './observe-audio.mjs'
 
-// Use real Web Audio with autoplay granted. The unit tests cover a suspended
-// context that can only resume in the first user gesture.
+// The companion sound-start tests exercise a fresh browser that blocks autoplay.
 test.use({ launchOptions: { args: ['--autoplay-policy=no-user-gesture-required'] } })
 
 test('a fresh reload plays the card and the first snow drop before any click', async ({ page }) => {
-  await page.addInitScript(() => {
-    const files = new WeakMap()
-    const read = Response.prototype.arrayBuffer
-    const decode = BaseAudioContext.prototype.decodeAudioData
-    const start = AudioBufferSourceNode.prototype.start
-    window.effects = []
-    Response.prototype.arrayBuffer = async function () {
-      const bytes = await read.call(this)
-      // Exercise a cold load beyond the normal 300 ms window for hover effects.
-      if (this.url.endsWith('/foil.mp3')) await new Promise(resolve => setTimeout(resolve, 450))
-      files.set(bytes, this.url.split('/').pop())
-      return bytes
-    }
-    BaseAudioContext.prototype.decodeAudioData = async function (bytes) {
-      const audio = await decode.call(this, bytes)
-      files.set(audio, files.get(bytes))
-      return audio
-    }
-    AudioBufferSourceNode.prototype.start = function (...args) {
-      if (this.context.state === 'running') window.effects.push(files.get(this.buffer))
-      return start.apply(this, args)
-    }
-  })
-  const heard = () => page.evaluate(() => window.effects)
+  // Exercise a cold load beyond the normal 300 ms window for hover effects.
+  const heard = await observeAudio(page, 450)
   await page.goto('/')
   await expect.poll(heard).toContain('foil.mp3')
   await page.reload()
@@ -38,9 +16,45 @@ test('a fresh reload plays the card and the first snow drop before any click', a
   await expect.poll(heard, { timeout: 10000 }).toContain('snow.mp3')
 })
 
+test('a tiny scroll before the first measurement keeps the snow drop armed', async ({ page }) => {
+  const heard = await observeAudio(page)
+  // Hold only the initial layout of the falling snow. A browser restoring
+  // the page can scroll a few pixels before this measurement arrives.
+  await page.addInitScript(() => {
+    let held = true
+    window.ResizeObserver = class extends ResizeObserver {
+      constructor(callback) {
+        super((entries, observer) => {
+          if (held && entries.some(entry => entry.target.matches('canvas[data-bio="true"]'))) {
+            window.measureSnow = () => {
+              held = false
+              callback(entries, observer)
+            }
+          } else callback(entries, observer)
+        })
+      }
+    }
+  })
+  await page.goto('/')
+  await page.waitForFunction(() => Boolean(window.measureSnow))
+  await expect.poll(heard).toContain('foil.mp3')
+  await page.evaluate(async () => {
+    const moved = new Promise(resolve => window.addEventListener('scroll', resolve, { once: true }))
+    window.scrollTo({ top: window.scrollY === 2 ? 3 : 2, behavior: 'instant' })
+    await moved
+    window.measureSnow()
+  })
+  const layer = page.locator('#snow [data-layer=bio]')
+  await expect(layer).not.toHaveCSS('opacity', '1')
+  await page.waitForFunction(() => document.querySelector('#snow [data-layer=bio] canvas')?.style.opacity === '1')
+  await page.mouse.wheel(0, 630)
+  await expect.poll(heard, { timeout: 10000 }).toContain('snow.mp3')
+})
+
 test('muted reloads skip audio requests and the first tap can turn sound back on', async ({ page }) => {
   await page.goto('/')
   const speaker = page.getByRole('button', { name: 'Sound effects' })
+  await expect(speaker).toHaveAttribute('aria-pressed', 'true')
   await speaker.click()
   await expect(speaker).toHaveAttribute('aria-pressed', 'false')
   const files = []
