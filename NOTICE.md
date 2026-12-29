@@ -1,0 +1,25 @@
+# Included materials
+
+The original application code and the sample media have separate terms.
+
+## Artwork and editorial material
+
+The portfolio name and identity, personal writing, images, sounds, illustrations, logos and third-party trademarks remain with their respective owners. They are included to show how the portfolio works. Replace the sample content and media with your own before publishing a portfolio. The artwork in `public/`, the screenshot in `docs/` and the editorial content in `src/content/` are outside the code license.
+
+The writing examples link to the published articles. The source and original bylines for the excerpts are kept in [the archive data](src/content/lead-devrel.json). The three dates on the calendar identify features of the live portfolio.
+
+## Fonts
+
+The following font files retain their original licenses and copyright notices.
+
+- [Geist and Geist Mono](src/app/fonts/Geist-OFL.txt), SIL Open Font License 1.1
+- [Caveat](src/app/fonts/Caveat-OFL.txt), SIL Open Font License 1.1
+- [Instrument Serif](src/app/fonts/InstrumentSerif-OFL.txt), SIL Open Font License 1.1
+- [Kalam](src/app/fonts/Kalam-OFL.txt), SIL Open Font License 1.1
+- [M PLUS 1 Code](src/app/fonts/MPlus1Code-OFL.txt), SIL Open Font License 1.1
+- [Oooh Baby](src/app/fonts/OoohBaby-OFL.txt), SIL Open Font License 1.1
+- [Departure Mono](src/app/fonts/DepartureMono-LICENSE.txt), MIT
+
+## Packages and marks
+
+Packages installed by npm retain their respective licenses. [Lucide](https://lucide.dev/license), [React Icons](https://react-icons.github.io/react-icons/) and [JsBarcode](https://github.com/lindell/JsBarcode) supply the controls, brand icons and receipt barcode. Names and marks used to identify employers or services remain the property of their owners.

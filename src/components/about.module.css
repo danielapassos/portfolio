@@ -1,0 +1,112 @@
+.about {
+  --control-height: 42px;
+  --after-control: 116px;
+  display: grid;
+  grid-template-rows: auto var(--control-height);
+  place-items: center;
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding-bottom: var(--after-control);
+  scroll-margin-top: 53px;
+}
+/* Extend the brushable surface from just below the arrow to past the
+   snow control without moving the heading, anchor or following section. */
+.wrap {
+  --lead: clamp(28px, 5.5svh, 70px);
+  /* Taper through the control and finish just before Building. */
+  --tail: calc(var(--control-height) + var(--after-control) - 8px);
+  position: relative;
+  width: 100%;
+  padding: calc(172px + var(--lead)) var(--gutter) calc(82px + var(--tail));
+  margin-block: calc(-1 * var(--lead)) calc(-1 * var(--tail));
+}
+.wrap h1 {
+  width: min(920px,100%);
+  margin-inline: auto;
+  font-weight: 480;
+  font-size: clamp(28px,4.45vw,44px);
+  line-height: 1.29;
+  letter-spacing: -.048em;
+}
+.wrap h1 > span { display: block; }
+.wrap h1 a:hover { text-decoration: underline; text-underline-offset: .13em; text-decoration-thickness: .04em; }
+.wrap h1 :focus-visible { outline-offset: .035em; }
+.wrap[data-covered=true] { user-select: none; -webkit-user-select: none; touch-action: pan-y pinch-zoom; }
+.wrap[data-covered=true] h1 { pointer-events: none; }
+.team {
+  display: grid;
+  margin-inline: auto;
+  width: fit-content;
+  max-width: 100%;
+  color: inherit;
+  font-weight: 510;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-wrap: balance;
+  perspective: 700px;
+  touch-action: manipulation;
+}
+/* One shared line box. The longest name holds the width and height even
+   when it wraps, so a short team name can't pull the next line upward. */
+.team::before, .team > span {
+  grid-area: 1 / 1;
+  place-self: center;
+  backface-visibility: hidden;
+}
+.team::before { content: attr(data-longest); visibility: hidden; }
+/* Keep the button as the pointer target while the faces turn underneath. */
+.team > span { pointer-events: none; }
+/* The two faces share an axis behind the text and turn together. */
+.incoming, .outgoing {
+  transform-origin: center center -.53em;
+  animation: arrive .36s cubic-bezier(.4,0,.2,1) both;
+}
+.outgoing { animation-name: depart; }
+@keyframes depart {
+  from { transform: rotateX(0); }
+  38% { opacity: 1; }
+  to { transform: rotateX(90deg); opacity: 0; }
+}
+@keyframes arrive {
+  from { transform: rotateX(-90deg); opacity: 0; }
+  62% { opacity: 1; }
+  to { transform: rotateX(0); }
+}
+
+.dust {
+  grid-row: 2;
+  position: relative;
+  z-index: 5;
+  display: inline-flex;
+  justify-content: center;
+  gap: 7px;
+  align-items: center;
+  padding: 6px 12px;
+  min-height: var(--control-height);
+  font-size: 13px;
+  color: color-mix(in srgb, var(--muted) 84%, var(--ink));
+  letter-spacing: -.025em;
+  opacity: .35;
+  transition: opacity .18s ease-out, color .15s;
+}
+.dust:is(:hover, :focus-visible, :active) { opacity: 1; color: var(--ink); }
+@media (prefers-contrast: more), (forced-colors: active) {
+  .dust { opacity: 1; }
+}
+.about:has([data-clearing]) .dust { color: transparent; transition: color .28s ease-out; }
+@media (max-width: 680px) {
+  .about { --after-control: 95px; }
+  .wrap {
+    padding-block: calc(150px + var(--lead)) calc(68px + var(--tail));
+  }
+  .wrap h1 { max-width: 355px; font-size: clamp(24px,6.95vw,31px); line-height: 1.28; }
+  .incoming, .outgoing { transform-origin: center center -.98em; }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  .wrap { --lead: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .outgoing { display: none; }
+}
+@media (forced-colors: active) { .team { color: ButtonText; } }

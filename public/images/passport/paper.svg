@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1554" height="972" viewBox="0 0 518 324">
+  <defs>
+    <linearGradient id="base" x2=".92" y2="1">
+      <stop stop-color="#b5cfde"/>
+      <stop offset=".35" stop-color="#cbdedd"/>
+      <stop offset=".58" stop-color="#d7e7e7"/>
+      <stop offset="1" stop-color="#b7d4ec"/>
+    </linearGradient>
+    <linearGradient id="wash" x2=".86" y2="1">
+      <stop stop-color="#f6e4cd"/>
+      <stop offset=".44" stop-color="#eddae0"/>
+      <stop offset=".78" stop-color="#f6e7e5"/>
+      <stop offset="1" stop-color="#b7d5e6"/>
+    </linearGradient>
+    <linearGradient id="band">
+      <stop stop-color="#91a5d4"/>
+      <stop offset=".22" stop-color="#98afd2"/>
+      <stop offset=".49" stop-color="#c6c3b3"/>
+      <stop offset=".76" stop-color="#ddd9c7"/>
+      <stop offset="1" stop-color="#c1d6d7"/>
+    </linearGradient>
+    <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(27)">
+      <path d="M0 0V4" stroke="#5374a3" stroke-width=".75"/>
+    </pattern>
+    <pattern id="dots" width="5.2" height="5.2" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#335597"/>
+      <circle cx="3.6" cy="3.6" r="1" fill="#335597"/>
+    </pattern>
+    <linearGradient id="fade" x2="0" y2="1">
+      <stop stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="edge">
+      <path d="M0 35Q220 39 518 35V78H0Z" fill="url(#fade)"/>
+    </mask>
+    <path id="star" d="M0-26 6-8 25-8 10 3 15 21 0 10-15 21-10 3-25-8-6-8Z"/>
+  </defs>
+  <path fill="url(#base)" d="M0 0H518V324H0Z"/>
+  <path fill="url(#wash)" opacity=".61" stroke="#ceb9b7" stroke-opacity=".55" stroke-width=".74"
+    d="M518 110l-12-4-6 4-3-2-11 12-6-2-8 4-1 9-19 12-6-3-10 2-12-5-11 5-10-6-15-2-12-12-12 6-12-1-3 17 8 8-8 7-5 15-18 18 7 8-9 4-1 14-12 9-14-8-10 3-8-9-9 2-13 22-6 4 10 12 19-9 7 5 17-3 8 11 10 4 16-3 8 17 12 2 6-10 13 4 3 9 14 5 4-4 23 5 9-17 15-6 3-15 13-3 4 4 16-7-4-10 11-8 5-20 9 3 5-5h9Z"/>
+  <g fill="#f3eacd" stroke="#ccb580" stroke-width=".8" opacity=".33">
+    <use href="#star" transform="translate(244 180) scale(.93)"/>
+    <use href="#star" transform="translate(232 265) scale(1.04)"/>
+    <use href="#star" transform="translate(292 325) scale(1.08)"/>
+  </g>
+  <path d="M0 0H518V324H0Z" fill="url(#hatch)" opacity=".09"/>
+  <path d="M0 0H518V35Q220 39 0 35Z" fill="url(#band)"/>
+  <path d="M0 0H518V35Q220 39 0 35Z" fill="url(#hatch)" opacity=".55"/>
+  <path d="M0 35Q220 39 518 35" stroke="#374d89" stroke-width="2.3" fill="none"/>
+  <path d="M0 37Q250 41 518 37V81Q403 36 291 65T0 63Z" mask="url(#edge)" fill="url(#dots)" opacity=".62"/>
+</svg>

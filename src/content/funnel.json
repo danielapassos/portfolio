@@ -1,0 +1,37 @@
+[
+  {
+    "id": "awareness",
+    "label": "Awareness",
+    "heading": "Creating awareness",
+    "example": "A developer searches for “send email with Node.js” and finds your tutorial.",
+    "signal": "tutorial visits from search"
+  },
+  {
+    "id": "acquisition",
+    "label": "Acquisition",
+    "heading": "Acquiring developers",
+    "example": "They check the free plan, sign up, and create a test API key.",
+    "signal": "signups from the tutorial"
+  },
+  {
+    "id": "onboarding",
+    "label": "Onboarding",
+    "heading": "Developer onboarding and engagement",
+    "example": "They run the sample with their key. The first email lands in their inbox.",
+    "signal": "time to first delivery"
+  },
+  {
+    "id": "advocacy",
+    "label": "Advocacy",
+    "heading": "Advocacy within the community",
+    "example": "A teammate needs to send receipts. The developer shares an invite and a code sample.",
+    "signal": "invites accepted"
+  },
+  {
+    "id": "retention",
+    "label": "Retention",
+    "heading": "Retaining developers",
+    "example": "A month later, they use the same API for password resets in a new app.",
+    "signal": "30-day retention"
+  }
+]

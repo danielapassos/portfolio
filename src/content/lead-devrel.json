@@ -1,0 +1,128 @@
+[
+  {
+    "slug": "developer-funnels-in-developer-relations",
+    "title": "Developer funnels in Developer Relations",
+    "date": "2024-07-26",
+    "author": "Dani Passos and Sophia Iroegbu",
+    "description": "A deep dive into strategies for attracting and retaining developer talent.",
+    "minutes": 4,
+    "source": "https://www.leaddevrel.com/p/developer-funnels-in-developer-relations",
+    "motif": "funnel",
+    "cover": {
+      "src": "/images/receipts/funnel.avif",
+      "alt": "Illustration for Developer funnels in Developer Relations",
+      "width": 600,
+      "height": 600
+    },
+    "blocks": [
+      {
+        "html": [
+          "<p>As a Developer Relations professional, your job is to get your company's product into the hands of target developers.</p>"
+        ]
+      },
+      {
+        "image": {
+          "src": "/images/receipts/funnel.avif",
+          "alt": "Illustration for Developer funnels in Developer Relations",
+          "width": 600,
+          "height": 600
+        }
+      },
+      {
+        "html": [
+          "<h3><strong>Creating awareness</strong></h3>",
+          "<p>The first phase is all about getting your product on devs' radar. According to a SlashData survey, 45% of developers discover new tools through online search, while 43% rely on recommendations from peers.</p>",
+          "<h3><strong>Acquiring developers</strong></h3>",
+          "<p>After creating buzz, focus on getting devs on board. A DigitalOcean survey found that 65% of developers consider good documentation crucial when evaluating new tools.</p>",
+          "<h3><strong>Developer onboarding and engagement</strong></h3>",
+          "<p>Once devs are interested, make sure onboarding is smooth. This stage is all about creating a unique, positive, and supportive experience. The key? Developer experience (DX).</p>",
+          "<h3><strong>Advocacy within the community</strong></h3>",
+          "<p>Now it's time to turn satisfied users into advocates. GitHub's 2021 State of the Octoverse report shows that 66% of developers contribute to open source projects, indicating a strong desire to be part of a larger community.</p>",
+          "<h3><strong>Retaining developers</strong></h3>",
+          "<p>At the bottom of the funnel, keep devs engaged long-term. The <a href=\"https://survey.stackoverflow.co/2023/\">Stack Overflow 2023 Developer Survey</a> provides insights into developer trends and preferences. While we await the full results of the 2024 survey, which are expected to be released soon, the 2023 data remains relevant for understanding developer needs.</p>"
+        ]
+      },
+      {
+        "html": [
+          "<p><a href=\"https://www.danizer.es/writing/developer-funnels-in-developer-relations\">Read the full article on danizer.es</a></p>"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "is-developer-relationsmarketing",
+    "title": "Is Developer Relations…Marketing?",
+    "date": "2024-07-01",
+    "author": "Dani Passos and Arindam Majumder",
+    "description": "Two sides of the same coin, working together to support and grow the developer community.",
+    "minutes": 4,
+    "source": "https://www.leaddevrel.com/p/is-developer-relationsmarketing",
+    "motif": "megaphone",
+    "cover": {
+      "src": "/images/receipts/snow.avif",
+      "alt": "Illustration for Is Developer Relations…Marketing?",
+      "width": 600,
+      "height": 600
+    },
+    "blocks": [
+      {
+        "html": [
+          "<p>You’ve probably heard about Developer Relations (or DevRel) and might be wondering, “Isn’t that just a fancy term for marketing?”</p>",
+          "<p>Well, the answer is “It depends”!</p>"
+        ]
+      },
+      {
+        "html": [
+          "<p>Yes, that cliche line.</p>",
+          "<p>The terms DevRel and Developer Marketing are sometimes used interchangeably, but they serve distinct yet complementary roles.</p>",
+          "<p>Think of them as two sides of the same coin, working together to support and grow the developer community, which is the ultimate goal.</p>"
+        ]
+      },
+      {
+        "html": [
+          "<p><a href=\"https://www.danizer.es/writing/is-developer-relationsmarketing\">Read the full article on danizer.es</a></p>"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "navigating-your-first-90-days-in",
+    "title": "Navigating your first 90 days in Developer Relations",
+    "date": "2024-06-25",
+    "author": "Dani Passos",
+    "description": "Hit the ground running in your new DevRel position :)",
+    "minutes": 6,
+    "source": "https://www.leaddevrel.com/p/navigating-your-first-90-days-in",
+    "motif": "calendar",
+    "cover": {
+      "src": "/images/receipts/postmark.avif",
+      "alt": "Illustration for Navigating your first 90 days in Developer Relations",
+      "width": 600,
+      "height": 600
+    },
+    "blocks": [
+      {
+        "html": [
+          "<p>Starting a new role in developer relations can be <em>quite</em> challenging. You need to learn new stack, understand company dynamics, get used to processes, and make a positive impact quickly. For DevRel roles, expectations are high from day one.</p>"
+        ]
+      },
+      {
+        "html": [
+          "<h3>Days 1-30</h3>",
+          "<ul><li><p>Develop a 90-day strategic plan with measurable KPIs and goals</p></li><li><p>Conduct stakeholder interviews across product, marketing, and sales teams</p></li><li><p>Create a data dashboard tracking key metrics (API usage, documentation views, community activity)</p></li><li><p>Strategize potential co-marketing campaigns with key ecosystem partners</p></li><li><p>Publish primer guides, get started guides, and technical blog posts on high-traffic developer platforms</p></li><li><p>Attend local tech meetups and start attempting to secure speaking opportunities</p></li><li><p>Set up weekly developer office hours</p></li><li><p>Audit existing documentation and create a prioritized improvement plan</p></li></ul>",
+          "<h3>Days 31-60</h3>",
+          "<ul><li><p>Launch a weekly developer newsletter (aim for 1000+ subscribers)</p></li><li><p>Create and publish in-depth technical tutorials</p></li><li><p>Organize a virtual hackathon with 100+ participants <em>and get feedback from them!</em></p></li><li><p>Implement a path to collect feedback from developers using your product</p></li><li><p>Start a \"developer of the month\" program to recognize community contributions</p></li><li><p>Collaborate with product team to provide dev pain points as a feedback loop</p></li><li><p>Create and publish a features request board and roadmap for implementation to increase transparency</p></li><li><p>Host a workshop with an ecosystem partner to cross-pollinate dev communities </p></li><li><p>Develop a technical SEO strategy to improve website and documentation discoverability</p></li></ul>",
+          "<h3>Days 61-90</h3>",
+          "<ul><li><p>Present DevRel metrics to company leadership</p></li><li><p>Participate and have an impact-focused plan to attend a major developer conference (preferably in-person for bigger outcomes and relationship building)</p></li><li><p>Plan a developer certification program to your stack</p></li><li><p>Implement an automated onboarding email sequence for new developers</p></li><li><p>Publish a comprehensive API cookbook with real-world examples <em>make it easier for devs to understand your product’s value and application!</em></p></li><li><p>Establish a developer community moderation board with 5-10 key community members</p></li><li><p>Launch a developer ambassador program with 20+ initial members</p></li><li><p>Collaborate with product team to plan the potential implementation of features based on developer feedback</p></li></ul>",
+          "<p><em>Throughout these 90 days…</em></p>",
+          "<ul><li><p>Track and report on key metrics weekly (API calls, sign-ups, active users, projects built in a hackathon, decrease of support tix)</p></li><li><p>Host quick and short daily standups (15 to 20 minutes) with your team to ensure alignment, delegation, and quick problem-solving</p></li><li><p>Continuously collect and act on developer feedback through feedback, interviews, and community engagement</p></li><li><p>Optimize and iterate on your strategy based on data and feedback, adjusting priorities as needed</p></li></ul>"
+        ]
+      },
+      {
+        "html": [
+          "<p><a href=\"https://www.danizer.es/writing/navigating-your-first-90-days-in\">Read the full article on danizer.es</a></p>"
+        ]
+      }
+    ]
+  }
+]

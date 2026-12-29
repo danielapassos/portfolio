@@ -1,0 +1,215 @@
+/* This essay keeps its own black page, including the overscroll area, without
+   changing the reader's saved theme on the rest of the site. */
+:global(html):has(.issue), :global(body):has(.issue) {
+  background: #000;
+  color-scheme: dark;
+  transition: none;
+}
+.issue {
+  --paper: #000;
+  --ink: #f5f4f7;
+  --muted: #abaac0;
+  --raised: #19191e;
+  --quiet: #222126;
+  --rule: #2a292f;
+  --pink: #ebe7ff;
+  --article-link: #d3cdf6;
+  --column: min(37.5rem, 100% - 2rem);
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  font-weight: 400;
+}
+.issue ::selection { background: #d3cdf6; color: #14131b; }
+.issue > footer, .masthead, .page { width: var(--column); margin-inline: auto; }
+.issue > :global(.reading-header), .issue > :global(.site-footer) { width: var(--column); max-width: none; }
+.issue:has(> header[data-local-theme=light]) {
+  --paper: #faf9f8;
+  --ink: #262425;
+  --muted: #676471;
+  --raised: #fff;
+  --quiet: #eeebeb;
+  --rule: #e5e1e1;
+  --pink: #544284;
+  --article-link: #534677;
+}
+:global(html):has(.issue > header[data-local-theme=light]),
+:global(body):has(.issue > header[data-local-theme=light]) {
+  color-scheme: light;
+  background: #faf9f8;
+}
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin-block: clamp(2.5rem, 6vw, 4rem) 1.75rem;
+  font: 400 1rem/1.5 var(--hand), cursive;
+  color: var(--muted);
+}
+.masthead h1 {
+  width: 100%;
+  color: var(--ink);
+  font: 400 clamp(2rem, 4.5vw, 2.375rem)/1.12 var(--headline), Georgia, serif;
+  letter-spacing: -.016em;
+  text-wrap: balance;
+  margin-bottom: .625rem;
+}
+.duration::before { content: '/'; margin: 0 .75rem; opacity: .6; }
+.film { margin-bottom: 1.625rem; }
+.film video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  background: #000;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.transport {
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+  font-size: .8125rem;
+  line-height: 1;
+  letter-spacing: -.01em;
+  min-height: 44px;
+}
+.transport a, .transport button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  transition: color .18s;
+}
+.transport button[aria-pressed] { margin-right: 1rem; }
+.transport button[aria-pressed=true] {
+  text-decoration: underline;
+  text-underline-offset: .35em;
+  text-decoration-thickness: 1px;
+  color: var(--ink);
+}
+.transport a { margin-left: auto; margin-right: .375rem; font-size: .75rem; }
+.transport button:last-child { margin-right: -.625rem; }
+.transport a:hover, .transport button:hover { color: var(--ink); }
+@media (max-width: 22rem) {
+  .transport { font-size: .75rem; }
+  .transport button[aria-pressed] { margin-right: .625rem; }
+  .transport a { margin-right: 0; }
+}
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: -.02em;
+  overflow-wrap: anywhere;
+}
+.prose p { text-wrap: pretty; }
+.prose p + p { margin-top: 1rem; }
+.prose h2 {
+  color: var(--ink);
+  font: italic 400 1.75rem/1.2 var(--headline), Georgia, serif;
+  margin: 2.5rem 0 1rem;
+  letter-spacing: -.012em;
+  text-wrap: balance;
+}
+.prose h2:first-child { margin-top: .5rem; }
+.story p a, .story figcaption a {
+  text-decoration: underline;
+  text-decoration-color: #828197;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+  transition: color .18s, text-decoration-color .18s;
+}
+.story p a { color: var(--article-link); }
+.story p a:hover, .story figcaption a:hover { color: var(--ink); text-decoration-color: currentColor; }
+.figure > a { display: block; cursor: zoom-in; }
+.figure img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.figure figcaption {
+  color: var(--muted);
+  font-size: .8125rem;
+  letter-spacing: -.01em;
+  line-height: 1.5;
+  margin-top: .625rem;
+  text-wrap: pretty;
+}
+.spread { display: grid; gap: .375rem; align-items: start; }
+.spread:has(figcaption) { row-gap: 1.25rem; }
+@media (min-width: 44rem) {
+  .spread {
+    width: min(50rem, 100vw - 4rem);
+    justify-self: center;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem;
+  }
+  /* Show the 3:2 archive photo and 4:5 map at the same height, without cropping. */
+  .spread:has(figcaption) { grid-template-columns: 15fr 8fr; row-gap: 0; }
+  .spread .figure:has(figcaption) { display: contents; }
+  .spread figcaption { grid-row: 2; grid-column: 1 / -1; }
+}
+:global(html):has(.viewer[open]) { overflow: hidden; }
+.viewer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: #000;
+  color: #fff;
+  overscroll-behavior: contain;
+}
+.viewer::backdrop { background: #000; }
+.viewer[open] { display: grid; place-items: center; }
+.viewer img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - 10rem);
+  object-fit: contain;
+}
+.viewer button, .download {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #1e1e21;
+  transition: background .18s;
+}
+.viewer button:hover, .download:hover { background: #343439; }
+.close, .download { position: absolute; top: max(1rem, env(safe-area-inset-top)); }
+.close { left: 1rem; }
+.download { right: 1rem; }
+.controls {
+  position: absolute;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-size: 1.375rem;
+  font-weight: 100;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-height: 32rem) and (orientation: landscape) {
+  .viewer img { max-height: 100dvh; max-width: calc(100% - 9rem); }
+  .controls { inset: auto 1rem 1rem; justify-content: space-between; }
+  .controls span { position: absolute; left: -4px; bottom: 52px; font-size: 1rem; }
+}
+@media print {
+  :global(html):has(.issue), :global(body):has(.issue), .issue {
+    --paper: white;
+    --ink: black;
+    --muted: #444;
+    --article-link: black;
+    color-scheme: light;
+    background: white;
+  }
+  .film, .issue > header, .issue > footer, .page > nav, .page > a, .page > div:last-of-type { display: none; }
+  .masthead { margin-top: 0; }
+  .prose h2 { break-after: avoid; }
+  .figure { break-inside: avoid; }
+}

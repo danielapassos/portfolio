@@ -1,0 +1,196 @@
+/* Both drawings use the same 518 × 324 coordinates as the foil and stickers. */
+.paper {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  background: center / 100% 100% no-repeat;
+  font: 500 3.09cqw/1 var(--mono), monospace;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  -webkit-text-size-adjust: 100%;
+}
+.paper::before, .paper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.paper::before {
+  background: url(/images/passport/grain.svg) center / 100% 100% no-repeat;
+  mix-blend-mode: multiply;
+  opacity: .32;
+  z-index: 1;
+}
+.paper::after {
+  background: linear-gradient(116deg, #fff9, #fff1 16%, transparent 27% 47%, #fff3 57%, transparent 63%, #fff2 87%, #fff3);
+  opacity: .47;
+  z-index: 2;
+}
+.field, .heading, .footer, .portrait, .hand, .stamp { position: absolute; }
+.heading, .footer {
+  left: 0;
+  right: 0;
+  color: #0d4b32;
+  text-transform: uppercase;
+  text-align: center;
+}
+.field { mix-blend-mode: multiply; transform-origin: top left; }
+.field small {
+  display: block;
+  font: 770 2.027cqw/1.16 var(--sans), sans-serif;
+  color: #296349;
+  letter-spacing: .075em;
+  text-transform: uppercase;
+  margin-bottom: .579cqw;
+}
+.field b {
+  display: block;
+  color: #171c22;
+  font: 500 3.475cqw/1.08 var(--mono), monospace;
+  letter-spacing: -.018em;
+  text-shadow: .027cqw .07cqw .114cqw #17233277;
+  transform: scaleX(.94);
+  transform-origin: top left;
+}
+.portrait { overflow: hidden; }
+.portrait img {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 105%;
+  height: auto;
+  max-width: none;
+  transform: translateX(-50%);
+}
+.hand {
+  color: #133565;
+  font: 400 6.178cqw/1 var(--card-ink), cursive;
+  text-align: center;
+  letter-spacing: -.056em;
+  text-shadow: .039cqw .039cqw .106cqw currentColor;
+  -webkit-text-stroke: .023cqw currentColor;
+  transform: rotate(-4.8deg);
+  mix-blend-mode: multiply;
+}
+.hand::after {
+  content: '';
+  position: absolute;
+  left: 17%;
+  bottom: .193cqw;
+  width: 72%;
+  height: .676cqw;
+  border-top: .232cqw solid;
+  border-radius: 60%;
+  opacity: .89;
+  transform: rotate(-.2deg);
+}
+
+/* Classic RG, with an inset photo and the site stamp crossing the corner. */
+.rg {
+  background-color: #e0e4c4;
+  background-image: url(/images/passport/rg.svg);
+}
+.rg .heading {
+  top: 2.056cqw;
+  font: 810 2.587cqw/1 var(--sans), sans-serif;
+  letter-spacing: .069em;
+  transform: scaleX(.9);
+}
+.rg .footer {
+  top: 57.896cqw;
+  font: 815 2.587cqw/1 var(--sans), sans-serif;
+  letter-spacing: .103em;
+  transform: scaleX(.925);
+}
+.rg .portrait {
+  top: 10.425cqw;
+  right: 9.266cqw;
+  width: 33.591cqw;
+  height: 35.907cqw;
+  background: #e4e3d3;
+  transform: rotate(.25deg);
+  box-shadow: 0 0 0 .174cqw #f8f9e6, 0 0 0 .29cqw #758b7166, 0 .135cqw .405cqw #334e432d;
+}
+.rg .portrait img { filter: grayscale(.87) contrast(.94); mix-blend-mode: multiply; }
+.rg .portrait::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, #faf3cc25, transparent 45%, #2375521a);
+  box-shadow: inset 0 0 .386cqw #403e2b33;
+}
+.rg .field { left: 9.653cqw; transform: rotate(-.25deg); }
+.rg .field small { transform: scaleX(.93); transform-origin: top left; }
+.rg .name { top: 11.39cqw; }
+.rg .name b { font-size: 4.247cqw; letter-spacing: -.014em; font-weight: 545; }
+.rg .nation, .rg .sex { top: 22.587cqw; }
+.rg .sex { left: 44.015cqw; }
+.rg .city { top: 33.591cqw; }
+.rg .printed { top: 44.402cqw; }
+.rg .hand { top: 46.718cqw; right: 9.266cqw; width: 33.591cqw; }
+.stamp {
+  width: 14.286cqw;
+  height: 14.286cqw;
+  top: 39.189cqw;
+  left: 50cqw;
+  background: url(/images/passport/rg-seal.svg) center / contain no-repeat;
+  opacity: .76;
+  mix-blend-mode: multiply;
+}
+
+/* Contemporary CIN, with bilingual captions and the photo blended into the map. */
+.cin {
+  background-color: #cde9e2;
+  background-image: url(/images/passport/cin.svg);
+}
+.cin::before { opacity: .21; }
+.cin .heading {
+  top: 4.517cqw;
+  left: 10.425cqw;
+  right: 10.811cqw;
+  font: 785 3.475cqw/1.2 var(--sans), sans-serif;
+  color: #10536b;
+  letter-spacing: .032em;
+  transform: scaleX(.96);
+}
+.cin .footer {
+  top: 58.166cqw;
+  font: 695 2.568cqw/1 var(--sans), sans-serif;
+  color: #f2fff2;
+  text-shadow: 0 .077cqw .193cqw #133c4a;
+  letter-spacing: .15em;
+}
+.cin .portrait {
+  left: 1.737cqw;
+  top: 10.039cqw;
+  width: 38.031cqw;
+  height: 39.961cqw;
+  mix-blend-mode: multiply;
+  mask-image: linear-gradient(90deg, transparent, #000 11% 88%, transparent),
+    linear-gradient(180deg, transparent, #000 9% 77%, transparent 99.5%);
+  mask-composite: intersect;
+}
+.cin .portrait img { filter: grayscale(.78) contrast(1.12) brightness(1.11); opacity: .93; }
+.cin .field { left: 43.629cqw; }
+.cin .field small {
+  letter-spacing: .037em;
+  color: #135469;
+  font-weight: 715;
+  font-size: 1.998cqw;
+}
+.cin .field small em {
+  font-size: .92em;
+  letter-spacing: .006em;
+  color: #305c6d;
+  font-weight: 520;
+  text-transform: none;
+}
+.cin .field b { color: #1c2936; font-size: 3.263cqw; letter-spacing: .004em; font-weight: 525; }
+.cin .name { top: 13.9cqw; }
+.cin .name b { font-size: 4.189cqw; letter-spacing: -.018em; font-weight: 600; }
+.cin .nation, .cin .sex { top: 24.324cqw; }
+.cin .sex { left: 79.923cqw; }
+.cin .city { top: 34.17cqw; }
+.cin .printed { top: 43.822cqw; }
+.cin .hand { top: 47.683cqw; left: 4.054cqw; width: 33.205cqw; font-size: 5.985cqw; color: #154579; }

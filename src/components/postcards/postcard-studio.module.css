@@ -1,0 +1,218 @@
+.studio {
+  width: min(1024px, 100% - 140px, max(740px, 100svh));
+  margin: clamp(10px, 3svh, 34px) auto 0;
+  padding-bottom: 32px;
+  font-size: clamp(15px, 1.26vw, 19px);
+  letter-spacing: -.025em;
+}
+.studio button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: inherit;
+  gap: .62em;
+  transition: color .18s, background-color .18s, opacity .18s;
+}
+.heading {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.5vw, 25px);
+  margin-bottom: clamp(14px, 2.1svh, 22px);
+}
+.heading h1 {
+  margin-right: auto;
+  font-weight: 595;
+  font-size: clamp(24px, 2.05vw, 31px);
+  letter-spacing: -.043em;
+  line-height: 1.08;
+}
+.heading button { min-height: 43px; font-weight: 480; }
+.heading svg { width: 1.24em; height: 1.24em; }
+.heading .download {
+  border-radius: 9px;
+  padding-inline: 1.2em;
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 2px 3px #32261917;
+}
+.heading button:hover { opacity: .76; }
+.studio button:disabled { opacity: .45; }
+.card {
+  aspect-ratio: 9 / 5;
+  width: 100%;
+  position: relative;
+  container-type: inline-size;
+  background: #f5ead8 url(/images/postcards/airmail.webp) center / cover;
+  box-shadow: 0 2px 3px #633b1936, 0 10px 15px -4px #633b1936, 0 24px 32px -15px #633b1926;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+}
+.card > p { position: absolute; inset: 45% 0 auto; text-align: center; color: #573414; }
+.card > p button { text-decoration: underline; }
+.paper { width: 100%; height: 100%; }
+.message, .recipient {
+  position: absolute;
+  border: 0;
+  border-radius: .55cqw;
+  resize: none;
+  background: transparent;
+  padding: 0 .8cqw;
+  color: #112f7d;
+  font: 400 4.7cqw/1.13 var(--hand), cursive;
+  cursor: text;
+}
+.message { left: 6%; top: 10%; width: 41%; height: 38%; transform: rotate(-6deg); }
+.recipient { left: 54%; top: 48%; width: 40%; height: 32%; transform: rotate(-1.5deg); }
+.card textarea {
+  z-index: 4;
+  background: #fff3df url(/images/postcards/airmail.webp) 8% 31% / 315% auto;
+  font-size: max(16px, 4.7cqw);
+  padding: 1.5cqw;
+  outline: 1px dashed #12297280;
+  box-shadow: 0 3px 8px #674c2125;
+  text-align: left;
+  text-indent: 0;
+}
+.card button:focus-visible { outline-color: #112f7d; }
+.studio .stamp {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--w);
+  transform: translate(-50%,-50%) rotate(var(--angle));
+  transition: top .5s, left .5s, transform .5s, width .3s;
+  transition-timing-function: cubic-bezier(.22,.84,.27,1.08);
+  touch-action: none;
+  cursor: grab;
+}
+.stamp canvas, .sample canvas {
+  width: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 .4cqw .34cqw #411e0a61);
+  transition: transform .3s cubic-bezier(.2,1.52,.42,1), filter .25s;
+}
+.stamp[aria-pressed=true]::after {
+  content: '';
+  position: absolute;
+  inset: -.48cqw;
+  border-radius: 3px;
+  border: 1px dashed #102751b8;
+  pointer-events: none;
+}
+.studio .stamp[data-moving=true] { transition: none; cursor: grabbing; z-index: 3; }
+.stamp[data-moving=true] canvas {
+  transform: translateY(-5%) scale(1.045);
+  filter: drop-shadow(0 1.5cqw 1cqw #411e0a50);
+}
+.controls {
+  margin: clamp(12px, 2.2svh, 24px) -10px clamp(13px, 2.4svh, 27px);
+  display: flex;
+  gap: 9px;
+  font-size: .94em;
+  position: relative;
+}
+.controls > div {
+  position: absolute;
+  display: flex;
+  gap: 2px;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.controls button { height: 42px; min-width: 42px; border-radius: 9px; }
+.controls svg { width: 1.24em; height: 1.24em; }
+.controls .reset { margin-left: auto; padding: 0 10px; }
+.tray {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-inline: -1.2%;
+  container-type: inline-size;
+}
+.tray > button {
+  position: absolute;
+  left: 100%;
+  width: clamp(40px, 6.2%, 52px);
+  height: 100%;
+  font-size: 20px;
+  min-height: 44px;
+  color: var(--ink);
+}
+.tray > button:first-child { left: auto; right: 100%; }
+.collection {
+  display: flex;
+  justify-content: center;
+  gap: 1.8%;
+  width: 100%;
+  aspect-ratio: 7.7;
+}
+.studio .sample {
+  position: relative;
+  width: 12.74%;
+  transform: rotate(var(--angle));
+  touch-action: none;
+  cursor: grab;
+}
+.sample canvas { filter: drop-shadow(0 .35cqw .31cqw #411e0a59); }
+.sample:active canvas { transform: scale(.93); }
+.hint span { display: inline-block; }
+.hint {
+  font-size: .94em;
+  color: var(--muted);
+  letter-spacing: -.015em;
+  text-align: center;
+  margin: clamp(19px, 2.6svh, 29px) auto 0;
+}
+@media (hover:hover) {
+  .controls button:enabled:hover { background: var(--quiet); }
+  .tray > button:hover { color: var(--muted); }
+  .sample:hover canvas, .sample:focus-visible canvas {
+    transform: translateY(-6%) rotate(calc(-1 * var(--angle))) scale(1.075);
+    filter: drop-shadow(0 .82cqw .56cqw #411e0a55);
+  }
+  .card button:is(.recipient,.message):hover { outline: 1px dashed #112f7d6e; }
+  .stamp[data-moving=false]:hover canvas { transform: translateY(-2.5%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stamp canvas, .sample canvas {
+    animation: land .52s cubic-bezier(.22,.76,.24,1) var(--delay) backwards;
+  }
+  .stamp[data-moving=true] canvas { animation-duration: 0s; animation-delay: 0s; }
+  @keyframes land {
+    from { opacity: 0; transform: translateY(-24%) rotate(-13deg) scale(1.18); }
+    55% { opacity: 1; transform: translateY(1%) rotate(2deg) scale(.966); }
+    78% { transform: translateY(-1%) scale(1.02); }
+    to { transform: none; }
+  }
+}
+@media (max-width: 900px) {
+  .studio { width: calc(100% - 106px); }
+  .tray > button { width: 40px; }
+}
+@media (max-width: 680px) {
+  .studio { width: calc(100% - 2 * var(--gutter)); margin-top: 5svh; }
+  .heading { gap: 14px; margin-bottom: 18px; }
+  .heading h1 { font-size: clamp(18px, 5.2vw, 25px); }
+  .heading button { gap: 6px; font-size: 13px; min-height: 37px; }
+  .heading .download { border-radius: 8px; padding-inline: 11px; }
+  .controls { gap: 0; margin: 13px -7px 20px; }
+  .controls button { min-width: 32px; height: 39px; }
+  .controls .reset { padding-inline: 7px; gap: 4px; font-size: 13px; }
+  .controls > div { left: 49%; gap: 0; }
+  .tray { margin-inline: 28px; }
+  .tray > button { width: 38px; }
+  .tray > button svg { width: 22px; }
+  .collection { flex-wrap: wrap; gap: 8% 5%; aspect-ratio: 2.12; }
+  .studio .sample { width: 21.25%; }
+  .sample canvas { filter: drop-shadow(0 2px 2px #411e0a59); }
+  .hint { max-width: 296px; font-size: 13px; line-height: 1.6; }
+}
+@media (max-width: 420px) {
+  .heading { gap: 10px; }
+  .heading button:first-of-type svg { display: none; }
+  .heading button { font-size: 12.5px; }
+}
+@media (max-width: 364px) {
+  .heading button svg, .reset svg { display: none; }
+  .controls button { min-width: 29px; }
+}

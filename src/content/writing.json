@@ -1,0 +1,51 @@
+[
+  {
+    "slug": "passport-stamps",
+    "title": "Making room for 23 stamps on one card",
+    "date": "2026-12-18",
+    "author": "Dani Bauer",
+    "description": "A small atlas of stamps and the geometry behind a two-sided card.",
+    "minutes": 1,
+    "source": "https://www.danizer.es/#visas",
+    "motif": "photo-essay",
+    "cover": {
+      "src": "/images/receipts/postmark.avif",
+      "alt": "Illustrated postmark",
+      "width": 600,
+      "height": 600
+    },
+    "blocks": [
+      {
+        "html": [
+          "<p>Flip the ID on the homepage and choose a stamp at the edge. Watch the one beside it. As the stamp you picked gets bigger, its neighbors scoot out of the way and the whole collection stays on the card.</p>",
+          "<h2>Cut once</h2>",
+          "<p>Each sheet holds several illustrations. A rectangle in the country list tells the browser which part to display. The small sheets load first. Opening the back brings in the detailed versions.</p>"
+        ]
+      },
+      {
+        "image": {
+          "src": "/images/passport/postmarks-1.avif",
+          "alt": "Six illustrated travel stamps, including Argentina, Austria and Brazil",
+          "width": 1536,
+          "height": 1024
+        }
+      },
+      {
+        "image": {
+          "src": "/images/passport/postmarks-2.avif",
+          "alt": "Travel stamps including Ecuador, Estonia and Finland",
+          "width": 1536,
+          "height": 1024
+        }
+      },
+      {
+        "html": [
+          "<h2>One coordinate system</h2>",
+          "<p>The layout starts with a card 518 units wide. Each stamp has a center, a width and a rotation in that space. The layout solver calculates the new positions there, then CSS scales them with the card.</p>",
+          "<p>In Postcard Studio, the same crop rectangles feed a canvas. The little stamp you choose is also the one printed into the file you save.</p>",
+          "<p><a href=\"https://www.danizer.es/#visas\">Try the stamps on the live site</a></p>"
+        ]
+      }
+    ]
+  }
+]
