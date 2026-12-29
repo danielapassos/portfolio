@@ -2,6 +2,8 @@
 
 [Dani Bauer’s portfolio](https://www.danizer.es/) in Next.js, React and TypeScript. Flip the ID, peel a sticker, brush snow off my bio and pull on the reading receipt. The skier is a button.
 
+[Run it](#run-it) · [Explore the components](#find-an-interaction) · [Snow tests](#reproduce-the-snow-tests) · [Adapt the demo](#adapt-the-demo) · [License](#license)
+
 [![Snow landing on my bio, with the skier underneath](docs/snow.jpg)](https://www.danizer.es/#snow)
 
 ## Run it
@@ -15,22 +17,90 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). The demo uses a smiling computer for the portrait, short examples for the writing archive and a local contribution calendar. Sound starts after an interaction. The speaker button remembers your choice.
+Open [localhost:3000](http://localhost:3000). The demo uses a smiling computer for the portrait, short examples for the writing archive and a local contribution calendar. Sound starts after an interaction.
 
 ## Find an interaction
 
-| Try it | Start here |
-| --- | --- |
-| [Brush off the snow](https://www.danizer.es/#snow) | [Measure the letters](src/components/passport/snowdrift.ts), [drop the powder](src/components/passport/snow-dump.ts), [replay each brush stroke](src/components/passport/powder.tsx) |
-| Make the skier do a backflip | [Draw the arc](src/components/passport/skier.ts) and [move the keyboard-accessible button](src/components/passport/snowfall.tsx) |
-| [Flip the ID](https://www.danizer.es/#visas) | [Pick a front before paint](src/components/passport/card-edition.ts), [rotate both sides](src/components/passport/passport.tsx), [make space around a stamp](src/components/passport/stamp-layout.ts) |
-| [Peel a sticker](https://www.danizer.es/#stickers) | [Pointer and keyboard controls](src/components/passport/sticker-kit.tsx) and [saved positions](src/components/passport/sticker-layout.ts) |
-| [Make a postcard](https://www.danizer.es/projects/postcard-studio) | [Cut stamps from sheets and export a PNG](src/components/postcards/artwork.ts) |
-| [Find a release on the calendar](https://www.danizer.es/#building) | [Match a day to a receipt](src/components/building.tsx) and [parse public contribution totals](src/lib/parse-calendar.ts) |
-| [Pull the reading receipt](https://www.danizer.es/#receipt) | [Print the ticket](src/components/receipt/print.ts), [bend the paper](src/components/receipt/ribbon.ts), [draw it in WebGL or Canvas 2D](src/components/receipt/renderer.ts) |
-| Turn on sound | [Load, pan and fade the effects](src/lib/sounds.ts) |
+Select an image to try the demo on [danizer.es](https://www.danizer.es/). The links beneath it open the source.
 
-The ID picks one of three fronts on each full page load. To see a specific one, open the console and run `document.documentElement.dataset.card = 'rg'`. Try `cin` and `ltu` too.
+[ID cards](#id-cards) · [Passport stamps](#passport-stamps) · [Stickers](#peelable-stickers) · [Postcard studio](#postcard-studio) · [Snow](#brushable-snow) · [Skier](#skiers-backflip)<br>[Calendar](#contribution-calendar) · [Developer funnel](#developer-funnel) · [Contact dock](#contact-dock) · [Reading receipt](#reading-receipt) · [Sound](#sound-effects)
+
+### ID cards
+
+[![Flip the ID. Three card fronts fan out behind the smiling computer portrait.](docs/components/id-cards.jpg)](https://www.danizer.es/#id)
+
+On each page load, the ID [picks a random front](src/components/passport/card-edition.ts) before the browser paints it. All three designs share the same [flip animation](src/components/passport/passport.tsx).
+
+<details>
+<summary>Preview a specific card</summary>
+
+Run this in your browser console. Use `rg` for the green card, `cin` for the blue one or `ltu` for the Lithuanian design.
+
+```js
+document.documentElement.dataset.card = 'rg'
+```
+
+</details>
+
+### Passport stamps
+
+[![Explore 23 passport stamps. An Italian scooter stamp expands as the others move aside.](docs/components/passport-stamps.jpg)](https://www.danizer.es/#visas)
+
+Pick a stamp with the [arrow keys or a pointer](src/components/passport/visa-page.tsx). The [layout algorithm](src/components/passport/stamp-layout.ts) expands it toward the center of the card and nudges neighboring stamps aside.
+
+### Peelable stickers
+
+[![Open the sticker sheet. The corner of the Brasil sticker lifts beside a plane, a computer, tools and skis.](docs/components/peelable-stickers.jpg)](https://www.danizer.es/#stickers)
+
+[Hold for 300 ms](src/components/passport/sticker-kit.tsx) to lift a sticker, then drag it onto the ID. The [saved coordinates](src/components/passport/sticker-layout.ts) are percentages, so the stickers stay put when the card resizes.
+
+### Postcard studio
+
+[![Make a postcard. A handwritten note reads “Wish you were here!” beside stamps from Italy, Brazil and the US.](docs/components/postcard-studio.jpg)](https://www.danizer.es/projects/postcard-studio)
+
+The [editor](src/components/postcards/postcard-studio.tsx) and the [PNG exporter](src/components/postcards/artwork.ts) use the same stamp cutouts. [Rotation and placement](src/components/postcards/card.ts) use the postcard’s 1683 × 935 coordinate system.
+
+### Brushable snow
+
+[![Brush snow off my bio. Part of the last word is still buried in powder.](docs/components/brushable-snow.jpg)](https://www.danizer.es/#snow)
+
+A DOM `Range` [measures each letter](src/components/passport/snowdrift.ts) after the text wraps. Start brushing while [the snow falls](src/components/passport/snow-dump.ts) and the [brush replays your strokes](src/components/passport/powder.tsx) when the worker finishes the detailed texture.
+
+### Skier’s backflip
+
+[![Trigger the skier’s backflip. Five frames trace the jump from takeoff to landing.](docs/components/skiers-backflip.jpg)](https://www.danizer.es/#snow)
+
+Tab to the skier and press Space. A [button follows him across the canvas](src/components/passport/snowfall.tsx). His [710 ms flight](src/components/passport/skier.ts) follows the arc `4t(1 − t)` as `t` goes from 0 to 1.
+
+### Contribution calendar
+
+[![Explore the contribution calendar. Selecting a release day prints a small receipt for the snow feature.](docs/components/contribution-calendar.jpg)](https://www.danizer.es/#building)
+
+Select a [release date](src/content/receipts.json) to print a [shipping receipt](src/components/receipt-printer.tsx). The [calendar](src/components/building.tsx) matches releases to [GitHub contributions](src/lib/parse-calendar.ts) by UTC day so the receipt stays with the right square as the weeks shift.
+
+### Developer funnel
+
+[![Choose a stage of the five-layer blue glass funnel. Onboarding is selected.](docs/components/developer-funnel.jpg)](https://www.danizer.es/writing/developer-funnels-in-developer-relations#funnel)
+
+Each [glass layer](src/components/writing/developer-funnel.tsx) is an SVG inside a radio button’s label. [CSS](src/components/writing/developer-funnel.module.css) lifts the glass and reveals the [example for that stage](src/content/funnel.json) while the tap target stays put.
+
+### Contact dock
+
+[![Try the contact dock. A small silver panel shows my handle, a copy button and three social links.](docs/components/contact-dock.jpg)](https://www.danizer.es/#elsewhere)
+
+When the browser blocks clipboard access, the [copy button](src/components/contact.tsx) turns into a text field with my handle already selected. The [display and keys](src/components/work.module.css) are CSS.
+
+### Reading receipt
+
+[![Pull the reading receipt. A wireframe and the printed slip show the same bend in the paper.](docs/components/reading-receipt.jpg)](https://www.danizer.es/#receipt)
+
+The [printer](src/components/receipt/print.ts) lays out the articles and reading times on a canvas. Drag the paper to bend a [32 × 112 grid](src/components/receipt/ribbon.ts). The [renderer](src/components/receipt/renderer.ts) draws it with WebGL or Canvas 2D.
+
+### Sound effects
+
+[![Try the sound effects on the site. Four waveforms show the card flip, sticker peel, snowfall and receipt printer.](docs/components/sound-effects.jpg)](https://www.danizer.es/)
+
+The [speaker button](src/components/sound-toggle.tsx) remembers your preference. The [audio code](src/lib/sounds.ts) pans the skier’s glide as he crosses the screen. The waveforms above come from the [actual clips](public/sounds).
 
 ## Reproduce the snow tests
 

@@ -4,7 +4,7 @@ The [MIT License](LICENSE) covers the original application code, tests, build sc
 
 ## Artwork and editorial material
 
-The portfolio name and identity, personal writing, images, sounds, illustrations, logos and third-party trademarks remain with their respective owners. They are included to show how the portfolio works. Replace the sample content and media with your own before publishing a portfolio. The artwork in `public/`, the screenshot in `docs/` and the editorial content in `src/content/` are outside the code license.
+The portfolio name and identity, personal writing, images, sounds, illustrations, logos and third-party trademarks remain with their respective owners. They are included to show how the portfolio works. Replace the sample content and media with your own before publishing a portfolio. The artwork in `public/`, the screenshots and component images in `docs/` and the editorial content in `src/content/` are outside the code license.
 
 The writing examples link to the published articles. The source and original bylines for the excerpts are kept in [the archive data](src/content/lead-devrel.json). The three dates on the calendar identify features of the live portfolio.
 
