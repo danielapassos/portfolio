@@ -5,12 +5,17 @@ import { observeAudio } from './observe-audio.mjs'
 test.use({ launchOptions: { args: ['--autoplay-policy=no-user-gesture-required'] } })
 
 test('a fresh reload plays the card and the first snow drop before any click', async ({ page }) => {
-  // Exercise a cold load beyond the normal 300 ms window for hover effects.
-  const heard = await observeAudio(page, 450)
-  await page.goto('/')
-  await expect.poll(heard).toContain('foil.mp3')
+  // A cold download can outlast the old 1500 ms cutoff for the first cue.
+  const heard = await observeAudio(page, 1950)
+  const loading = page.waitForResponse(response => response.url().endsWith('/sounds/foil.mp3'))
+  await page.goto('/', { waitUntil: 'domcontentloaded' })
+  await loading
+  // An early hover shares the opening sound while the file is decoding.
+  await page.locator('[aria-describedby="card-content"]').hover()
+  await expect.poll(heard, { timeout: 10000 }).toEqual(['foil.mp3'])
+  await page.mouse.move(5, 5)
   await page.reload()
-  await expect.poll(heard).toEqual(['foil.mp3'])
+  await expect.poll(heard, { timeout: 10000 }).toEqual(['foil.mp3'])
   await page.waitForFunction(() => document.querySelector('#snow [data-layer=bio] canvas')?.style.opacity === '1')
   await page.locator('#snow h1').scrollIntoViewIfNeeded()
   await expect.poll(heard, { timeout: 10000 }).toContain('snow.mp3')

@@ -20,6 +20,7 @@ const loops = new Map<Motion, {
 let context: AudioContext | undefined
 let resuming: Promise<void> | undefined
 let firstTouch: { cue?: 'foil' | 'peel' } | undefined
+let loadingEntrance = false
 const outputListeners = new Set<() => void>()
 
 // A saved "on" is permission to try. The browser may still suspend audio.
@@ -33,6 +34,9 @@ export function subscribeSoundOutput(listener: () => void) {
 }
 
 function outputChanged() {
+  // Route an allowed autoplay through media volume too. While blocked,
+  // leave the phone's audio session alone until a real gesture.
+  if (soundRunning()) requestPlayback()
   for (const listener of outputListeners) listener()
 }
 
@@ -51,6 +55,16 @@ function touchSession() {
 
 export function soundPreference(saved: string | null) {
   return saved !== 'off'
+}
+
+function requestPlayback() {
+  const session = touchSession()
+  try {
+    if (session?.type === 'auto') {
+      session.type = 'playback'
+      playback = session
+    }
+  } catch { /* Ordinary Web Audio still works without the optional API. */ }
 }
 
 function releasePlayback() {
@@ -123,13 +137,7 @@ export function enableSounds() {
 function openOutput(activated: boolean) {
   if (typeof AudioContext === 'undefined' || document.hidden) return
   // Set the route within the gesture, before creating or resuming audio.
-  const session = activated ? touchSession() : undefined
-  try {
-    if (session?.type === 'auto') {
-      session.type = 'playback'
-      playback = session
-    }
-  } catch { /* Ordinary Web Audio still works without the optional API. */ }
+  if (activated) requestPlayback()
   const opening = !context
   if (!context) {
     try {
@@ -157,6 +165,7 @@ function stopOutput() {
   context = undefined
   resuming = undefined
   firstTouch = undefined
+  loadingEntrance = false
   latest = undefined
   last.clear()
   loops.clear()
@@ -169,21 +178,26 @@ export function disableSounds() {
   clips.clear()
 }
 
-// Start the one-time entrance when audio is available. A card tap or
-// another sound on that same gesture takes precedence over the entrance.
+// The first load can be slow. Keep the entrance eligible while the card
+// is still visible and no interaction has already produced a sound.
 export async function playCardEntrance(card: HTMLElement) {
   const audio = context
-  if (!audio || document.hidden) return
-  const started = performance.now()
+  if (!audio || document.hidden || loadingEntrance || last.size) return
+  loadingEntrance = true
   const foil = await clips.get('foil')
-  if (!foil || audio !== context || audio.state !== 'running' || document.hidden) return
-  if (firstTouch || last.size || performance.now() - started > 1500 || !card.isConnected) return
+  if (audio !== context) return
+  loadingEntrance = false
+  if (!foil || audio.state !== 'running' || document.hidden) return
+  if (firstTouch || last.size || !card.isConnected) return
   const rect = card.getBoundingClientRect()
-  if (rect.top >= 0 && rect.bottom <= window.innerHeight) playSound('foil')
+  if (rect.height > 0 && rect.top >= 0 && rect.bottom <= window.innerHeight) playSound('foil')
 }
 
 export function playSound(cue: Cue | 'unmute', rate = 1) {
   const name = cue === 'unmute' ? 'tick' : cue
+  // A hover during download shares the entrance. Otherwise its short
+  // timeout can suppress both copies of the same sound.
+  if (name === 'foil' && loadingEntrance) return
   if (firstTouch && (name === 'foil' || name === 'peel')) {
     firstTouch.cue = name
     return

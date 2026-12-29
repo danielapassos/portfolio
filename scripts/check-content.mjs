@@ -192,8 +192,12 @@ function extent(mark, axis) {
 }
 
 test('The speaker follows actual playback even if the saved preference is on', async t => {
+  const session = { type: 'auto' }
   const output = { state: 'suspended', async resume() {}, async close() {}, async decodeAudioData() {} }
-  for (const [key, value] of Object.entries({ document: { hidden: false }, AudioContext: function () { return output } })) {
+  for (const [key, value] of Object.entries({
+    document: { hidden: false }, navigator: { maxTouchPoints: 5, audioSession: session },
+    AudioContext: function () { return output },
+  })) {
     const original = Object.getOwnPropertyDescriptor(globalThis, key)
     Object.defineProperty(globalThis, key, { value, configurable: true })
     t.after(() => {
@@ -209,9 +213,11 @@ test('The speaker follows actual playback even if the saved preference is on', a
   assert.equal(soundPreference('on'), true)
   syncSoundOutput()
   assert.equal(soundRunning(), false)
+  assert.equal(session.type, 'auto')
   output.state = 'running'
   output.onstatechange()
   assert.equal(states.at(-1), true)
+  assert.equal(session.type, 'playback')
   output.state = 'suspended'
   output.onstatechange()
   assert.equal(states.at(-1), false)
@@ -220,6 +226,7 @@ test('The speaker follows actual playback even if the saved preference is on', a
   disableSounds()
   assert.equal(states.length, count)
   assert.equal(output.onstatechange, null)
+  assert.equal(session.type, 'auto')
 })
 
 test('A reload starts the output, skips blocked cues and retries a failed clip on the first tap', async t => {
