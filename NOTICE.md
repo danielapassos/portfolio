@@ -1,6 +1,6 @@
 # Included materials
 
-The original application code and the sample media have separate terms.
+The [MIT License](LICENSE) covers the original application code, tests, build scripts and documentation. The material below has separate terms.
 
 ## Artwork and editorial material
 

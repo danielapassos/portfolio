@@ -58,6 +58,12 @@ To run just the snow tests, use `npm run test:e2e -- tests/snow.spec.mjs`. If yo
 - See [.env.example](.env.example) for optional settings. Set `SITE_URL` for canonical links and RSS. Set `PORTFOLIO_GITHUB_USER` to load a public GitHub calendar. Replace the [fallback snapshot](src/content/contributions.json) and [release dates](src/content/receipts.json) together. The example dates refer to work on the live site.
 - Analytics are off by default. The demo requests no indexing in [the root layout](src/app/layout.tsx). Review that setting, the metadata, social profiles, copy and artwork before publishing your own version.
 
+## License
+
+The original code, tests and build scripts use the [MIT License](LICENSE). You can reuse them in your own projects. Keep the copyright and license notice with the code.
+
+The sample writing, branding, artwork and sounds have [separate terms](NOTICE.md). The bundled fonts keep their own licenses.
+
 ## Credits
 
-[Kai Nair’s portfolio](https://ikeacrisp.com/) inspired the flip from an ID to passport stamps. [Scott Schiller’s SnowStorm](https://github.com/scottschiller/Snowstorm) is a fun way to study wind and pointer input. The [font notices and sample artwork terms](NOTICE.md) cover the material included with this demo.
+[Kai Nair’s portfolio](https://ikeacrisp.com/) inspired the flip from an ID to passport stamps. [Scott Schiller’s SnowStorm](https://github.com/scottschiller/Snowstorm) is a fun way to study wind and pointer input.
