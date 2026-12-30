@@ -1,10 +1,16 @@
-# portfolio
-
 [Portfolio website](https://www.danizer.es/) built with Next.js, React and TypeScript.
 
-[Run locally](#run-it)  [Components](#find-an-interaction)  [Asset kit](public/kit/README.md)  [References](docs/references.md)  [Agent guide](AGENTS.md)  [License](#license)
 
 [![Snow landing on my bio, with the skier underneath](docs/snow.jpg)](https://www.danizer.es/#snow)
+
+⬇️ Navigate
+[Run locally](#run-it)
+[Components](#find-an-interaction)
+[Asset kit](public/kit/README.md)
+[References](docs/references.md)
+[Agent guide](AGENTS.md)
+[License](#license)
+
 
 ## Run it
 
