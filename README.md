@@ -26,8 +26,10 @@ The [agent guide](AGENTS.md) covers customization, tests and publishing with Sit
 
 The GIFs show the components in motion. Select a preview to open the live example or the matching files. Run this repo locally for the full kit.
 
-[ID cards](#id-cards)  [Passport stamps](#passport-stamps)  [Collectible stamps](#collectible-stamps)  [Peelable stickers](#peelable-stickers)  [Postcard studio](#postcard-studio)  [3D buttons](#3d-buttons)<br>
-[Brushable snow](#brushable-snow)  [Skier’s backflip](#skiers-backflip)  [Contribution calendar](#contribution-calendar)  [Developer funnel](#developer-funnel)  [Contact dock](#contact-dock)  [Reading receipt](#reading-receipt)  [Sound effects](#sound-effects)
+<samp>[ID cards](#id-cards)               [Postcard studio](#postcard-studio)  [Skier’s backflip](#skiers-backflip)       [Contact dock](#contact-dock)   <br>
+[Passport stamps](#passport-stamps)        [3D buttons](#3d-buttons)       [Contribution calendar](#contribution-calendar)  [Reading receipt](#reading-receipt)<br>
+[Collectible stamps](#collectible-stamps)     [Brushable snow](#brushable-snow)   [Developer funnel](#developer-funnel)       [Sound effects](#sound-effects)  <br>
+[Peelable stickers](#peelable-stickers)</samp>
 
 Source links credit direct influences, related designs and tools. The [reference notes](docs/references.md) explain what each example shows.
 
@@ -87,7 +89,8 @@ Browse [60 transparent 3D icons](public/buttons/icons/) in the [asset kit](publi
 
 To draw a new one, add a shape and hue in [button-shapes.mjs](scripts/button-shapes.mjs) and run `npm run render:buttons`. The [renderer](scripts/render-buttons.mjs) bakes the highlights into a 384 × 384 WebP. See [more icon and button references](docs/references.md#3d-buttons).
 
-Source: [Aqua by Apple](https://www.apple.com/newsroom/2000/01/05Apple-Unveils-Mac-OS-X/), [Jelly 3D Icons by April Zhu](https://april-zhu.com/jellyicons), [3dicons by Vijay Verma](https://3dicons.co/)
+Source: [Lavendar Glossy Glass Icons](https://dribbble.com/shots/27791026-Lavendar-Glossy-Glass-Icons), [Design assets: 3D Glossy Icons](https://dribbble.com/shots/25193595-Design-assets-3D-Glossy-Icons), [Glossy 3D icon set for Umia](https://dribbble.com/shots/27733695--Glossy-3d-icon-set-for-Umia),<br>
+[Aqua by Apple](https://www.apple.com/newsroom/2000/01/05Apple-Unveils-Mac-OS-X/), [Jelly 3D Icons by April Zhu](https://april-zhu.com/jellyicons), [3dicons by Vijay Verma](https://3dicons.co/)
 
 ### Brushable snow
 
@@ -97,7 +100,11 @@ A DOM `Range` [measures each letter](src/components/passport/snowdrift.ts) after
 
 [Run the snow tests](#reproduce-the-snow-tests) or [compare demos and source code](docs/references.md#snow). Google’s 2011 effect was seasonal. You can still [wipe the frost in this recreation](https://elgoog.im/let-it-snow/).
 
-Source: [Winter by Fluri](https://fluri.xyz/winter/#playground), [Let It Snow by Google](https://www.google.com/search?q=let+it+snow), [SnowStorm by Scott Schiller](https://www.schillmania.com/projects/snowstorm/), [jQuery Snowfall by Jason Brown](https://somethinghitme.com/2011/10/05/jquery-snowfall-1-5-update-now-with-snow-buildup/)
+Source: **Brushing and wiping**<br>
+[Winter by Fluri](https://fluri.xyz/winter/#playground), [Let It Snow by Google](https://www.google.com/search?q=let+it+snow), [Interactive Canvas Snowfall by Eduard Danilov](https://eduarddanilov.github.io/snowfall/index.html), [Window Frost by Mykyta Chernenky](https://mykytachernenky.github.io/window-frost/), [Wipe Falling Snow by so1gging](https://github.com/so1gging/wipe-falling-snow), [Wiping Snow by Sopiro](https://sopiro.github.io/wiping_snow_js/)
+
+Source: **Falling and settling**<br>
+[Xsnow by Rick Jansen](https://www.ratrabbit.nl/ratrabbit/xsnow/history/index.html), [SnowStorm by Scott Schiller](https://www.schillmania.com/projects/snowstorm/), [jQuery Snowfall by Jason Brown](https://somethinghitme.com/2011/10/05/jquery-snowfall-1-5-update-now-with-snow-buildup/), [JavaScript HTML5 Canvas Snow in 3D by Seb Lee-Delisle](https://seb.ly/2010/11/javascript-html5-canvas-snow-in-3d/), [Let It Snow by Pete R.](https://github.com/peachananr/let_it_snow)
 
 ### Skier’s backflip
 

@@ -51,6 +51,14 @@ Try brushing across the top of a letter while the snow is still falling on [the 
 - [3dicons by Vijay Verma](https://3dicons.co/) pairs a consistent lighting setup with a large family of objects. The [project files](https://github.com/realvjy/3dicons) are worth exploring if you work in Blender.
 - [Fluent Emoji by Microsoft](https://github.com/microsoft/fluentui-emoji) lets you compare several treatments of a single silhouette, including flat and three-dimensional versions.
 
+### Glossy icon sets on Dribbble
+
+- [Lavendar Glossy Glass Icons](https://dribbble.com/shots/27791026-Lavendar-Glossy-Glass-Icons)
+- [Design assets: 3D Glossy Icons](https://dribbble.com/shots/25193595-Design-assets-3D-Glossy-Icons)
+- [Glossy 3D icon set for Umia](https://dribbble.com/shots/27733695--Glossy-3d-icon-set-for-Umia)
+
+For a small button, try the same shape on a dark background and on white. Watch the colored reflections along the edge and check that the gaps in the icon stay open at 46 pixels, the smallest size [in the snow](../src/components/about.module.css).
+
 ### Compare individual shapes
 
 | Shape in the kit | Visual references | Detail to look for |
