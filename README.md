@@ -246,11 +246,12 @@ Tab to the skier and press Space. A [button follows him across the canvas](src/c
 
 <a href="https://www.danizer.es/#building"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/components/contribution-calendar.jpg"><img src="docs/components/contribution-calendar.gif" width="100%" alt="A release day on the contribution calendar prints a small receipt."></picture></a>
 
-Select a [release date](src/content/receipts.json) to print a [shipping receipt](src/components/receipt-printer.tsx). The [calendar](src/components/building.tsx) matches releases to [GitHub contributions](src/lib/parse-calendar.ts) by UTC day so the receipt stays with the right square as the weeks shift.
+Juliette’s Building component inspired this [calendar](src/components/building.tsx). I added a [receipt printer](src/components/receipt-printer.tsx). Select a [release date](src/content/receipts.json) to see what shipped that day. Matching releases to [GitHub contributions](src/lib/parse-calendar.ts) by UTC date keeps each receipt on the right square as the weeks shift.
 
 <details>
 <summary>Credits</summary>
 
+[Building by Juliette (@shedsgns)](https://shedsgns.me/#Building-title)\
 [Contributions calendar by GitHub](https://docs.github.com/en/account-and-profile/concepts/contributions-on-your-profile)
 
 </details>

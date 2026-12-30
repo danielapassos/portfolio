@@ -1,7 +1,7 @@
 # Design and code references
 
 [Portfolio](../README.md) &nbsp; [Snow](#snow) &nbsp; [3D buttons](#3d-buttons)<br>
-[ID cards](#id-cards) &nbsp; [Stamps](#stamps) &nbsp; [Stickers](#stickers)
+[ID cards](#id-cards) &nbsp; [Stamps](#stamps) &nbsp; [Stickers](#stickers) &nbsp; [Building](#building)
 
 Kai Nair’s portfolio inspired the ID flip. The caps and coasters I saved on Cosmos inspired the collectible stamps. I found the snow demos and 3D icon studies later while researching how other people built similar effects. Each linked project has its own terms. The [asset kit](../public/kit/README.md) explains what you can reuse from this repository.
 
@@ -157,3 +157,9 @@ Select [Stickers](https://www.danizer.es/#stickers) and hold a design to lift it
 
 - [Sticker.js by Jongmin Kim](https://github.com/cmiscm/stickerjs) shows a CSS peel with no dependencies. Compare the [example files](https://github.com/cmiscm/stickerjs/tree/master/example) and [JavaScript implementation](https://github.com/cmiscm/stickerjs/blob/master/sticker.js).
 - [Sticker Peel by React Bits](https://reactbits.dev/animations/sticker-peel) demonstrates a draggable peel. The [React component](https://github.com/DavidHDev/react-bits/blob/main/src/content/Animations/StickerPeel/StickerPeel.jsx) shows how the fold responds to movement. See MDN’s [clip-path guide](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/clip-path) for the clipping geometry.
+
+## Building
+
+[Building by Juliette (@shedsgns)](https://shedsgns.me/#Building-title) inspired the GitHub calendar on [my portfolio](https://www.danizer.es/#building). I wanted to show what shipped on a particular day. In the demo, select December 17, 2026 to print the receipt for brushable snow.
+
+To add your own receipt, put its date, commit, title, artwork key and destination in [receipts.json](../src/content/receipts.json). The [Building component](../src/components/building.tsx) counts UTC days from the first date in the grid to find the matching square. The [receipt printer](../src/components/receipt-printer.tsx) links back to the feature.
