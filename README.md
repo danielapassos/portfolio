@@ -3,14 +3,9 @@
 
 [![Snow landing on my bio, with the skier underneath](docs/snow.jpg)](https://www.danizer.es/#snow)
 
-⬇️ Navigate
-[Run locally](#run-it)
-[Components](#find-an-interaction)
-[Asset kit](public/kit/README.md)
-[References](docs/references.md)
-[Agent guide](AGENTS.md)
-[License](#license)
-
+⬇️ Navigate<br>
+[Run locally](#run-it) &nbsp; [Components](#find-an-interaction) &nbsp; [Asset kit](public/kit/README.md)<br>
+[References](docs/references.md) &nbsp; [Agent guide](AGENTS.md) &nbsp; [License](#license)
 
 ## Run it
 
