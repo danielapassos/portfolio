@@ -37,7 +37,7 @@ Source links credit direct influences, related designs and tools. The [reference
 
 <a href="https://www.danizer.es/#id"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/components/id-cards.jpg"><img src="docs/components/id-cards.gif" width="100%" alt="Four ID designs flip to a page of stamps."></picture></a>
 
-Open **Card settings** above the ID. Turn **Shuffle on refresh** off to keep the current design or choose a specific card. Turn it back on to draw a random front each time the page loads. The browser remembers your choice.
+Open **Card settings** above the ID. Turn **Shuffle on refresh** off to keep the current design or choose a specific card. With shuffle on, each round shows all four designs once in random order. A new round starts with a different card from the one you just saw. The browser remembers your choice.
 
 To change the default for new visitors, set `defaultCard` in [card-edition.ts](src/components/passport/card-edition.ts) to `shuffle`, `ltu`, `rg`, `cin` or `classic` (the engraved blue ID). The front is selected before paint. All four share the [flip animation](src/components/passport/passport.tsx).
 
@@ -69,7 +69,7 @@ Source: [Milk cap pin by Arthur Coppens](https://www.cosmos.so/e/2086976841), [B
 
 <a href="https://www.danizer.es/#stickers"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/components/peelable-stickers.jpg"><img src="docs/components/peelable-stickers.gif" width="100%" alt="A sticker peels away and lands on the ID."></picture></a>
 
-[Hold for 300 ms](src/components/passport/sticker-kit.tsx) to lift a sticker, then drag it onto the ID. The [saved coordinates](src/components/passport/sticker-layout.ts) are percentages, so the stickers stay put when the card resizes.
+Select **Stickers** next to the flip icon to spread the stickers around the ID. Tap one to place it, or [hold for 300 ms](src/components/passport/sticker-kit.tsx) to lift it and drag it into place. The [saved coordinates](src/components/passport/sticker-layout.ts) are percentages, so the stickers stay put when the card resizes.
 
 Source: [Sticker Peel by React Bits](https://reactbits.dev/animations/sticker-peel)
 
@@ -87,7 +87,11 @@ Source: [Postcard Studio by Dani Bauer](https://www.danizer.es/projects/postcard
 
 Browse [60 transparent 3D icons](public/buttons/icons/) in the [asset kit](public/kit/README.md). Each one works on its own. Add the [optional CSS](public/buttons/button.css) for hover, press and reduced motion.
 
-To draw a new one, add a shape and hue in [button-shapes.mjs](scripts/button-shapes.mjs) and run `npm run render:buttons`. The [renderer](scripts/render-buttons.mjs) bakes the highlights into a 384 × 384 WebP. See [more icon and button references](docs/references.md#3d-buttons).
+To draw a new icon, add a shape and hue in [button-shapes.mjs](scripts/button-shapes.mjs) and run `npm run render:buttons`. The [renderer](scripts/render-buttons.mjs) bakes the highlights into a 384 × 384 WebP. See [more icon and button references](docs/references.md#3d-buttons).
+
+<a href="https://www.danizer.es/#snow"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/components/falling-buttons.jpg"><img src="docs/components/falling-buttons.gif" width="100%" alt="Three 3D buttons fall with the snow, bounce once and settle around the bio."></picture></a>
+
+On [the live site](https://www.danizer.es/#snow), each page load has a 25% chance of dropping one to three buttons with the snow. The other 75% get just the snow. [The draw](src/lib/shortcuts.ts) picks from About, Building, Writing, GitHub, X and LinkedIn. It also picks a different spot for each button. With reduced motion, the buttons appear in place.
 
 Source: [Lavendar Glossy Glass Icons](https://dribbble.com/shots/27791026-Lavendar-Glossy-Glass-Icons), [Design assets: 3D Glossy Icons](https://dribbble.com/shots/25193595-Design-assets-3D-Glossy-Icons), [Glossy 3D icon set for Umia](https://dribbble.com/shots/27733695--Glossy-3d-icon-set-for-Umia),<br>
 [Aqua by Apple](https://www.apple.com/newsroom/2000/01/05Apple-Unveils-Mac-OS-X/), [Jelly 3D Icons by April Zhu](https://april-zhu.com/jellyicons), [3dicons by Vijay Verma](https://3dicons.co/)
@@ -183,11 +187,11 @@ npx playwright install chromium --only-shell
 npm run test:e2e
 ```
 
-To run just the snow tests, use `npm run test:e2e -- tests/snow.spec.mjs`. If you edit the bio or font, remeasure the pointer path. To regenerate the snow textures, run `npm run render:snow`.
+To run just the snow tests, use `npm run test:e2e -- tests/snow.spec.mjs tests/shortcuts.spec.mjs`. The [button tests](tests/shortcuts.spec.mjs) cover both draws and reduced motion. If you edit the bio or font, remeasure the pointer path. To regenerate the snow textures, run `npm run render:snow`.
 
 ## Adapt the demo
 
-- Start with the [bio](src/components/about.tsx), [card text](src/components/passport/id-front.tsx), [portrait](src/components/passport/portrait.tsx), [work history](src/components/work.tsx) and [links](src/components/contact.tsx). Change the corresponding accessible labels too. Keep personal documents and document numbers out of your fork.
+- Start with the [bio](src/components/about.tsx), [card text](src/components/passport/id-front.tsx), [portrait](src/components/passport/portrait.tsx), [work history](src/components/work.tsx), [contact dock](src/components/contact.tsx) and [social links](src/lib/shortcuts.ts). Change the corresponding accessible labels too. Keep personal documents and document numbers out of your fork.
 - [Writing](src/content/writing.json) and the [archive examples](src/content/lead-devrel.json) feed the homepage, RSS, sitemap and reading receipt. The renderer expects reviewed HTML from these local files. Never pass it untrusted input. The demo includes a [photo essay](src/components/writing/billboard-essay.tsx), a [funnel](src/components/writing/developer-funnel.tsx) and a [checklist](src/components/writing/checklist.tsx).
 - The original films and portrait are omitted. If you add your own films, see [the player](src/components/writing/city-teasers.tsx) for chapter timing, credits and accessibility text. Update those alongside the media.
 - See [.env.example](.env.example) for optional settings. Set `SITE_URL` for canonical links and RSS. Set `PORTFOLIO_GITHUB_USER` to load a public GitHub calendar. Replace the [fallback snapshot](src/content/contributions.json) and [release dates](src/content/receipts.json) together. The example dates refer to work on the live site.

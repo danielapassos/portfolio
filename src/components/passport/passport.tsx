@@ -1,11 +1,12 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { PointerEvent } from 'react'
 import { ArrowDown, RefreshCw } from 'lucide-react'
 import { track } from '@/lib/analytics'
 import { playCardEntrance, playSound, soundRunning, subscribeSoundOutput } from '@/lib/sounds'
 import { IdFront } from './id-front'
+import { cardVisit } from './card-edition'
 import { CardOptions } from './card-options'
 import type { Collection } from '@/lib/stamp-collection'
 import { StampPicker } from '../stamp-picker'
@@ -20,11 +21,18 @@ export function Passport({ snow }: { snow: boolean }) {
   const [reverse, setReverse] = useState(false)
   const [cleared, setCleared] = useState(false)
   const surface = useRef<HTMLButtonElement>(null)
+  const visited = useRef(false)
   const { holder, open, setOpen, front, toggle, editor, floating, close } = useStickerKit(surface, reverse)
   const layer = useRef<Brush>(null)
   const start = useRef<{ x: number; y: number } | null>(null)
   const canFlip = useRef(false)
   const clearHint = useCallback(() => setCleared(true), [])
+
+  useLayoutEffect(() => {
+    if (visited.current) return
+    visited.current = true
+    window.dispatchEvent(new Event(cardVisit))
+  }, [])
 
   useEffect(() => { if (!snow) setCleared(false) }, [snow])
 
@@ -95,13 +103,17 @@ export function Passport({ snow }: { snow: boolean }) {
       {snow && <Snowfall />}
       <div ref={holder} className={styles.holder}>
         {!open && !reverse && <CardOptions />}
-        <button type="button" className={styles.flipIcon} aria-label="Flip ID"
-          aria-pressed={reverse} onClick={() => {
-            if (open) close(false)
-            flip()
-          }}>
-          <RefreshCw size={19} strokeWidth={1.7} aria-hidden="true" />
-        </button>
+        <div className={styles.controls}>
+          {!reverse && toggle}
+          <button type="button" className={styles.flipIcon} aria-label="Flip ID"
+            aria-pressed={reverse} onClick={() => {
+              if (open) close(false)
+              flip()
+            }}>
+            <RefreshCw size={19} strokeWidth={1.7} aria-hidden="true" />
+          </button>
+        </div>
+        {open && editor}
         <div className={styles.stageButton} onPointerDown={point}
           onPointerDownCapture={() => { canFlip.current = false }}
           onPointerMove={point} onPointerLeave={reset} onPointerCancel={reset}
@@ -153,9 +165,11 @@ export function Passport({ snow }: { snow: boolean }) {
             : <IdFront description />}
         </span>
         {floating}
-        <div className={styles.controls}>
-          {open ? editor : reverse ? <StampPicker value={collection} onChange={setCollection} /> : toggle}
-        </div>
+        {reverse && (
+          <div className={styles.stampControls}>
+            <StampPicker value={collection} onChange={setCollection} />
+          </div>
+        )}
         {snow && !reverse && !cleared && !open && (
           <span className={styles.hint} aria-hidden="true">
             <svg width="47" height="39" viewBox="0 0 47 39" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round">

@@ -6,7 +6,7 @@ import styles from './passport.module.css'
 import { snowTuft } from './snowdrift'
 import { smooth } from './snow-texture'
 import { jumpDuration, skiRun } from './skier'
-import { prepareDrop, snowDump } from './snow-dump'
+import { landButton, prepareDrop, snowDump } from './snow-dump'
 
 // Only the occasional close flake is large enough to see its six branches.
 function crystal(ctx: CanvasRenderingContext2D, x: number, y: number, radius: number, turn: number, dark: boolean) {
@@ -54,7 +54,13 @@ export function Snowfall({ bio = false }: { bio?: boolean }) {
     const target = skier.current
     let waiting = powder && !media.matches ? prepareDrop() : undefined
     let dump: ReturnType<typeof snowDump> | undefined
+    if (waiting && section) section.dataset.snowDrop = 'waiting'
+    function finishDrop() {
+      section?.removeAttribute('data-snow-drop')
+      section?.querySelectorAll<HTMLElement>('[data-airborne]').forEach(landButton)
+    }
     function settle() {
+      finishDrop()
       waiting = undefined
       dump = undefined
       if (powder) {
@@ -144,6 +150,7 @@ export function Snowfall({ bio = false }: { bio?: boolean }) {
         // Drop the load as soon as the first line clears the bottom edge.
         else if (waiting && top + firstLine <= viewport && layer?.style.opacity === '1') {
           dump = snowDump(powder, heading, tuft, viewport, waiting)
+          if (section) section.dataset.snowDrop = 'falling'
           waiting = undefined
           playSound('snow')
         }
@@ -230,6 +237,7 @@ export function Snowfall({ bio = false }: { bio?: boolean }) {
     }
     media.addEventListener('change', update)
     return () => {
+      finishDrop()
       cancelAnimationFrame(handle)
       window.removeEventListener('scroll', update)
       surface?.style.removeProperty('--flurry')

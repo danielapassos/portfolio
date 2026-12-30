@@ -95,8 +95,89 @@
   .dust { opacity: 1; }
 }
 .about:has([data-clearing]) .dust { color: transparent; transition: color .28s ease-out; }
+
+/* Only the links take pointer events. The snow in between stays brushable. */
+.shortcuts {
+  position: absolute;
+  inset: 0;
+  max-width: 1390px;
+  margin-inline: auto;
+  z-index: 3;
+  pointer-events: none;
+}
+.shortcuts a {
+  position: absolute;
+  width: clamp(46px, 5.35vw, 68px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 36%;
+  pointer-events: auto;
+  touch-action: manipulation;
+  user-select: none;
+}
+.shortcuts [data-spot=upper-left] { left: calc(19% + var(--dx)); top: calc(96px + var(--dy)); }
+.shortcuts [data-spot=top] { left: calc(50% + var(--dx)); top: calc(53px + var(--dy)); }
+.shortcuts [data-spot=upper-right] { left: calc(81% + var(--dx)); top: calc(92px + var(--dy)); }
+.shortcuts [data-spot=lower-left] { left: min(18% + var(--dx), 50% - 88px); top: calc(100% - var(--after-control) + 5px + var(--dy)); }
+/* The ski tracks descend toward the right edge of the page. */
+.shortcuts [data-spot=lower-right] { left: calc(75% + var(--dx)); top: calc(100% - 76px + var(--dy)); }
+@media (min-width: 1160px) {
+  .shortcuts [data-spot=upper-left] { left: min(10% + var(--dx), 50% - 504px); top: calc(41% + var(--dy)); }
+  .shortcuts [data-spot=upper-right] { left: max(90% + var(--dx), 50% + 504px); top: calc(35% + var(--dy)); }
+}
+.shortcuts img {
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  transform: rotate(var(--tilt));
+  filter: drop-shadow(0 3px 2px #273d562e) drop-shadow(0 1px 0 #17233929);
+  transition: transform .36s cubic-bezier(.24,1.6,.37,1), filter .18s;
+}
+.shortcuts a::after {
+  content: attr(aria-label);
+  position: absolute;
+  top: calc(100% + 3px);
+  left: 50%;
+  translate: -50% 0;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -.02em;
+  text-shadow: 0 0 4px var(--paper);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .18s;
+}
+.shortcuts a:focus-visible::after { opacity: 1; }
+@media (hover: hover) {
+  .shortcuts a:hover::after { opacity: 1; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .shortcuts a:hover img {
+    transform: translateY(-9%) rotate(calc(var(--tilt) * -.55)) scale(1.1);
+    filter: drop-shadow(0 7px 4px #25375038);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* A keyboard visitor can go straight to the final position. */
+  .about[data-snow-drop=waiting] .shortcuts a:not(:focus-visible) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .about[data-snow-drop=falling] .shortcuts a[data-airborne]:not(:focus-visible) {
+    transform: var(--flight);
+    will-change: transform;
+    pointer-events: none;
+  }
+  .shortcuts a:active img {
+    transform: translateY(4%) rotate(var(--tilt)) scale(1.07,.8);
+    transition-duration: .08s;
+  }
+}
 @media (max-width: 680px) {
   .about { --after-control: 95px; }
+  .shortcuts [data-spot=upper-left] { top: calc(82px + var(--dy)); }
+  .shortcuts [data-spot=upper-right] { top: calc(78px + var(--dy)); }
+  .shortcuts [data-spot=lower-right] { top: calc(100% - 57px + var(--dy) * .5); }
   .wrap {
     padding-block: calc(150px + var(--lead)) calc(68px + var(--tail));
   }

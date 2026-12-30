@@ -2,7 +2,7 @@
 
 import { Check, Pin, Shuffle } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { cardStorage, defaultCard, editions, readPreference, type CardEdition, type CardPreference } from './card-edition'
+import { cardStorage, defaultCard, editions, readPreference, roundStorage, type CardEdition, type CardPreference } from './card-edition'
 import styles from './card-options.module.css'
 
 const titles: Record<CardEdition, string> = {
@@ -39,6 +39,11 @@ export function CardOptions() {
     setChoice(next)
     try {
       localStorage.setItem(cardStorage, next)
+      // Count the pinned design as the first card in the new round.
+      const current = document.documentElement.dataset.card
+      if (next === 'shuffle' && editions.some(id => id === current)) {
+        localStorage.setItem(roundStorage, JSON.stringify([current]))
+      }
       setTemporary(false)
     } catch { setTemporary(true) }
   }

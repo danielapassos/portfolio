@@ -3,17 +3,18 @@
 import { Check, Copy } from 'lucide-react'
 import { FaGithub, FaLinkedin, FaXTwitter } from 'react-icons/fa6'
 import { useEffect, useState, type DOMAttributes } from 'react'
+import { profiles } from '@/lib/shortcuts'
 import { playSound } from '@/lib/sounds'
 import styles from './work.module.css'
 
 const handle = '@danizeres'
 const links = [
-  { label: 'X', href: 'https://x.com/danizeres', Icon: FaXTwitter },
-  { label: 'LinkedIn', href: 'https://linkedin.com/in/danipassos', Icon: FaLinkedin },
-  { label: 'GitHub', href: 'https://github.com/danielapassos', Icon: FaGithub, newTab: true },
+  { label: 'X', href: profiles.X, Icon: FaXTwitter },
+  { label: 'LinkedIn', href: profiles.LinkedIn, Icon: FaLinkedin },
+  { label: 'GitHub', href: profiles.GitHub, Icon: FaGithub, newTab: true },
 ]
 
-function buttonSounds(index: number, activate?: () => void): DOMAttributes<HTMLElement> {
+export function buttonSounds(index: number, activate?: () => void): DOMAttributes<HTMLElement> {
   const tick = () => playSound('hover', .94 + .045 * index)
   return {
     onPointerEnter: event => {

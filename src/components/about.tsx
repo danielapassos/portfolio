@@ -1,7 +1,10 @@
 'use client'
 
-import { Fragment, useCallback, useEffect, useRef, useState, type PointerEvent } from 'react'
+import { Fragment, useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
+import Image from 'next/image'
 import { Wind } from 'lucide-react'
+import { pickSnowLinks } from '@/lib/shortcuts'
+import { buttonSounds } from './contact'
 import { Powder, type Brush } from './passport/powder'
 import { Snowfall } from './passport/snowfall'
 import styles from './about.module.css'
@@ -14,6 +17,38 @@ const teams = [
 ]
 
 const motionPreference = () => matchMedia('(prefers-reduced-motion: reduce)')
+
+// Draw only in the browser and keep the result (including an empty one)
+// through snow replays, theme changes and trips to a post and back.
+let pageLinks: ReturnType<typeof pickSnowLinks> | undefined
+
+function SnowLinks({ onAbout }: { onAbout: () => void }) {
+  const [links, setLinks] = useState<ReturnType<typeof pickSnowLinks>>([])
+  useEffect(() => {
+    pageLinks ??= pickSnowLinks()
+    setLinks(pageLinks)
+  }, [])
+
+  if (!links.length) return null
+  return (
+    <nav aria-label="Snow shortcuts" className={styles.shortcuts}>
+      <span id="snow-new-tab" hidden>Opens in a new tab</span>
+      {links.map(({ label, href, icon, spot, x, y, tilt }, index) => {
+        const external = href.startsWith('https://')
+        return (
+          <a key={href} href={href} data-spot={spot} aria-label={label}
+            aria-describedby={external ? 'snow-new-tab' : undefined}
+            target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}
+            style={{ '--dx': x + '%', '--dy': y + 'px', '--tilt': tilt + 'deg' } as CSSProperties}
+            {...buttonSounds(index + 1, href === '#about' ? onAbout : undefined)}>
+            <Image src={`/${external ? 'images/buttons' : 'buttons/icons'}/${icon}.webp`} width={64} height={64} alt=""
+              loading="eager" draggable={false} unoptimized />
+          </a>
+        )
+      })}
+    </nav>
+  )
+}
 
 function TeamName({ covered, revealed }: { covered: boolean; revealed: boolean }) {
   const [frame, setFrame] = useState({ current: 0, previous: 0 })
@@ -215,6 +250,7 @@ export function About() {
           Activate to cycle through {teams.slice(1).join(', ')}. Escape restores the full team name.
         </span>
       </div>
+      <SnowLinks onAbout={() => brush.current?.blow()} />
     </section>
   )
 }

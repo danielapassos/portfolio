@@ -66,23 +66,60 @@
 }
 .editor {
   position: absolute;
-  top: -8px;
-  width: min(100vw - 12px, clamp(264px, 80%, 336px));
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr)) 44px;
-  align-items: center;
-  animation: unwrap .32s cubic-bezier(.23,.85,.22,1.12) backwards;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  /* Use the ID's dimensions for both placement and the outward animation. */
+  container-type: size;
+  --size: clamp(52px, 15cqw, 70px);
+  --gap: clamp(44px, 15svh - 55px, 68px);
+  --side: clamp(54px, (100vw - 100cqw) * .24, 80px);
 }
-.slot, .close { display: grid; place-items: center; min-height: 44px; }
-.slot { padding: 12%; aspect-ratio: 1; }
+.slot {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  translate: -50% -50%;
+  width: var(--size);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+}
+.slot[data-sticker=plane]    { --x: 18cqw; --y: calc(-1 * var(--gap)); --delay: 35ms; }
+.slot[data-sticker=computer] { --x: calc(100cqw + var(--side)); --y: 30cqh; --width: 85%; }
+.slot[data-sticker=brasil]   { --x: 27cqw; --y: calc(100cqh + var(--gap) + 8px); --delay: 105ms; }
+.slot[data-sticker=skis]     { --x: calc(-1 * var(--side)); --y: 60cqh; --width: 78%; --delay: 70ms; }
+.slot[data-sticker=tools]    { --x: 81cqw; --y: calc(100cqh + var(--gap) - 4px); --width: 79%; --delay: 70ms; }
+.slot .vinyl { width: var(--width, 100%); }
 .slot:is([aria-pressed=true], [data-held=true]) .vinyl {
   opacity: .24;
   filter: grayscale(.65);
 }
-.close { color: var(--muted); border-radius: 50%; }
-.close:hover { background: var(--quiet); color: var(--ink); }
-@keyframes unwrap {
-  from { opacity: 0; transform: translateY(-10px) scale(.95); }
+/* Fan out above and below the card on narrow screens, leaving the
+   top right clear for closing the sheet and flipping the ID. */
+@media (max-width: 719px) {
+  .editor { --gap: clamp(36px, 14svh - 54px, 61px); --size: clamp(52px, 15cqw, 62px); }
+  .slot[data-sticker=plane]    { --x: 9cqw; }
+  .slot[data-sticker=computer] { --x: 50cqw; --y: calc(-1 * var(--gap) - 12px); }
+  .slot[data-sticker=brasil]   { --x: 8cqw; --y: calc(100cqh + var(--gap)); }
+  .slot[data-sticker=skis]     { --x: 91cqw; --y: calc(100cqh + var(--gap)); }
+  .slot[data-sticker=tools]    { --x: 49cqw; --y: calc(100cqh + var(--gap) + 19px); }
+}
+@media (min-width: 480px) and (max-height: 620px), (min-width: 390px) and (max-height: 485px) {
+  .editor {
+    --side: clamp(36px, (100vw - 100cqw) * .24, 65px);
+    --size: clamp(44px, (100vw - 100cqw) * .28, min(56px, 21cqw));
+  }
+  .slot[data-sticker=plane]    { --x: calc(-1 * var(--side)); --y: 15cqh; }
+  .slot[data-sticker=skis]     { --x: calc(-1 * var(--side)); --y: 50cqh; }
+  .slot[data-sticker=brasil]   { --x: calc(-1 * var(--side)); --y: 85cqh; }
+  .slot[data-sticker=computer] { --x: calc(100cqw + var(--side)); --y: 25cqh; }
+  .slot[data-sticker=tools]    { --x: calc(100cqw + var(--side)); --y: 75cqh; }
+}
+@keyframes spread {
+  from { opacity: 0; scale: .46; translate: calc((50cqw - var(--x)) * .23) calc((50cqh - var(--y)) * .23); }
+  66% { scale: 1.06; }
 }
 @keyframes land {
   from { transform: translateY(-12%) rotate(-8deg) scale(1.31); }
@@ -90,6 +127,7 @@
   to { transform: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .slot .vinyl { animation: spread .38s cubic-bezier(.18,.8,.28,1) var(--delay, 0ms) backwards; }
   .applied { animation: land .3s ease-out; }
 }
 @media (hover: hover) {
@@ -104,8 +142,4 @@
 .applied:active .vinyl, .slot:active .vinyl {
   --curl: 78cqw;
   transform: translateY(-7%) rotate(-5deg);
-}
-@media (min-width: 480px) and (max-height: 485px) {
-  .editor { position: static; width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .close { width: 44px; justify-self: center; }
 }

@@ -28,6 +28,42 @@ function landingZones(heading: HTMLElement) {
   return zones
 }
 
+export function landButton(button: HTMLElement) {
+  button.removeAttribute('data-airborne')
+  button.style.removeProperty('--flight')
+}
+
+// Measure the CSS landing spots once. Use the powder's clock and viewport
+// coordinates so the buttons also track the snow during a fast scroll.
+function fallingButtons(heading: HTMLElement, text: DOMRect, first: number, duration: number) {
+  const links = heading.closest('section')?.querySelectorAll<HTMLElement>('a[data-spot]')
+  const buttons = Array.from(links ?? [], (link, i) => {
+    const rect = link.getBoundingClientRect()
+    const depth = (rect.top + rect.height / 2 - text.top) / text.height
+    const hit = first + duration * Math.max(0, Math.min(1, depth)) + i * 44
+    const side = rect.left + rect.width / 2 < text.left + text.width / 2 ? -1 : 1
+    return { link, side, hit, bottom: rect.bottom - text.top, flight: 490 + i * 24 }
+  })
+  for (const { link } of buttons) link.dataset.airborne = ''
+  return (elapsed: number, top: number) => {
+    for (const { link, side, hit, bottom, flight } of buttons) {
+      const age = elapsed - hit
+      if (age >= 220) {
+        if (link.hasAttribute('data-airborne')) landButton(link)
+        continue
+      }
+      const t = Math.max(0, Math.min(1, 1 + age / flight))
+      const lift = 1 - t * (.18 + .82 * t)
+      const bounce = Math.max(0, age / 220)
+      const hop = 4 * bounce * (1 - bounce)
+      const x = side * (24 * lift + 3 * hop)
+      const y = -(top + bottom + 12) * lift - 12 * hop
+      const turn = side * (24 * lift - 5 * hop)
+      link.style.setProperty('--flight', 'translate3d(' + x + 'px,' + y + 'px,0) rotate(' + turn + 'deg)')
+    }
+  }
+}
+
 export function snowDump(
   powder: HTMLElement, heading: HTMLElement, tuft: HTMLCanvasElement, height: number,
   { sheet, edge }: ReturnType<typeof prepareDrop>,
@@ -68,9 +104,15 @@ export function snowDump(
     : 'linear-gradient(#000 46%, transparent 54%)'
   powder.style.maskSize = '100% 200%'
   powder.style.maskRepeat = 'no-repeat'
-  const start = performance.now()
+  const moveButtons = fallingButtons(heading, text, first, duration)
+  // The first composite of the powder can stall a frame on mobile. Use
+  // the same step limit as the flurry so the whole drop cannot disappear.
+  let previous = performance.now()
+  let elapsed = 0
   return (ctx: CanvasRenderingContext2D, now: number, top: number) => {
-    const elapsed = Math.max(0, now - start)
+    elapsed += Math.max(0, Math.min(48, now - previous))
+    previous = now
+    moveButtons(elapsed, top)
     const front = text.top - box.top + (elapsed - first) * text.height / duration
     const position = Math.max(0, Math.min(1, 1 - front / box.height))
     powder.style.maskPosition = 'center ' + position * 100 + '%'

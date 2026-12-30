@@ -4,11 +4,12 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { runInNewContext } from 'node:vm'
-import { cardScript, cardStorage, defaultCard, editions } from '../src/components/passport/card-edition.ts'
+import { cardScript, cardStorage, cardVisit, defaultCard, editions, roundStorage } from '../src/components/passport/card-edition.ts'
 import { spread } from '../src/components/passport/stamp-layout.ts'
 import { cardRatio, designs, initial, position, restore, sheet } from '../src/components/passport/sticker-layout.ts'
 import { ticket } from '../src/components/receipt/ticket.ts'
 import { bend, columns, points, rows, sheetRatio, stride, stub, triangles, visibleFeed } from '../src/components/receipt/ribbon.ts'
+import { pickSnowLinks } from '../src/lib/shortcuts.ts'
 import { canMeasure, cleanEvent, linkDetails } from '../src/lib/analytics.ts'
 import {
   disableSounds, enableSounds, playSound, soundPreference, soundRunning,
@@ -350,34 +351,130 @@ test('Mobile sound defaults on, waits for a tap, and releases playback on mute o
   assert.equal(soundPreference('off'), false)
 })
 
-test('Shuffle mode draws one ID front in equal quarters', () => {
+function visitCard({ localStorage, sessionStorage, pathname = '/', roll = 0, shuffle = true } = {}) {
+  const dataset = { theme: 'dark' }
+  const store = shuffle ? {
+    getItem: key => key === cardStorage ? 'shuffle' : localStorage.getItem(key),
+    setItem: (key, value) => localStorage.setItem(key, value),
+  } : localStorage
+  const window = Object.assign(new EventTarget(), { localStorage: store, sessionStorage })
+  const location = { pathname }
+  let draws = 0
+  const math = Object.create(Math)
+  math.random = () => { draws++; return roll }
+  runInNewContext(cardScript, { document: { documentElement: { dataset } }, window, location, Math: math })
+  return {
+    dataset, draws: () => draws,
+    enter() {
+      location.pathname = '/'
+      window.dispatchEvent(new Event(cardVisit))
+      return dataset.card
+    },
+    restore() { window.dispatchEvent(Object.assign(new Event('pageshow'), { persisted: true })) },
+  }
+}
+
+function savedRound(initial = null) {
+  const data = new Map([[roundStorage, initial]])
+  return { getItem: key => data.get(key), setItem: (key, value) => data.set(key, value) }
+}
+
+test('Each ID has an equal chance on first paint and hydration keeps it', () => {
   for (const [draw, expected] of [
     [0, 'ltu'], [.25 - Number.EPSILON, 'ltu'],
     [.25, 'rg'], [.5 - Number.EPSILON, 'rg'],
     [.5, 'cin'], [.75 - Number.EPSILON, 'cin'],
     [.75, 'classic'], [1 - Number.EPSILON, 'classic'],
   ]) {
-    const dataset = { theme: 'dark' }
-    let draws = 0
-    const math = Object.create(Math)
-    math.random = () => { draws++; return draw }
-    runInNewContext(cardScript, { document: { documentElement: { dataset } }, Math: math, localStorage: { getItem: () => 'shuffle' } })
-    assert.deepEqual(dataset, { theme: 'dark', card: expected })
-    assert.equal(draws, 1)
+    const home = visitCard({ roll: draw })
+    assert.deepEqual(home.dataset, { theme: 'dark', card: expected })
+    assert.equal(home.enter(), expected)
+    assert.equal(home.draws(), 1)
   }
   for (const asset of ['paper.svg', 'tide.svg', 'rg.svg', 'rg-seal.svg', 'cin.svg', 'stickers/computer.webp']) {
     assert.ok(existsSync('public/images/passport/' + asset), asset)
   }
 })
 
-test('A pinned front wins before paint and bad or blocked storage uses the configured default', () => {
-  const apply = getItem => {
-    const dataset = {}
-    const math = Object.create(Math)
-    math.random = () => 0.5
-    runInNewContext(cardScript, { document: { documentElement: { dataset } }, Math: math, localStorage: { getItem } })
-    return dataset.card
+test('Every four home loads show all four IDs, with no repeats between rounds', () => {
+  for (const first of [0, .25, .5, .75]) {
+    const localStorage = savedRound()
+    let previous
+    for (let round = 0; round < 5; round++) {
+      const seen = new Set()
+      for (const roll of [first, .63, .32, .99]) {
+        const id = visitCard({ localStorage, roll }).enter()
+        assert.notEqual(id, previous)
+        seen.add(id)
+        previous = id
+      }
+      assert.deepEqual(seen, new Set(editions))
+    }
   }
+})
+
+test('Only visits to the ID count, including client navigation and restored pages', () => {
+  const localStorage = savedRound()
+  const page = visitCard({ localStorage, pathname: '/writing' })
+  page.restore()
+  assert.equal(page.draws(), 0)
+  assert.equal(page.enter(), 'ltu')
+  assert.equal(page.enter(), 'rg')
+  page.restore()
+  assert.equal(page.dataset.card, 'cin')
+  assert.equal(visitCard({ localStorage }).enter(), 'classic')
+  assert.notEqual(visitCard({ localStorage, roll: .99 }).enter(), 'classic')
+})
+
+test('Damaged or unavailable ID storage never breaks the shuffle', () => {
+  for (const raw of ['{', '42', '["fake"]', '["rg","rg"]', '["ltu",null]']) {
+    const localStorage = savedRound(raw)
+    assert.equal(visitCard({ localStorage }).enter(), 'ltu')
+    assert.equal(visitCard({ localStorage }).enter(), 'rg')
+  }
+  const localStorage = { getItem: () => null, setItem() { throw new Error('Storage full') } }
+  const sessionStorage = savedRound()
+  assert.equal(visitCard({ localStorage, sessionStorage }).enter(), 'ltu')
+  assert.equal(visitCard({ localStorage, sessionStorage }).enter(), 'rg')
+  const noStorage = visitCard()
+  assert.deepEqual(editions.map(() => noStorage.enter()), editions)
+})
+
+test('Snow shortcuts appear on a quarter of refreshes and pick one to three unique links and spots', () => {
+  assert.deepEqual(pickSnowLinks(() => .25), [])
+  assert.deepEqual(pickSnowLinks(() => .99), [])
+  for (const [roll, count] of [[0, 1], [1 / 3, 2], [2 / 3, 3], [.999, 3]]) {
+    for (const edge of [0, .999]) {
+      const draws = [.25 - Number.EPSILON, roll]
+      const links = pickSnowLinks(() => draws.shift() ?? edge)
+      assert.equal(links.length, count)
+      assert.equal(new Set(links.map(link => link.href)).size, count)
+      assert.equal(new Set(links.map(link => link.spot)).size, count)
+      for (const { x, y, tilt } of links) {
+        assert.ok(Math.abs(x) <= 4 && Math.abs(y) <= 9 && Math.abs(tilt) <= 13)
+      }
+    }
+  }
+})
+
+test('Every snow shortcut has an icon and leads to the intended section or profile', () => {
+  const found = {}
+  for (let i = 0; i < 6; i++) {
+    const draws = [0, 0, (i + .5) / 6]
+    const [{ label, href, icon }] = pickSnowLinks(() => draws.shift() ?? .5)
+    const folder = href.startsWith('https:') ? 'public/images/buttons/' : 'public/buttons/icons/'
+    assert.ok(existsSync(folder + icon + '.webp'), label)
+    found[label] = href
+  }
+  assert.deepEqual(found, {
+    About: '#about', Building: '#building', Writing: '#writing',
+    GitHub: 'https://github.com/danielapassos', X: 'https://x.com/danizeres',
+    LinkedIn: 'https://linkedin.com/in/danipassos',
+  })
+})
+
+test('A pinned front wins before paint and bad or blocked storage uses the configured default', () => {
+  const apply = getItem => visitCard({ localStorage: { getItem }, roll: .5, shuffle: false }).dataset.card
   for (const id of editions) {
     assert.equal(apply(key => key === cardStorage ? id : null), id)
   }

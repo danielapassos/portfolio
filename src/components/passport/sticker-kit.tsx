@@ -63,8 +63,6 @@ export function useStickerKit(card: RefObject<HTMLButtonElement>, reverse: boole
       } else if (open) close()
     }
     function outside(event: globalThis.PointerEvent) {
-      // The flip button above the card must stay put until its click, even
-      // when dismissing the sticker sheet changes the landscape layout.
       if (open && !holder.current?.contains(event.target as Node)) close(false)
     }
     window.addEventListener('keydown', escape)
@@ -178,17 +176,19 @@ export function useStickerKit(card: RefObject<HTMLButtonElement>, reverse: boole
       }}><Vinyl id={id} /></button>
   })
 
+  const Icon = open ? X : Sticker
   const toggle = <button type="button" ref={trigger} className={cardStyles.action}
-    aria-label="Stickers" aria-expanded={open} onClick={event => {
+    aria-label={open ? 'Close stickers' : 'Stickers'} aria-expanded={open} onClick={event => {
+      if (open) return close()
       setOpen(true)
       playSound('foil')
       if (!event.detail) requestAnimationFrame(() => tray.current?.querySelector('button')?.focus())
-    }}><Sticker size={17} strokeWidth={1.65} /></button>
+    }}><Icon size={18} strokeWidth={1.7} aria-hidden="true" /></button>
 
   const editor = <div ref={tray} className={styles.editor} role="group" aria-label="Sticker sheet">
     {sheet.map(id => {
       const used = placed.some(mark => mark.id === id)
-      return <button key={id} className={styles.slot} type="button"
+      return <button key={id} className={styles.slot} type="button" data-sticker={id}
         aria-pressed={used} data-held={held === id} aria-label={designs[id].name}
         {...gestures(id, false)} onClick={event => {
           if (event.detail && suppressClick.current) return
@@ -197,9 +197,6 @@ export function useStickerKit(card: RefObject<HTMLButtonElement>, reverse: boole
           else put(position(id))
         }}><Vinyl id={id} /></button>
     })}
-    <button type="button" className={styles.close} aria-label="Close stickers" onClick={() => close()}>
-      <X size={17} strokeWidth={1.7} />
-    </button>
   </div>
 
   const floating = <>

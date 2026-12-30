@@ -13,7 +13,7 @@ This repository is a reusable Next.js portfolio. The sample runs locally without
 
 | Change | Files to start with |
 | --- | --- |
-| Name, bio, work and contact | `src/components/about.tsx`, `work.tsx`, `contact.tsx`, `wordmark.tsx` and `site-footer.tsx` |
+| Name, bio, work and contact | `src/components/about.tsx`, `work.tsx`, `contact.tsx`, `wordmark.tsx`, `site-footer.tsx` and `src/lib/shortcuts.ts` |
 | Card artwork, text and controls | `src/components/passport/id-front.tsx`, `portrait.tsx`, `card-edition.ts`, `card-options.tsx` and `passport.tsx` |
 | Writing, feed and metadata | `src/content/writing.json`, `lead-devrel.json`, `src/lib/posts.ts`, `src/app/layout.tsx`, `src/app/feed.xml/route.ts` and `src/app/sitemap.ts` |
 | Contributions and releases | `src/lib/github.ts`, `src/content/contributions.json` and `src/content/receipts.json` |
@@ -31,13 +31,15 @@ This repository is a reusable Next.js portfolio. The sample runs locally without
 
 ### ID and stamps
 
-- Set `defaultCard` in `src/components/passport/card-edition.ts` to `'shuffle'`, `'ltu'`, `'rg'`, `'cin'` or `'classic'`. A visitor’s saved choice overrides that default. The script in the root layout selects a front before paint. Keep its validation consistent with `readPreference`. Test a fresh profile and a returning visitor with storage blocked.
-- Preserve the `#id`, `#visas` and `#stickers` targets, Escape behavior, focus order and touch gestures. The sticker positions are percentages. Changes to the ID aspect ratio also affect stamp placement.
+- Set `defaultCard` in `src/components/passport/card-edition.ts` to `'shuffle'`, `'ltu'`, `'rg'`, `'cin'` or `'classic'`. A visitor’s saved choice overrides that default. The script in the root layout selects a front before paint. Keep its validation consistent with `readPreference`. Shuffle uses one of each design per round and prevents consecutive repeats across rounds. Test a fresh profile, a pinned front, re-enabling shuffle and a returning visitor with storage blocked.
+- Preserve the `#id`, `#visas` and `#stickers` targets, Escape behavior, focus order and touch gestures. The stickers open beside the flip control and surround the card. Check both touch targets and the stamp picker on the reverse at phone and desktop widths. The sticker positions are percentages. Changes to the ID aspect ratio also affect stamp placement.
 - Travel reads the four shared AVIF sheets. Clubs and Vintage use four rows of six WebPs each. Keep IDs unique across collections. For a replacement, update the corresponding row in `src/content/clubs.json` and add a transparent 480 × 480 WebP in `public/stamps/`. Run `npm run render:catalog`. If changing the row size, update layout, keyboard navigation, tray pagination and tests together.
 - The postcard editor preloads just the current collectible tray. Verify that a saved 1683 × 935 PNG includes stamps added from earlier trays. Check drag, resize, rotate, undo, redo and reset on a phone.
 
 ### 3D buttons
 
+- Edit `profiles` in `src/lib/shortcuts.ts` to update both the contact dock and the snowy bio. The draw in `pickSnowLinks` selects one to three distinct links on 25% of loads. For a local preview, temporarily change the probability to 1. Restore the intended probability before committing. Keep the draw stable across theme changes, clearing and replay.
+- The landing spots in `src/components/about.module.css` avoid the bio, skier and clear control. Keep them clear when changing the typography. Motion shares the powder clock in `snow-dump.ts`. Test interruption, reduced motion and keyboard focus. Run `npm run test:e2e -- tests/shortcuts.spec.mjs`.
 - `scripts/button-shapes.mjs` pairs each hue with SVG geometry in a 100 × 100 box. Use a unique lowercase key safe for a filename. Run `npm run render:buttons` to regenerate the transparent 384 × 384 WebPs and the catalog. The gallery also works offline, so keep its paths relative and avoid network dependencies.
 - Use links for destinations and buttons for actions. Preserve keyboard focus, touch targets, hover and press feedback and the reduced-motion rules in `public/buttons/button.css`.
 

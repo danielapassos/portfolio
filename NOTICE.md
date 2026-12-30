@@ -28,4 +28,4 @@ The following font files retain their original licenses and copyright notices.
 
 ## Packages and marks
 
-Packages installed by npm retain their respective licenses. [Lucide](https://lucide.dev/license), [React Icons](https://react-icons.github.io/react-icons/) and [JsBarcode](https://github.com/lindell/JsBarcode) supply the controls, brand icons and receipt barcode. Names and marks used to identify employers or services remain the property of their owners.
+Packages installed by npm retain their respective licenses. [Lucide](https://lucide.dev/license), [React Icons](https://react-icons.github.io/react-icons/) and [JsBarcode](https://github.com/lindell/JsBarcode) supply the controls, brand icons and receipt barcode. The GitHub, LinkedIn and X buttons in `public/images/buttons/` use [Simple Icons](https://simpleicons.org/) via React Icons. These three marks are separate from the 60 reusable shapes in the kit. Names and marks used to identify employers or services remain the property of their owners.

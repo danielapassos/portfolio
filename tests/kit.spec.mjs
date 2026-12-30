@@ -30,7 +30,14 @@ test('a visitor can pin any ID, reload, and switch shuffle back on', async ({ pa
   await toggle.click()
   await toggle.press('Escape')
   await expect(menu).toBeFocused()
+  const round = ['classic']
+  for (let i = 0; i < 3; i++) {
+    await page.reload()
+    round.push(await page.locator('html').getAttribute('data-card'))
+  }
+  expect(new Set(round)).toEqual(new Set(['classic', 'ltu', 'cin', 'rg']))
   await page.reload()
+  await expect(page.locator('html')).not.toHaveAttribute('data-card', round.at(-1))
   await menu.click()
   await expect(toggle).toHaveAttribute('aria-checked', 'true')
 })
