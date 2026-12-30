@@ -1,3 +1,5 @@
+export const portfolioRepo = 'https://github.com/danielapassos/portfolio'
+
 export const profiles = {
   GitHub: 'https://github.com/danielapassos',
   X: 'https://x.com/danizeres',

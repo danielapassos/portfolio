@@ -38,7 +38,7 @@ This repository is a reusable Next.js portfolio. The sample runs locally without
 
 ### 3D buttons
 
-- Edit `profiles` in `src/lib/shortcuts.ts` to update both the contact dock and the snowy bio. The draw in `pickSnowLinks` selects one to three distinct links on 25% of loads. For a local preview, temporarily change the probability to 1. Restore the intended probability before committing. Keep the draw stable across theme changes, clearing and replay.
+- Set `portfolioRepo` to change the fork link in the home header and footer. Edit `profiles` in `src/lib/shortcuts.ts` to update both the contact dock and the snowy bio. The draw in `pickSnowLinks` selects one to three distinct links on 25% of loads. For a local preview, temporarily change the probability to 1. Restore the intended probability before committing. Keep the draw stable across theme changes, clearing and replay.
 - The landing spots in `src/components/about.module.css` avoid the bio, skier and clear control. Keep them clear when changing the typography. Motion shares the powder clock in `snow-dump.ts`. Test interruption, reduced motion and keyboard focus. Run `npm run test:e2e -- tests/shortcuts.spec.mjs`.
 - `scripts/button-shapes.mjs` pairs each hue with SVG geometry in a 100 × 100 box. Use a unique lowercase key safe for a filename. Run `npm run render:buttons` to regenerate the transparent 384 × 384 WebPs and the catalog. The gallery also works offline, so keep its paths relative and avoid network dependencies.
 - Use links for destinations and buttons for actions. Preserve keyboard focus, touch targets, hover and press feedback and the reduced-motion rules in `public/buttons/button.css`.
@@ -52,7 +52,7 @@ This repository is a reusable Next.js portfolio. The sample runs locally without
 ### Snow and audio
 
 - `snowdrift.ts` measures text after wrapping. `snow-dump.ts` animates the drop. `powder.tsx` replays normalized strokes when `snow-worker.ts` finishes. Keep stroke boundaries, resize handling and the clear button intact. `npm run render:snow` regenerates texture assets only when they need to change.
-- Test the jump with keyboard and pointer, brush before the worker finishes, and verify reduced motion. Sleep or stop animation work offscreen. Sound must respect mute, browser gesture requirements and hidden tabs. A browser emulator cannot establish physical iPhone Silent Mode behavior.
+- Test the jump with keyboard and pointer, brush before the worker finishes, and verify reduced motion. Sleep or stop animation work offscreen. The speaker lives in the home footer. Sound starts enabled by default and must respect saved mute, browser gesture requirements and hidden tabs. A browser emulator cannot establish physical iPhone Silent Mode behavior.
 
 ## Verify changes
 

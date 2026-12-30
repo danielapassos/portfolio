@@ -33,6 +33,21 @@ test('changing the face keeps the sticker and the same 23 stamps', async ({ page
   await expect(sticker).toHaveCount(0)
 })
 
+test('the homepage links to the open-source repo and keeps the speaker in the footer', async ({ page }) => {
+  await page.goto('/')
+  const header = page.getByRole('banner')
+  const footer = page.getByRole('contentinfo')
+  const fork = header.getByRole('link', { name: 'Fork portfolio on GitHub' })
+  for (const link of [fork, footer.getByRole('link', { name: 'Fork portfolio' })]) {
+    await expect(link).toBeVisible()
+    await expect(link).toHaveAttribute('href', 'https://github.com/danielapassos/portfolio')
+    await expect(link).toHaveAttribute('target', '_blank')
+    await expect(link).toHaveAttribute('rel', /noopener/)
+  }
+  await expect(header.getByRole('button', { name: 'Sound effects' })).toHaveCount(0)
+  await expect(footer.getByRole('button', { name: 'Sound effects' })).toBeVisible()
+})
+
 test('a phone can mute, skip the animation and clear the snow', async ({ browser, baseURL }) => {
   const page = await browser.newPage({
     baseURL, viewport: { width: 390, height: 844 }, hasTouch: true,

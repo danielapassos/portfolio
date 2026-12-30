@@ -14,8 +14,14 @@ async function visit(page, lucky) {
 }
 
 const shortcuts = page => page.getByRole('navigation', { name: 'Snow shortcuts' })
-const showSnow = page => page.evaluate(() =>
-  document.getElementById('about').scrollIntoView({ block: 'center', behavior: 'instant' }))
+
+async function showSnow(page) {
+  await page.evaluate(() =>
+    document.getElementById('about').scrollIntoView({ block: 'center', behavior: 'instant' }))
+  // The snow clock advances at most 48 ms per frame. A busy runner can
+  // take longer than five seconds to draw the full sequence.
+  await expect(page.locator('#about')).not.toHaveAttribute('data-snow-drop', { timeout: 15_000 })
+}
 
 test('a quiet visit loads no shortcut artwork', async ({ page }) => {
   const artwork = []
@@ -24,7 +30,6 @@ test('a quiet visit loads no shortcut artwork', async ({ page }) => {
   })
   await visit(page, false)
   await showSnow(page)
-  await expect(page.locator('#about')).not.toHaveAttribute('data-snow-drop')
   await expect(shortcuts(page)).toHaveCount(0)
   expect(artwork).toEqual([])
 })
@@ -44,7 +49,6 @@ test('the About shortcut falls with the powder, lands and clears the bio', async
     observer.observe(link, { attributes: true })
   })
   await showSnow(page)
-  await expect(page.locator('#about')).not.toHaveAttribute('data-snow-drop')
   expect(await page.evaluate(() => window.flight.some(([transform, events]) =>
     transform !== 'none' && events === 'none'))).toBe(true)
   await expect(about).toHaveAttribute('style', landing)

@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { Moon, Snowflake, Sun } from 'lucide-react'
+import { GitFork, Moon, Snowflake, Sun } from 'lucide-react'
+import { portfolioRepo } from '@/lib/shortcuts'
 import { Wordmark } from './wordmark'
-import { SoundToggle } from './sound-toggle'
 
 interface HeaderProps {
   snow?: boolean
@@ -38,7 +38,12 @@ export function SiteHeader({ snow, onSnow, reading = false, localTheme }: Header
         <Link href="/writing">Writing</Link>
       </nav>}
       <div className="tools">
-        {isHome && <SoundToggle />}
+        {isHome && (
+          <a className="tool" href={portfolioRepo} target="_blank" rel="noopener noreferrer"
+            aria-label="Fork portfolio on GitHub" title="Fork portfolio on GitHub">
+            <GitFork size={17} strokeWidth={1.7} aria-hidden="true" />
+          </a>
+        )}
         {onSnow && (
           <button className="tool weather" title={snow ? 'Clear snow' : 'Let it snow'}
             onClick={onSnow} aria-pressed={snow} aria-label="Snow">
