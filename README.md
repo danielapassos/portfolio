@@ -43,16 +43,17 @@ To change the default for new visitors, set `defaultCard` in [card-edition.ts](s
 
 Kai Nair’s portfolio inspired the flip from an ID to passport stamps. I later found a [North Pole ID](docs/references.md#id-cards) that uses the back for stamps from past events.
 
-Source: [Portfolio by Kai Nair](https://ikeacrisp.com/), [North Pole ID by troolee](https://github.com/uglyunicorn-eh/santa-barbara/pull/240)
-
 <details>
-<summary>More sources for ID cards, flips and foil</summary>
+<summary>Credits</summary>
 
-Source: **Interactive IDs**<br>
-[Tankerooski ID by rwuebker](https://github.com/BoldKoala/Tankerooski/commit/18791ef85f4e9d29168750d63032c1c0ce613eb6), [Holographic conference ID by Sage-senpai](https://github.com/Sage-senpai/My-Portfolio/commit/5484a961fdcc350b04f58e8dd7f6f537aeb1ac06), [Desk portfolio by JavierHernandezVantuyl](https://github.com/JavierHernandezVantuyl/portfolio/commit/8d4c855f58f1698aeedfb8d3f97fc7cb2ca4baa8)
-
-Source: **Flip and light effects**<br>
-[Card Flip by David DeSandro](https://3dtransforms.desandro.com/card-flip), [CSS Flip Animation by David Walsh](https://davidwalsh.name/css-flip), [CSS card effects by Simon Goellner](https://github.com/simeydotme/pokemon-cards-css)
+[Portfolio by Kai Nair](https://ikeacrisp.com/)\
+[North Pole ID by troolee](https://github.com/uglyunicorn-eh/santa-barbara/pull/240)\
+[Tankerooski ID by rwuebker](https://github.com/BoldKoala/Tankerooski/commit/18791ef85f4e9d29168750d63032c1c0ce613eb6)\
+[Holographic conference ID by Sage-senpai](https://github.com/Sage-senpai/My-Portfolio/commit/5484a961fdcc350b04f58e8dd7f6f537aeb1ac06)\
+[Desk portfolio by JavierHernandezVantuyl](https://github.com/JavierHernandezVantuyl/portfolio/commit/8d4c855f58f1698aeedfb8d3f97fc7cb2ca4baa8)\
+[Card Flip by David DeSandro](https://3dtransforms.desandro.com/card-flip)\
+[CSS Flip Animation by David Walsh](https://davidwalsh.name/css-flip)\
+[CSS card effects by Simon Goellner](https://github.com/simeydotme/pokemon-cards-css)
 
 </details>
 
@@ -64,7 +65,14 @@ Flip the ID and explore the 23 travel stamps with the [arrow keys or a pointer](
 
 The [Cosmos references](docs/references.md#stamps) show the printed caps and coasters behind the two new collections.
 
-Source: [Digital Stamp Collection by Marijana Pavlinić](https://marijanapav.com/stamps), [Portfolio by Kai Nair](https://ikeacrisp.com/), [North Pole ID by troolee](https://github.com/uglyunicorn-eh/santa-barbara/pull/240)
+<details>
+<summary>Credits</summary>
+
+[Digital Stamp Collection by Marijana Pavlinić](https://marijanapav.com/stamps)\
+[Portfolio by Kai Nair](https://ikeacrisp.com/)\
+[North Pole ID by troolee](https://github.com/uglyunicorn-eh/santa-barbara/pull/240)
+
+</details>
 
 ### Collectible stamps
 
@@ -74,7 +82,14 @@ Pick from [48 transparent stamps](public/stamps/). The sets include 1T Token Clu
 
 The [album](src/lib/stamp-collection.ts) and [postcard editor](src/components/postcards/postcard-studio.tsx) share one [catalog](src/content/clubs.json). The three links below credit the people who shared the reference images on Cosmos.
 
-Source: [Milk cap pin by Arthur Coppens](https://www.cosmos.so/e/2086976841), [Beer coaster upload by killiankor](https://www.cosmos.so/e/688985244), [Dairy cap pin by littlepocketlife](https://www.cosmos.so/e/1397716693)
+<details>
+<summary>Credits</summary>
+
+[Milk cap pin by Arthur Coppens](https://www.cosmos.so/e/2086976841)\
+[Beer coaster upload by killiankor](https://www.cosmos.so/e/688985244)\
+[Dairy cap pin by littlepocketlife](https://www.cosmos.so/e/1397716693)
+
+</details>
 
 ### Peelable stickers
 
@@ -82,7 +97,13 @@ Source: [Milk cap pin by Arthur Coppens](https://www.cosmos.so/e/2086976841), [B
 
 Select **Stickers** next to the flip icon to spread the stickers around the ID. Tap one to place it, or [hold for 300 ms](src/components/passport/sticker-kit.tsx) to lift it and drag it into place. The [saved coordinates](src/components/passport/sticker-layout.ts) are percentages, so the stickers stay put when the card resizes.
 
-Source: [Sticker Peel by React Bits](https://reactbits.dev/animations/sticker-peel), [Sticker.js by Jongmin Kim](https://github.com/cmiscm/stickerjs)
+<details>
+<summary>Credits</summary>
+
+[Sticker Peel by React Bits](https://reactbits.dev/animations/sticker-peel)\
+[Sticker.js by Jongmin Kim](https://github.com/cmiscm/stickerjs)
+
+</details>
 
 ### Postcard studio
 
@@ -90,7 +111,13 @@ Source: [Sticker Peel by React Bits](https://reactbits.dev/animations/sticker-pe
 
 Mix stamps from all three collections on one postcard. The [editor](src/components/postcards/postcard-studio.tsx) and [PNG exporter](src/components/postcards/artwork.ts) share the same artwork and [coordinates](src/components/postcards/card.ts), so the 1683 × 935 download matches the preview.
 
-Source: [Postcard Studio by Dani Bauer](https://www.danizer.es/projects/postcard-studio), [Canvas export guide by MDN contributors](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob)
+<details>
+<summary>Credits</summary>
+
+[Postcard Studio by Dani Bauer](https://www.danizer.es/projects/postcard-studio)\
+[Canvas export guide by MDN contributors](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob)
+
+</details>
 
 ### 3D buttons
 
@@ -104,35 +131,47 @@ To draw a new icon, add a shape and hue in [button-shapes.mjs](scripts/button-sh
 
 On [the live site](https://www.danizer.es/#snow), each page load has a 25% chance of dropping one to three buttons with the snow. Most visits get just the snow. [The draw](src/lib/shortcuts.ts) picks from About, Building, Writing, GitHub, X and LinkedIn. It also picks a different spot for each button. With reduced motion, the buttons appear in place.
 
-Source: [Lavendar Glossy Glass Icons](https://dribbble.com/shots/27791026-Lavendar-Glossy-Glass-Icons), [Design assets: 3D Glossy Icons](https://dribbble.com/shots/25193595-Design-assets-3D-Glossy-Icons), [Glossy 3D icon set for Umia](https://dribbble.com/shots/27733695--Glossy-3d-icon-set-for-Umia),<br>
-[Aqua by Apple](https://www.apple.com/newsroom/2000/01/05Apple-Unveils-Mac-OS-X/), [Jelly 3D Icons by April Zhu](https://april-zhu.com/jellyicons), [3dicons by Vijay Verma](https://3dicons.co/)
-
-Source: **Icons in apps**<br>
-[Ceramiconjelly by iyeonjae](https://github.com/iyeonjae/ceramiconjelly/commit/a7161c346e572a00e2c1e1948b559d8bf17e2d82), [Maxapp by princecharming001](https://github.com/princecharming001/maxapp/commit/7e68201f5669c026e5235415cca3356c091532e2), [TradsFin by chenn19I](https://github.com/chenn19I/TradsFin/tree/3979828b76adedd15454937f675fd6b7a6cadc27/public/icons/3d/)
-
 <details>
-<summary>More sources for 3D buttons, materials and individual shapes</summary>
+<summary>Credits</summary>
 
-Source: **Prompts and project files**<br>
-[3D icon prompt by 歸藏](https://m.okjike.com/originalPosts/688c99644e91550d16ef71e0), [3D icon walkthrough by hiyongliz](https://github.com/hiyongliz/nuxt-blog/blob/d4ac097fd5f46290506b6c8dcdb8556867089902/content/blog/3D-jerry-icon.md), [Maxapp icon files by princecharming001](https://github.com/princecharming001/maxapp/tree/7e68201f5669c026e5235415cca3356c091532e2/mobile/assets/courseIcons), [3dicons project files by Vijay Verma](https://github.com/realvjy/3dicons)
-
-Source: **Gloss and translucency**<br>
-[Aqua screenshot by GUIdebook](https://guidebookgallery.org/pics/gui/startupshutdown/logout/macosxdp3.png), [Mac OS X DP3 review by John Siracusa](https://arstechnica.com/gadgets/2000/02/mac-os-x-dp3/), [Crystal Clear by Everaldo Coelho and YellowIcon](https://commons.wikimedia.org/wiki/File:Crystal_Clear_action_apply.png), [Nuvola by David Vignoni](https://commons.wikimedia.org/wiki/File:Nuvola_apps_help_index.png), [Liquid Glass by Apple](https://www.apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/)
-
-Source: **Icon families and brand marks**<br>
-[Fluent Emoji by Microsoft](https://github.com/microsoft/fluentui-emoji), [Bubbles by Microsoft](https://github.com/microsoft/fluentui-emoji/blob/main/assets/Bubbles/3D/bubbles_3d.png), [Blue Heart by Microsoft](https://github.com/microsoft/fluentui-emoji/blob/main/assets/Blue%20heart/3D/blue_heart_3d.png), [Simple Icons by the Simple Icons contributors](https://simpleicons.org/), [React Icons by the React Icons contributors](https://github.com/react-icons/react-icons)
-
-Source: **Hearts and petals**<br>
-[Red Heart by Bluso 3D](https://iconscout.com/3d-icon/red-heart-3d-icon_11074164), [Glossy Heart Balloon by Miber Duwur](https://iconscout.com/3d-icon/glossy-heart-balloon-3d-icon_15505724), [Blue glass flower by Flowicon](https://iconscout.com/3d-icon/blue-glass-glossy-flower-petal-radial-abstract-shape-3d-icon_14469610), [Green Clover by Natty Blissful](https://iconscout.com/3d-icon/green-clover-3d-icon_8444061), [Clover by Gav](https://iconscout.com/3d-icon/clover-3d-icon_6085078)
-
-Source: **Stars, light and glass**<br>
-[Puffy Star by Pixel Craft](https://iconscout.com/3d-icon/puffy-star-3d-icon_16003000), [Moon by Zermus Lab](https://iconscout.com/3d-icon/moon-3d-icon_8470148), [Blue glass diamond by Miber Duwur](https://iconscout.com/3d-icon/glossy-blue-glassmorphism-diamond-shape-3d-icon_15455028), [Flame by Haca Studio](https://iconscout.com/3d-icon/flame-3d-icon_15310807)
-
-Source: **Mail, chat, music and pointers**<br>
-[Email by IconCraft](https://iconscout.com/3d-icon/email-3d-icon_15808112), [Chat Bubble by IconCraft](https://iconscout.com/3d-icon/chat-bubble-3d-icon_15808173), [Music by Fernando Mejia](https://iconscout.com/3d-icon/music-3d-icon_11305231), [Cursor by Khushal Kalsariya](https://iconscout.com/3d-icon/cursor-3d-icon_12657247)
-
-Source: **Related pointer interactions**<br>
-[sugar, sugar by Bart Bonte](https://www.bontegames.com/2011/02/new-bonte-game-sugar-sugar.html), [BeanBag by the Android Open Source Project](https://android.googlesource.com/platform/frameworks/base/+/android-4.1.1_r1/packages/SystemUI/src/com/android/systemui/BeanBag.java)
+[Lavendar Glossy Glass Icons](https://dribbble.com/shots/27791026-Lavendar-Glossy-Glass-Icons)\
+[Design assets: 3D Glossy Icons](https://dribbble.com/shots/25193595-Design-assets-3D-Glossy-Icons)\
+[Glossy 3D icon set for Umia](https://dribbble.com/shots/27733695--Glossy-3d-icon-set-for-Umia)\
+[Aqua by Apple](https://www.apple.com/newsroom/2000/01/05Apple-Unveils-Mac-OS-X/)\
+[Jelly 3D Icons by April Zhu](https://april-zhu.com/jellyicons)\
+[3dicons by Vijay Verma](https://3dicons.co/)\
+[Ceramiconjelly by iyeonjae](https://github.com/iyeonjae/ceramiconjelly/commit/a7161c346e572a00e2c1e1948b559d8bf17e2d82)\
+[Maxapp by princecharming001](https://github.com/princecharming001/maxapp/commit/7e68201f5669c026e5235415cca3356c091532e2)\
+[TradsFin by chenn19I](https://github.com/chenn19I/TradsFin/tree/3979828b76adedd15454937f675fd6b7a6cadc27/public/icons/3d/)\
+[3D icon prompt by 歸藏](https://m.okjike.com/originalPosts/688c99644e91550d16ef71e0)\
+[3D icon walkthrough by hiyongliz](https://github.com/hiyongliz/nuxt-blog/blob/d4ac097fd5f46290506b6c8dcdb8556867089902/content/blog/3D-jerry-icon.md)\
+[Maxapp icon files by princecharming001](https://github.com/princecharming001/maxapp/tree/7e68201f5669c026e5235415cca3356c091532e2/mobile/assets/courseIcons)\
+[3dicons project files by Vijay Verma](https://github.com/realvjy/3dicons)\
+[Aqua screenshot by GUIdebook](https://guidebookgallery.org/pics/gui/startupshutdown/logout/macosxdp3.png)\
+[Mac OS X DP3 review by John Siracusa](https://arstechnica.com/gadgets/2000/02/mac-os-x-dp3/)\
+[Crystal Clear by Everaldo Coelho and YellowIcon](https://commons.wikimedia.org/wiki/File:Crystal_Clear_action_apply.png)\
+[Nuvola by David Vignoni](https://commons.wikimedia.org/wiki/File:Nuvola_apps_help_index.png)\
+[Liquid Glass by Apple](https://www.apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/)\
+[Fluent Emoji by Microsoft](https://github.com/microsoft/fluentui-emoji)\
+[Bubbles by Microsoft](https://github.com/microsoft/fluentui-emoji/blob/main/assets/Bubbles/3D/bubbles_3d.png)\
+[Blue Heart by Microsoft](https://github.com/microsoft/fluentui-emoji/blob/main/assets/Blue%20heart/3D/blue_heart_3d.png)\
+[Simple Icons by the Simple Icons contributors](https://simpleicons.org/)\
+[React Icons by the React Icons contributors](https://github.com/react-icons/react-icons)\
+[Red Heart by Bluso 3D](https://iconscout.com/3d-icon/red-heart-3d-icon_11074164)\
+[Glossy Heart Balloon by Miber Duwur](https://iconscout.com/3d-icon/glossy-heart-balloon-3d-icon_15505724)\
+[Blue glass flower by Flowicon](https://iconscout.com/3d-icon/blue-glass-glossy-flower-petal-radial-abstract-shape-3d-icon_14469610)\
+[Green Clover by Natty Blissful](https://iconscout.com/3d-icon/green-clover-3d-icon_8444061)\
+[Clover by Gav](https://iconscout.com/3d-icon/clover-3d-icon_6085078)\
+[Puffy Star by Pixel Craft](https://iconscout.com/3d-icon/puffy-star-3d-icon_16003000)\
+[Moon by Zermus Lab](https://iconscout.com/3d-icon/moon-3d-icon_8470148)\
+[Blue glass diamond by Miber Duwur](https://iconscout.com/3d-icon/glossy-blue-glassmorphism-diamond-shape-3d-icon_15455028)\
+[Flame by Haca Studio](https://iconscout.com/3d-icon/flame-3d-icon_15310807)\
+[Email by IconCraft](https://iconscout.com/3d-icon/email-3d-icon_15808112)\
+[Chat Bubble by IconCraft](https://iconscout.com/3d-icon/chat-bubble-3d-icon_15808173)\
+[Music by Fernando Mejia](https://iconscout.com/3d-icon/music-3d-icon_11305231)\
+[Cursor by Khushal Kalsariya](https://iconscout.com/3d-icon/cursor-3d-icon_12657247)\
+[sugar, sugar by Bart Bonte](https://www.bontegames.com/2011/02/new-bonte-game-sugar-sugar.html)\
+[BeanBag by the Android Open Source Project](https://android.googlesource.com/platform/frameworks/base/+/android-4.1.1_r1/packages/SystemUI/src/com/android/systemui/BeanBag.java)
 
 </details>
 
@@ -144,29 +183,39 @@ A DOM `Range` [measures each letter](src/components/passport/snowdrift.ts) after
 
 [Run the snow tests](#reproduce-the-snow-tests) or [compare demos and source code](docs/references.md#snow). Google’s 2011 effect was seasonal. You can still [wipe the frost in this recreation](https://elgoog.im/let-it-snow/).
 
-Source: **Brushing and wiping**<br>
-[Winter by Fluri](https://fluri.xyz/winter/#playground), [Let It Snow by Google](https://www.google.com/search?q=let+it+snow), [Interactive Canvas Snowfall by Eduard Danilov](https://eduarddanilov.github.io/snowfall/index.html), [Window Frost by Mykyta Chernenky](https://mykytachernenky.github.io/window-frost/), [Wipe Falling Snow by so1gging](https://github.com/so1gging/wipe-falling-snow), [Wiping Snow by Sopiro](https://sopiro.github.io/wiping_snow_js/)
-
-Source: **Photos, ledges and fogged glass**<br>
-[PixelMagic by Tamerefe](https://github.com/Tamerefe/PixelMagic/commit/5556bfe08968735420e141ea57d77d994ba936ea), [Storm Theme by shepherdjerred](https://github.com/shepherdjerred/monorepo/commit/f05e9b15138638846a479ce8608429f669f949b4), [Pac Ai by pacmanv](https://github.com/pacmanv/pac-ai/commit/b196ac358b5d03de58d0ca962d2244ad1f2c8e98)
-
-Source: **Falling and settling**<br>
-[Xsnow by Rick Jansen](https://www.ratrabbit.nl/ratrabbit/xsnow/history/index.html), [SnowStorm by Scott Schiller](https://www.schillmania.com/projects/snowstorm/), [jQuery Snowfall by Jason Brown](https://somethinghitme.com/2011/10/05/jquery-snowfall-1-5-update-now-with-snow-buildup/), [JavaScript HTML5 Canvas Snow in 3D by Seb Lee-Delisle](https://seb.ly/2010/11/javascript-html5-canvas-snow-in-3d/), [Let It Snow by Pete R.](https://github.com/peachananr/let_it_snow)
-
 <details>
-<summary>More sources for snow, frost and touch controls</summary>
+<summary>Credits</summary>
 
-Source: **Brush paths and individual flakes**<br>
-[Falling snow by falcum-source](https://github.com/falcum-source/voice-app-source/commit/41c7ea6958b0e55acd35e13fba95ef7524f43971), [Wipe the Snow by JiaLee0707](https://github.com/JiaLee0707/wipe-the-snow/blob/614cff43e9624a6acbde599500d8ce6a1868170d/src/components/Snow.jsx), [Clean Snow by mmeat512](https://github.com/mmeat512/clean-snow), [wScratchPad by Websanova](https://github.com/websanova/wScratchPad)
-
-Source: **Wipeable windows**<br>
-[Frosted window by Kari6688](https://github.com/Kari6688/portfolio/pull/280), [New Year postcard by smart-developer1791](https://react-webgl-frosted-window.netlify.app/), [Frosted Window by yinxinghuan](https://github.com/yinxinghuan/frosted-window), [Frost Reveal by kaminidoramawo](https://github.com/kaminidoramawo/oss-frost-reveal)
-
-Source: **Snowfall plugins**<br>
-[jSnow4U by towa48](https://github.com/towa48/jSnow4U), [Let It Snow by drawain](https://github.com/drawain/let-it-snow), [Snowfall by ZwaarContrast](https://github.com/ZwaarContrast/snowfall), [Snow by rocketage](https://github.com/rocketage/snow), [React Snowfall by Cahil Foley](https://github.com/cahilfoley/react-snowfall)
-
-Source: **Early releases and the Google recreation**<br>
-[SnowStorm 1.2 by Scott Schiller](https://www.schillmania.com/content/projects/snowstorm/), [2011 coverage by Rick Burgess](https://www.techspot.com/news/46725-let-it-snow-becomes-latest-google-easter-egg.html), [Let It Snow recreation by elgooG](https://elgoog.im/let-it-snow/)
+[Winter by Fluri](https://fluri.xyz/winter/#playground)\
+[Let It Snow by Google](https://www.google.com/search?q=let+it+snow)\
+[Interactive Canvas Snowfall by Eduard Danilov](https://eduarddanilov.github.io/snowfall/index.html)\
+[Window Frost by Mykyta Chernenky](https://mykytachernenky.github.io/window-frost/)\
+[Wipe Falling Snow by so1gging](https://github.com/so1gging/wipe-falling-snow)\
+[Wiping Snow by Sopiro](https://sopiro.github.io/wiping_snow_js/)\
+[PixelMagic by Tamerefe](https://github.com/Tamerefe/PixelMagic/commit/5556bfe08968735420e141ea57d77d994ba936ea)\
+[Storm Theme by shepherdjerred](https://github.com/shepherdjerred/monorepo/commit/f05e9b15138638846a479ce8608429f669f949b4)\
+[Pac Ai by pacmanv](https://github.com/pacmanv/pac-ai/commit/b196ac358b5d03de58d0ca962d2244ad1f2c8e98)\
+[Xsnow by Rick Jansen](https://www.ratrabbit.nl/ratrabbit/xsnow/history/index.html)\
+[SnowStorm by Scott Schiller](https://www.schillmania.com/projects/snowstorm/)\
+[jQuery Snowfall by Jason Brown](https://somethinghitme.com/2011/10/05/jquery-snowfall-1-5-update-now-with-snow-buildup/)\
+[JavaScript HTML5 Canvas Snow in 3D by Seb Lee-Delisle](https://seb.ly/2010/11/javascript-html5-canvas-snow-in-3d/)\
+[Let It Snow by Pete R.](https://github.com/peachananr/let_it_snow)\
+[Falling snow by falcum-source](https://github.com/falcum-source/voice-app-source/commit/41c7ea6958b0e55acd35e13fba95ef7524f43971)\
+[Wipe the Snow by JiaLee0707](https://github.com/JiaLee0707/wipe-the-snow/blob/614cff43e9624a6acbde599500d8ce6a1868170d/src/components/Snow.jsx)\
+[Clean Snow by mmeat512](https://github.com/mmeat512/clean-snow)\
+[wScratchPad by Websanova](https://github.com/websanova/wScratchPad)\
+[Frosted window by Kari6688](https://github.com/Kari6688/portfolio/pull/280)\
+[New Year postcard by smart-developer1791](https://react-webgl-frosted-window.netlify.app/)\
+[Frosted Window by yinxinghuan](https://github.com/yinxinghuan/frosted-window)\
+[Frost Reveal by kaminidoramawo](https://github.com/kaminidoramawo/oss-frost-reveal)\
+[jSnow4U by towa48](https://github.com/towa48/jSnow4U)\
+[Let It Snow by drawain](https://github.com/drawain/let-it-snow)\
+[Snowfall by ZwaarContrast](https://github.com/ZwaarContrast/snowfall)\
+[Snow by rocketage](https://github.com/rocketage/snow)\
+[React Snowfall by Cahil Foley](https://github.com/cahilfoley/react-snowfall)\
+[SnowStorm 1.2 by Scott Schiller](https://www.schillmania.com/content/projects/snowstorm/)\
+[2011 coverage by Rick Burgess](https://www.techspot.com/news/46725-let-it-snow-becomes-latest-google-easter-egg.html)\
+[Let It Snow recreation by elgooG](https://elgoog.im/let-it-snow/)
 
 </details>
 
@@ -176,7 +225,12 @@ Source: **Early releases and the Google recreation**<br>
 
 Tab to the skier and press Space. A [button follows him across the canvas](src/components/passport/snowfall.tsx). His [710 ms flight](src/components/passport/skier.ts) follows the arc `4t(1 − t)` as `t` goes from 0 to 1.
 
-Source: [Skier animation by Dani Bauer](src/components/passport/skier.ts)
+<details>
+<summary>Credits</summary>
+
+[Skier animation by Dani Bauer](src/components/passport/skier.ts)
+
+</details>
 
 ### Contribution calendar
 
@@ -184,7 +238,12 @@ Source: [Skier animation by Dani Bauer](src/components/passport/skier.ts)
 
 Select a [release date](src/content/receipts.json) to print a [shipping receipt](src/components/receipt-printer.tsx). The [calendar](src/components/building.tsx) matches releases to [GitHub contributions](src/lib/parse-calendar.ts) by UTC day so the receipt stays with the right square as the weeks shift.
 
-Source: [Contributions calendar by GitHub](https://docs.github.com/en/account-and-profile/concepts/contributions-on-your-profile)
+<details>
+<summary>Credits</summary>
+
+[Contributions calendar by GitHub](https://docs.github.com/en/account-and-profile/concepts/contributions-on-your-profile)
+
+</details>
 
 ### Developer funnel
 
@@ -192,7 +251,12 @@ Source: [Contributions calendar by GitHub](https://docs.github.com/en/account-an
 
 Each [glass layer](src/components/writing/developer-funnel.tsx) is an SVG inside a radio button’s label. [CSS](src/components/writing/developer-funnel.module.css) lifts the glass and reveals the [example for that stage](src/content/funnel.json) while the tap target stays put.
 
-Source: [Developer funnels in Developer Relations by Dani Bauer](https://www.danizer.es/writing/developer-funnels-in-developer-relations)
+<details>
+<summary>Credits</summary>
+
+[Developer funnels in Developer Relations by Dani Bauer](https://www.danizer.es/writing/developer-funnels-in-developer-relations)
+
+</details>
 
 ### Contact dock
 
@@ -200,7 +264,12 @@ Source: [Developer funnels in Developer Relations by Dani Bauer](https://www.dan
 
 When the browser blocks clipboard access, the [copy button](src/components/contact.tsx) turns into a text field with my handle already selected. The [display and keys](src/components/work.module.css) are CSS.
 
-Source: [Departure Mono by Helena Zhang and Tobias Fried](https://departuremono.com/)
+<details>
+<summary>Credits</summary>
+
+[Departure Mono by Helena Zhang and Tobias Fried](https://departuremono.com/)
+
+</details>
 
 ### Reading receipt
 
@@ -219,7 +288,14 @@ To use the result on your site, choose **Save portrait layer**. Put that exporte
 
 </details>
 
-Source: [JsBarcode by Johan Lindell](https://github.com/lindell/JsBarcode), [Plex by IBM](https://github.com/IBM/plex), [Inconsolata by Raph Levien](https://github.com/googlefonts/Inconsolata)
+<details>
+<summary>Credits</summary>
+
+[JsBarcode by Johan Lindell](https://github.com/lindell/JsBarcode)\
+[Plex by IBM](https://github.com/IBM/plex)\
+[Inconsolata by Raph Levien](https://github.com/googlefonts/Inconsolata)
+
+</details>
 
 ### Sound effects
 
@@ -229,7 +305,13 @@ Sound is on by default. The [speaker in the footer](src/components/sound-toggle.
 
 The [audio code](src/lib/sounds.ts) pans the skier’s glide as he crosses the screen. The waveforms above come from the [actual clips](public/sounds). The GIF is silent.
 
-Source: [Sound interactions by Dani Bauer](src/lib/sounds.ts), [Web Audio guide by MDN contributors](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Using_Web_Audio_API)
+<details>
+<summary>Credits</summary>
+
+[Sound interactions by Dani Bauer](src/lib/sounds.ts)\
+[Web Audio guide by MDN contributors](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Using_Web_Audio_API)
+
+</details>
 
 ## Reproduce the snow tests
 
