@@ -228,19 +228,19 @@
 /* One mask per shape provides the same perforations at both sizes. */
 .travelStamp[data-shape=square] { --edge: url(/images/passport/perforation-square.svg); }
 .travelStamp[data-shape=wide] { --edge: url(/images/passport/perforation-wide.svg); }
-.travelStamp:not([data-shape=round]) .seal,
-.travelStamp:not([data-shape=round])::after {
+.travelStamp:is([data-shape=square], [data-shape=wide]) .seal,
+.travelStamp:is([data-shape=square], [data-shape=wide])::after {
   mask: var(--edge) center / 100% 100% no-repeat;
 }
-.travelStamp:not([data-shape=round]) .seal {
+.travelStamp:is([data-shape=square], [data-shape=wide]) .seal {
   background: linear-gradient(135deg,#fff6dc,#f4e2bd);
 }
-.travelStamp:not([data-shape=round]) .print {
+.travelStamp:is([data-shape=square], [data-shape=wide]) .print {
   inset: 1.45cqw;
   border-radius: 0;
   box-shadow: 0 0 0 .13cqw #46290e5c;
 }
-.travelStamp:not([data-shape=round])::after {
+.travelStamp:is([data-shape=square], [data-shape=wide])::after {
   content: '';
   position: absolute;
   inset: -.11cqw;
@@ -255,6 +255,11 @@
   transition-duration: .52s;
 }
 .travelStamp[aria-pressed=true] .seal { box-shadow: 0 .58cqw 1.7cqw #14395925; }
+/* Die-cut WebPs already include a paper edge. Keep their own silhouettes. */
+.travelStamp[data-shape=cutout] .seal { background: none; box-shadow: none; }
+.travelStamp[data-shape=cutout][aria-pressed=true] .seal {
+  filter: drop-shadow(0 .58cqw .75cqw #14395930);
+}
 /* The back becomes visible halfway through the flip. Animate only the
    paper so that hit targets and the existing hover layout stay stable. */
 @media (prefers-reduced-motion: no-preference) {
@@ -365,6 +370,10 @@
 }
 @media (max-height: 745px) {
   .stage[data-editing=true] .more { visibility: hidden; }
+}
+@media (max-height: 680px) {
+  /* The second row of album buttons needs the space above the next section. */
+  .stage:has(.stampControls) .more { visibility: hidden; }
 }
 /* Short viewports use the space on either side for the stickers. */
 @media (min-width: 480px) and (max-height: 620px), (min-width: 390px) and (max-height: 485px) {

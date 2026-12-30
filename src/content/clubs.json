@@ -102,5 +102,213 @@
       "gone-surfing": "Gone Surfing",
       "vinyl-social-club": "Vinyl Social Club"
     }
+  },
+  {
+    "group": "Brasil",
+    "collection": "Post",
+    "shape": "cutout",
+    "items": {
+      "tucano": "Tucano",
+      "ipe": "Ipê",
+      "capivara": "Capivara",
+      "acai": "Açaí",
+      "bonde": "Bonde",
+      "arara": "Arara"
+    }
+  },
+  {
+    "group": "Dev mail",
+    "collection": "Post",
+    "shape": "cutout",
+    "items": {
+      "deploy": "Deploy",
+      "debug": "Debug",
+      "merge-rail": "Merge",
+      "pull-request": "Pull Request",
+      "hello-world": "Hello World",
+      "unplug": "Unplug"
+    }
+  },
+  {
+    "group": "Sea post",
+    "collection": "Post",
+    "shape": "cutout",
+    "items": {
+      "lobster": "Lobster",
+      "sardinhas": "Sardinhas",
+      "beacon": "Beacon",
+      "nautilus": "Nautilus",
+      "otter": "Otter",
+      "whale-mail": "Whale Mail"
+    }
+  },
+  {
+    "group": "Journeys",
+    "collection": "Post",
+    "shape": "cutout",
+    "items": {
+      "alpine": "Alpine",
+      "air-mail": "Air Mail",
+      "night-train": "Night Train",
+      "drift": "Drift",
+      "base-camp": "Base Camp",
+      "fair-winds": "Fair Winds"
+    }
+  },
+  {
+    "group": "Beer mats",
+    "collection": "Labels",
+    "shape": "cutout",
+    "items": {
+      "cold-boot": "Cold Boot Lager",
+      "hoppy-hour": "Hoppy Hour",
+      "java-stout": "Java Stout",
+      "api-ipa": "API IPA",
+      "chopp": "Chopp",
+      "night-shift": "Night Shift"
+    }
+  },
+  {
+    "group": "Wine labels",
+    "collection": "Labels",
+    "shape": "cutout",
+    "items": {
+      "chateau-margaux": "Château Margaux",
+      "opus-one": "Opus One",
+      "silver-oak": "Silver Oak",
+      "dominus": "Dominus",
+      "sassicaia": "Sassicaia",
+      "vega-sicilia": "Vega Sicilia"
+    }
+  },
+  {
+    "group": "Fruit stickers",
+    "collection": "Labels",
+    "shape": "cutout",
+    "items": {
+      "manga": "Manga",
+      "limao": "Limão",
+      "goiaba": "Goiaba",
+      "banana": "Banana",
+      "maracuja": "Maracujá",
+      "caju": "Caju"
+    }
+  },
+  {
+    "group": "Price tags",
+    "collection": "Labels",
+    "shape": "cutout",
+    "items": {
+      "bug-fix": "Bug Fix",
+      "early-access": "Early Access",
+      "not-found": "404 Not Found",
+      "free-trial": "Free Trial",
+      "beta-price": "Beta",
+      "version-one": "Version 1.0"
+    }
+  },
+  {
+    "group": "Computers",
+    "collection": "Retro",
+    "shape": "cutout",
+    "items": {
+      "windows": "Windows",
+      "macos": "macOS",
+      "iphone": "iPhone",
+      "android": "Android",
+      "linux": "Linux",
+      "ms-dos": "MS-DOS"
+    }
+  },
+  {
+    "group": "Beach days",
+    "collection": "Retro",
+    "shape": "cutout",
+    "items": {
+      "ipanema": "Ipanema",
+      "malibu": "Malibu",
+      "biarritz": "Biarritz",
+      "bondi": "Bondi",
+      "bahia": "Bahia",
+      "algarve": "Algarve"
+    }
+  },
+  {
+    "group": "Railway ink",
+    "collection": "Retro",
+    "shape": "cutout",
+    "items": {
+      "kyoto": "Kyoto",
+      "tokyo-station": "Tokyo Station",
+      "osaka": "Osaka",
+      "sapporo": "Sapporo",
+      "kobe": "Kobe",
+      "nara": "Nara"
+    }
+  },
+  {
+    "group": "Analog",
+    "collection": "Retro",
+    "shape": "cutout",
+    "items": {
+      "side-b": "Side B",
+      "dial-up": "Dial Up",
+      "film-35": "35 mm",
+      "on-air": "On Air",
+      "mix-cd": "Mix CD",
+      "rewind": "Rewind"
+    }
+  },
+  {
+    "group": "San Francisco",
+    "collection": "Coffee",
+    "shape": "cutout",
+    "items": {
+      "danis-espresso": "Dani’s Espresso",
+      "blue-bottle": "Blue Bottle",
+      "andytown": "Andytown",
+      "saint-frank": "Saint Frank",
+      "caffe-trieste": "Caffè Trieste",
+      "pinhole": "Pinhole"
+    }
+  },
+  {
+    "group": "New York",
+    "collection": "Coffee",
+    "shape": "cutout",
+    "items": {
+      "sey": "Sey Coffee",
+      "la-cabra": "La Cabra",
+      "abraco": "Abraço",
+      "variety": "Variety Coffee",
+      "le-phin": "Lê Phin",
+      "hi-collar": "Hi-Collar"
+    }
+  },
+  {
+    "group": "Los Angeles",
+    "collection": "Coffee",
+    "shape": "cutout",
+    "items": {
+      "maru": "Maru Coffee",
+      "kumquat": "Kumquat Coffee",
+      "verve": "Verve Coffee Roasters",
+      "canyon": "Canyon Coffee",
+      "community-goods": "Community Goods",
+      "loquat": "Loquat Coffee"
+    }
+  },
+  {
+    "group": "Seattle",
+    "collection": "Coffee",
+    "shape": "cutout",
+    "items": {
+      "espresso-vivace": "Espresso Vivace",
+      "lighthouse": "Lighthouse Roasters",
+      "caffe-vita": "Caffè Vita",
+      "ghost-note": "Ghost Note Coffee",
+      "monorail": "Monorail Espresso",
+      "milstead": "Milstead and Co."
+    }
   }
 ]

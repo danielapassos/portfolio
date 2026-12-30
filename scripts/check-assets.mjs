@@ -10,7 +10,7 @@ const json = file => JSON.parse(readFileSync(file, 'utf8'))
 const packs = json('src/content/clubs.json')
 const catalog = JSON.parse(readFileSync('public/kit/catalog.js', 'utf8').split('const catalog = ')[1])
 
-async function checkImage(path, size) {
+async function checkImage(path, size, fullBleed = false) {
   const image = sharp(path)
   const meta = await image.metadata()
   assert.equal(meta.format, 'webp', path)
@@ -19,6 +19,13 @@ async function checkImage(path, size) {
   assert.equal(meta.hasAlpha, true, path)
   const mask = await image.extractChannel('alpha').raw().toBuffer()
   assert.ok(mask.includes(0) && mask.some(value => value > 240), path)
+  // The original coasters and caps print to the edge. Leave space around
+  // individual buttons and die-cut stamps so rotated details stay intact.
+  if (fullBleed) return
+  for (let i = 0; i < size; i++) {
+    const at = i * size
+    assert.ok(Math.max(mask[i], mask[mask.length - i - 1], mask[at], mask[at + size - 1]) < 8, path)
+  }
 }
 
 test('Each 3D button has artwork, a unique name and a place in the offline kit', async () => {
@@ -38,11 +45,13 @@ test('Each 3D button has artwork, a unique name and a place in the offline kit',
 test('Every collectible stamp fits in its album and matches the downloadable kit', async () => {
   const seen = new Set(json('src/content/countries.json').map(country => country.code))
   assert.deepEqual(Object.keys(catalog.stamps), packs.map(row => row.group))
-  for (const collection of ['Clubs', 'Vintage']) {
+  assert.deepEqual(Object.keys(catalog.albums), ['Clubs', 'Vintage', 'Post', 'Labels', 'Retro', 'Coffee'])
+  for (const [collection, groups] of Object.entries(catalog.albums)) {
+    assert.deepEqual(groups, packs.filter(row => row.collection === collection).map(row => row.group))
     assert.equal(packs.filter(row => row.collection === collection).length, 4)
   }
   for (const { group, items, shape } of packs) {
-    assert.ok(['round', 'square'].includes(shape))
+    assert.ok(['round', 'square', 'cutout'].includes(shape))
     assert.equal(Object.keys(items).length, 6)
     assert.deepEqual(catalog.stamps[group], items)
     for (const [code, title] of Object.entries(items)) {
@@ -50,7 +59,7 @@ test('Every collectible stamp fits in its album and matches the downloadable kit
       assert.ok(!seen.has(code), code)
       assert.ok(title.trim(), code)
       seen.add(code)
-      await checkImage('public/stamps/' + code + '.webp', 480)
+      await checkImage('public/stamps/' + code + '.webp', 480, shape !== 'cutout')
     }
   }
 })

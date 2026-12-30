@@ -6,7 +6,7 @@ const left = 14, right = 504, top = 46, bottom = 292
 const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v))
 
 export const fullWidth = (shape: string) =>
-  shape === 'wide' ? 206 : shape === 'square' ? 150 : 168
+  shape === 'wide' ? 206 : shape === 'round' ? 168 : 150
 
 // Small stamps keep a circular clearance around their corners. The large one
 // gets a tighter fit so its neighbours can sit along the straight edges.

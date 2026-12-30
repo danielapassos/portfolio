@@ -25,12 +25,15 @@
     </nav>
     <div class="workspace">
       <section aria-label="Collection">
+        <input id="search" type="search" placeholder="Search by name or set" aria-label="Search by name or set" autocomplete="off">
+        <div id="albums" role="group" aria-label="Filter by album" hidden></div>
         <div id="groups" role="group" aria-label="Filter by set"></div>
+        <p id="empty" role="status" hidden>No matches in this selection. Try another name or set.</p>
         <div id="grid" role="group" aria-label="Choose an asset"></div>
       </section>
       <aside aria-label="Selected asset">
         <div id="stage">
-          <button id="preview" aria-label="Try the button"><img alt=""></button>
+          <button id="preview" aria-label="Enlarge preview" aria-haspopup="dialog" title="Enlarge preview"><img alt=""></button>
           <button id="light" aria-label="Dark preview background" title="Toggle preview background" aria-pressed="false"></button>
         </div>
         <div class="info">
@@ -47,6 +50,10 @@
         <textarea id="snippet" rows="4" aria-label="Select and copy this HTML" readonly hidden></textarea>
       </aside>
     </div>
+    <dialog id="zoom" aria-label="Enlarged preview">
+      <button type="button" aria-label="Close preview" autofocus>×</button>
+      <img alt="">
+    </dialog>
     <noscript>Open the buttons/icons and stamps folders to use the WebPs directly.</noscript>
   </main>
 </body>

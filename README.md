@@ -1,6 +1,5 @@
 [Portfolio website](https://www.danizer.es/) built with Next.js, React and TypeScript.
 
-
 [![Snow landing on my bio, with the skier underneath](docs/snow.jpg)](https://www.danizer.es/#snow)
 
 ⬇️ Navigate<br>
@@ -24,14 +23,16 @@ The [agent guide](AGENTS.md) covers customization, tests and publishing with Sit
 
 ## Find an interaction
 
-The GIFs show the components in motion. Select a preview to open the live example or the matching files. Run this repo locally for the full kit.
+Select a GIF to open the live example or the matching files. Run this repo locally for the full kit.
+
+[Preview the 96 new stamps and 60 new 3D icons](docs/collection.pdf). Each design in the PDF links to its WebP on GitHub.
 
 <samp>[ID cards](#id-cards)               [Postcard studio](#postcard-studio)  [Skier’s backflip](#skiers-backflip)       [Contact dock](#contact-dock)   <br>
 [Passport stamps](#passport-stamps)        [3D buttons](#3d-buttons)       [Contribution calendar](#contribution-calendar)  [Reading receipt](#reading-receipt)<br>
 [Collectible stamps](#collectible-stamps)     [Brushable snow](#brushable-snow)   [Developer funnel](#developer-funnel)       [Sound effects](#sound-effects)  <br>
 [Peelable stickers](#peelable-stickers)</samp>
 
-The [reference notes](docs/references.md) explain what inspired the site and what I discovered later. Expand the source lists below for more examples and code.
+The [reference notes](docs/references.md) explain what inspired the site and what I discovered later. Open **Credits** under each component for examples and code.
 
 ### ID cards
 
@@ -61,9 +62,9 @@ Kai Nair’s portfolio inspired the flip from an ID to passport stamps. I later 
 
 <a href="https://www.danizer.es/#visas"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/components/passport-stamps.jpg"><img src="docs/components/passport-stamps.gif" width="100%" alt="A travel stamp expands as its neighbors move aside."></picture></a>
 
-Flip the ID and explore the 23 travel stamps with the [arrow keys or a pointer](src/components/passport/visa-page.tsx). The [layout algorithm](src/components/passport/stamp-layout.ts) makes space for the selected stamp without covering the others. In this repo you can switch between **Travel**, **Clubs** and **Vintage**.
+Flip the ID and explore the 23 travel stamps with the [arrow keys or a pointer](src/components/passport/visa-page.tsx). The [layout algorithm](src/components/passport/stamp-layout.ts) makes space for the selected stamp without covering the others. In this repo you can switch between **Travel**, **Clubs**, **Vintage**, **Post**, **Labels**, **Retro** and **Coffee**.
 
-The [Cosmos references](docs/references.md#stamps) show the printed caps and coasters behind the two new collections.
+The [Cosmos references](docs/references.md#stamps) include milk caps, coasters, railway prints, fruit stickers and price tags.
 
 <details>
 <summary>Credits</summary>
@@ -76,18 +77,27 @@ The [Cosmos references](docs/references.md#stamps) show the printed caps and coa
 
 ### Collectible stamps
 
-<a href="public/stamps/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/components/collectible-stamps.jpg"><img src="docs/components/collectible-stamps.gif" width="100%" alt="A Maine Coon, a merged pull request and vineyard stamps give way to vintage caps and coasters."></picture></a>
+<a href="public/stamps/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/components/collectible-stamps.jpg"><img src="docs/components/collectible-stamps.gif" width="100%" alt="Coffee, travel and technology stamps turn over to reveal club badges and vintage labels."></picture></a>
 
-Pick from [48 transparent stamps](public/stamps/). The sets include 1T Token Club, Merged, Napa Valley, Ridge, Aum Cellar, Heintz Cellar, Cat Person and Dog Person. The cat is a Maine Coon.
+Pick from [144 transparent stamps](public/stamps/). Try [Dani’s Espresso](public/stamps/danis-espresso.webp), a [404 price tag](public/stamps/not-found.webp), an [Ipanema postcard](public/stamps/ipanema.webp) or the [Maine Coon](public/stamps/cat-person.webp). Search by city, name or set in the [offline gallery](public/kit/README.md#stamps).
 
-The [album](src/lib/stamp-collection.ts) and [postcard editor](src/components/postcards/postcard-studio.tsx) share one [catalog](src/content/clubs.json). The three links below credit the people who shared the reference images on Cosmos.
+The [album](src/lib/stamp-collection.ts) and [postcard editor](src/components/postcards/postcard-studio.tsx) share one [catalog](src/content/clubs.json). The [reference notes](docs/references.md#stamps) cover the print styles and café guides.
 
 <details>
 <summary>Credits</summary>
 
 [Milk cap pin by Arthur Coppens](https://www.cosmos.so/e/2086976841)\
 [Beer coaster upload by killiankor](https://www.cosmos.so/e/688985244)\
-[Dairy cap pin by littlepocketlife](https://www.cosmos.so/e/1397716693)
+[Dairy cap pin by littlepocketlife](https://www.cosmos.so/e/1397716693)\
+[Stamps by Chanya (@scamlikely)](https://www.cosmos.so/scamlikely/stamps)\
+[Price tags saved by neutralservice](https://www.cosmos.so/e/587466844)\
+[Store Price Stickers by Rhiannon Young](https://www.cosmos.so/e/877551189)\
+[Fruit stickers saved by masterpopular](https://www.cosmos.so/e/173863318)\
+[New York coffee shops by Melissa McCart](https://ny.eater.com/maps/best-cafe-coffee-shop-new-york-city-brooklyn-queens)\
+[San Francisco coffee shops by Paolo Bicchieri](https://sf.eater.com/maps/best-coffee-shops-san-francisco)\
+[San Francisco coffee shops by The Infatuation](https://www.theinfatuation.com/san-francisco/guides/best-coffee-shops-san-francisco)\
+[Los Angeles coffee shops by Sylvio Martins and Garrett Snyder](https://www.theinfatuation.com/los-angeles/guides/best-coffee-in-la)\
+[Seattle coffee shops by Mark DeJoy](https://seattle.eater.com/maps/seattles-best-coffee-shops)
 
 </details>
 
@@ -109,7 +119,7 @@ Select **Stickers** next to the flip icon to spread the stickers around the ID. 
 
 <a href="https://www.danizer.es/projects/postcard-studio"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/components/postcard-studio.jpg"><img src="docs/components/postcard-studio.gif" width="100%" alt="A handwritten postcard takes shape as travel stamps land on the paper."></picture></a>
 
-Mix stamps from all three collections on one postcard. The [editor](src/components/postcards/postcard-studio.tsx) and [PNG exporter](src/components/postcards/artwork.ts) share the same artwork and [coordinates](src/components/postcards/card.ts), so the 1683 × 935 download matches the preview.
+Mix stamps from all seven collections on one postcard. The [editor](src/components/postcards/postcard-studio.tsx) and [PNG exporter](src/components/postcards/artwork.ts) share the same artwork and [coordinates](src/components/postcards/card.ts), so the 1683 × 935 download matches the preview.
 
 <details>
 <summary>Credits</summary>
@@ -121,9 +131,9 @@ Mix stamps from all three collections on one postcard. The [editor](src/componen
 
 ### 3D buttons
 
-<a href="public/buttons/icons/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/components/3d-buttons.jpg"><img src="docs/components/3d-buttons.gif" width="100%" alt="Colorful 3D icons lift, compress and spring back."></picture></a>
+<a href="public/buttons/icons/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/components/3d-buttons.jpg"><img src="docs/components/3d-buttons.gif" width="100%" alt="A blue espresso cup, a rocket and other 3D icons turn to reveal more shapes."></picture></a>
 
-Browse [60 transparent 3D icons](public/buttons/icons/) in the [asset kit](public/kit/README.md). Each one works on its own. Add the [optional CSS](public/buttons/button.css) for hover, press and reduced motion.
+Browse [120 transparent 3D icons](public/buttons/icons/) in the [asset kit](public/kit/README.md). Each one works on its own, from a [rocket](public/buttons/icons/rocket.webp) to a [little espresso cup](public/buttons/icons/espresso.webp). Add the [optional CSS](public/buttons/button.css) for hover, press and reduced motion.
 
 To draw a new icon, add a shape and hue in [button-shapes.mjs](scripts/button-shapes.mjs) and run `npm run render:buttons`. The [renderer](scripts/render-buttons.mjs) bakes the highlights into a 384 × 384 WebP. See [more icon and button references](docs/references.md#3d-buttons).
 

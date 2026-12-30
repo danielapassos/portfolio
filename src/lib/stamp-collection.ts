@@ -1,7 +1,7 @@
 import countries from '@/content/countries.json'
 import sheets from '@/content/clubs.json'
 
-export const collections = ['Travel', 'Clubs', 'Vintage'] as const
+export const collections = ['Travel', 'Clubs', 'Vintage', 'Post', 'Labels', 'Retro', 'Coffee'] as const
 export type Collection = typeof collections[number]
 
 // Travel keeps the existing hand-placed grid and the shared AVIF sheets.
@@ -16,13 +16,16 @@ function page(name: Collection): Postmark[] {
       code, label, src: '/stamps/' + code + '.webp', shape: row.shape,
       sheet: i + 1, x: 54 + j * 82 + (i % 2 ? 5 : -5),
       y: 79 + 60 * i + [1, -2, 2, 0, -1, 1][j],
-      width: row.shape === 'square' ? 48 : 54,
+      width: row.shape === 'round' ? 54 : 48,
       angle: [-7, 5, -2, 6, -5, 4][(i + j) % 6],
     })),
   )
 }
 
-export const albums = { Travel: page('Travel'), Clubs: page('Clubs'), Vintage: page('Vintage') }
+export const albums = Object.fromEntries(
+  collections.map(name => [name, page(name)]),
+) as Record<Collection, Postmark[]>
+
 const marks = new Map(Object.values(albums).flat().map(mark => [mark.code, mark]))
 const regions = new Intl.DisplayNames('en', { type: 'region' })
 

@@ -70,6 +70,76 @@ const catalog = {
       "bow": "Bow",
       "gamepad": "Gamepad",
       "paw": "Paw"
+    },
+    "Workbench": {
+      "rocket": "Rocket",
+      "fork": "Fork",
+      "bug": "Bug",
+      "robot": "Robot",
+      "chip": "Chip",
+      "flask": "Flask",
+      "floppy": "Floppy",
+      "joystick": "Joystick",
+      "hourglass": "Hourglass",
+      "puzzle": "Puzzle",
+      "signal": "Signal",
+      "atom": "Atom"
+    },
+    "Café": {
+      "espresso": "Espresso",
+      "strawberry": "Strawberry",
+      "citrus": "Citrus",
+      "croissant": "Croissant",
+      "popsicle": "Popsicle",
+      "grapes": "Grapes",
+      "martini": "Martini",
+      "toast": "Toast",
+      "watermelon": "Watermelon",
+      "donut": "Donut",
+      "cupcake": "Cupcake",
+      "teapot": "Teapot"
+    },
+    "Shore": {
+      "crab": "Crab",
+      "shell": "Shell",
+      "fish": "Fish",
+      "whale": "Whale",
+      "palm": "Palm",
+      "sailboat": "Sailboat",
+      "sunglasses": "Sunglasses",
+      "starfish": "Starfish",
+      "umbrella": "Umbrella",
+      "buoy": "Buoy",
+      "octopus": "Octopus",
+      "turtle": "Turtle"
+    },
+    "Playtime": {
+      "cat": "Cat",
+      "ghost": "Ghost",
+      "duck": "Duck",
+      "bunny": "Bunny",
+      "vinyl": "Vinyl",
+      "tulip": "Tulip",
+      "balloon": "Balloon",
+      "rainbow": "Rainbow",
+      "dice": "Dice",
+      "kite": "Kite",
+      "medal": "Medal",
+      "skate": "Skate"
+    },
+    "Essentials": {
+      "flag": "Flag",
+      "shield": "Shield",
+      "send": "Send",
+      "power": "Power",
+      "lock": "Lock",
+      "bag": "Bag",
+      "calendar": "Calendar",
+      "timer": "Timer",
+      "eye": "Eye",
+      "volume": "Volume",
+      "upload": "Upload",
+      "book": "Book"
     }
   },
   "stamps": {
@@ -136,6 +206,172 @@ const catalog = {
       "plant-parent": "Plant Parent",
       "gone-surfing": "Gone Surfing",
       "vinyl-social-club": "Vinyl Social Club"
+    },
+    "Brasil": {
+      "tucano": "Tucano",
+      "ipe": "Ipê",
+      "capivara": "Capivara",
+      "acai": "Açaí",
+      "bonde": "Bonde",
+      "arara": "Arara"
+    },
+    "Dev mail": {
+      "deploy": "Deploy",
+      "debug": "Debug",
+      "merge-rail": "Merge",
+      "pull-request": "Pull Request",
+      "hello-world": "Hello World",
+      "unplug": "Unplug"
+    },
+    "Sea post": {
+      "lobster": "Lobster",
+      "sardinhas": "Sardinhas",
+      "beacon": "Beacon",
+      "nautilus": "Nautilus",
+      "otter": "Otter",
+      "whale-mail": "Whale Mail"
+    },
+    "Journeys": {
+      "alpine": "Alpine",
+      "air-mail": "Air Mail",
+      "night-train": "Night Train",
+      "drift": "Drift",
+      "base-camp": "Base Camp",
+      "fair-winds": "Fair Winds"
+    },
+    "Beer mats": {
+      "cold-boot": "Cold Boot Lager",
+      "hoppy-hour": "Hoppy Hour",
+      "java-stout": "Java Stout",
+      "api-ipa": "API IPA",
+      "chopp": "Chopp",
+      "night-shift": "Night Shift"
+    },
+    "Wine labels": {
+      "chateau-margaux": "Château Margaux",
+      "opus-one": "Opus One",
+      "silver-oak": "Silver Oak",
+      "dominus": "Dominus",
+      "sassicaia": "Sassicaia",
+      "vega-sicilia": "Vega Sicilia"
+    },
+    "Fruit stickers": {
+      "manga": "Manga",
+      "limao": "Limão",
+      "goiaba": "Goiaba",
+      "banana": "Banana",
+      "maracuja": "Maracujá",
+      "caju": "Caju"
+    },
+    "Price tags": {
+      "bug-fix": "Bug Fix",
+      "early-access": "Early Access",
+      "not-found": "404 Not Found",
+      "free-trial": "Free Trial",
+      "beta-price": "Beta",
+      "version-one": "Version 1.0"
+    },
+    "Computers": {
+      "windows": "Windows",
+      "macos": "macOS",
+      "iphone": "iPhone",
+      "android": "Android",
+      "linux": "Linux",
+      "ms-dos": "MS-DOS"
+    },
+    "Beach days": {
+      "ipanema": "Ipanema",
+      "malibu": "Malibu",
+      "biarritz": "Biarritz",
+      "bondi": "Bondi",
+      "bahia": "Bahia",
+      "algarve": "Algarve"
+    },
+    "Railway ink": {
+      "kyoto": "Kyoto",
+      "tokyo-station": "Tokyo Station",
+      "osaka": "Osaka",
+      "sapporo": "Sapporo",
+      "kobe": "Kobe",
+      "nara": "Nara"
+    },
+    "Analog": {
+      "side-b": "Side B",
+      "dial-up": "Dial Up",
+      "film-35": "35 mm",
+      "on-air": "On Air",
+      "mix-cd": "Mix CD",
+      "rewind": "Rewind"
+    },
+    "San Francisco": {
+      "danis-espresso": "Dani’s Espresso",
+      "blue-bottle": "Blue Bottle",
+      "andytown": "Andytown",
+      "saint-frank": "Saint Frank",
+      "caffe-trieste": "Caffè Trieste",
+      "pinhole": "Pinhole"
+    },
+    "New York": {
+      "sey": "Sey Coffee",
+      "la-cabra": "La Cabra",
+      "abraco": "Abraço",
+      "variety": "Variety Coffee",
+      "le-phin": "Lê Phin",
+      "hi-collar": "Hi-Collar"
+    },
+    "Los Angeles": {
+      "maru": "Maru Coffee",
+      "kumquat": "Kumquat Coffee",
+      "verve": "Verve Coffee Roasters",
+      "canyon": "Canyon Coffee",
+      "community-goods": "Community Goods",
+      "loquat": "Loquat Coffee"
+    },
+    "Seattle": {
+      "espresso-vivace": "Espresso Vivace",
+      "lighthouse": "Lighthouse Roasters",
+      "caffe-vita": "Caffè Vita",
+      "ghost-note": "Ghost Note Coffee",
+      "monorail": "Monorail Espresso",
+      "milstead": "Milstead and Co."
     }
+  },
+  "albums": {
+    "Clubs": [
+      "Developers",
+      "Wine country",
+      "Off the clock",
+      "Cities"
+    ],
+    "Vintage": [
+      "Bottle caps",
+      "Coasters",
+      "Developer dairy",
+      "After hours"
+    ],
+    "Post": [
+      "Brasil",
+      "Dev mail",
+      "Sea post",
+      "Journeys"
+    ],
+    "Labels": [
+      "Beer mats",
+      "Wine labels",
+      "Fruit stickers",
+      "Price tags"
+    ],
+    "Retro": [
+      "Computers",
+      "Beach days",
+      "Railway ink",
+      "Analog"
+    ],
+    "Coffee": [
+      "San Francisco",
+      "New York",
+      "Los Angeles",
+      "Seattle"
+    ]
   }
 }

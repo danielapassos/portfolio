@@ -1,4 +1,4 @@
-import { albums, findStamp } from '@/lib/stamp-collection'
+import { albums, collections, findStamp, type Collection } from '@/lib/stamp-collection'
 
 // Coordinates are in the stationery's native pixels, independent of screen size.
 export const width = 1683
@@ -18,11 +18,12 @@ export const initial: Card = {
 }
 
 const first = ['AT', 'CL', 'CA', 'FR', 'EC', 'PT', 'FI']
-export const trays = {
-  Travel: [...first, ...albums.Travel.map(c => c.code).filter(code => !first.includes(code))],
-  Clubs: albums.Clubs.map(c => c.code),
-  Vintage: albums.Vintage.map(c => c.code),
-}
+export const trays = Object.fromEntries(collections.map(name => {
+  const codes = albums[name].map(stamp => stamp.code)
+  const travel = name === 'Travel'
+  return [name, travel ? [...first, ...codes.filter(code => !first.includes(code))] : codes]
+})) as Record<Collection, string[]>
+
 export const wide = (code: string) => findStamp(code)?.shape === 'wide'
 export const ratio = (code: string) => wide(code) ? 1.45 : 1
 export const radians = (angle: number) => angle * Math.PI / 180

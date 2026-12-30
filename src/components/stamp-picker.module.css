@@ -2,6 +2,7 @@
   width: fit-content;
   max-width: 100%;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   margin-inline: auto;
@@ -13,7 +14,7 @@
   color: var(--muted);
 }
 .choices button {
-  padding: 0 clamp(10px, 3vw, 16px);
+  padding: 0 11px;
   min-height: 36px;
   border-radius: 10px;
   letter-spacing: -.02em;
@@ -23,6 +24,11 @@
   color: var(--ink);
   background: var(--raised);
   box-shadow: 0 .5px 1px #0001, 0 1px 4px #0001;
+}
+/* Balance seven albums across two rows on narrow or landscape phones. */
+@media (max-width: 540px), (max-height: 620px) {
+  .choices { max-width: min(100%, 264px); }
+  .choices button { padding-inline: clamp(4px, 2.6cqw, 8px); }
 }
 @media (forced-colors: active) {
   .choices button[aria-pressed=true] { border: 2px solid Highlight; }

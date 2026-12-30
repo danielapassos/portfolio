@@ -6,7 +6,7 @@ const preview = byId('preview')
 const download = byId('download')
 const snippet = byId('snippet')
 const copy = byId('copy')
-const tabs = Object.keys(catalog)
+const tabs = ['buttons', 'stamps']
 // Browsers can block the download attribute between local file URLs.
 // In an extracted kit the files are already on disk, so open the original.
 const offline = location.protocol === 'file:'
@@ -34,8 +34,11 @@ function select(key) {
   byId('name').textContent = label
   byId('meta').textContent = size + ' × ' + size + ' · Transparent WebP'
   preview.firstElementChild.src = item.firstElementChild.src
+  const detail = zoom.querySelector('img')
+  detail.src = item.firstElementChild.src
+  detail.alt = label
   preview.className = item.className
-  preview.setAttribute('aria-label', 'Try ' + label)
+  preview.setAttribute('aria-label', 'Enlarge ' + label)
   byId('motion').hidden = !button
   download.href = item.firstElementChild.src
   if (!offline) download.download = filename
@@ -51,15 +54,38 @@ function select(key) {
   }
 }
 
-function filter(group, key) {
-  for (const button of groups.children) {
-    button.setAttribute('aria-pressed', button.textContent === group)
+// Search ignores case, spacing and accent marks (for example, "cafe trieste").
+const normalize = text => text.normalize('NFD').replace(/['’]/g, '').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\d]+/gu, ' ').trim()
+const search = byId('search')
+const albums = byId('albums')
+const empty = byId('empty')
+let album, group
+
+function choices(target, names, value, onSelect) {
+  target.hidden = names.length === 0
+  target.replaceChildren()
+  if (target.hidden) return
+  for (const name of ['All', ...names]) {
+    const button = document.createElement('button')
+    button.textContent = name
+    button.setAttribute('aria-pressed', name === value)
+    button.addEventListener('click', () => {
+      for (const other of target.children) other.setAttribute('aria-pressed', other === button)
+      search.value = ''
+      onSelect(name)
+    })
+    target.append(button)
   }
-  const items = catalog[current]
-  const entries = group === 'All' ? Object.values(items) : [items[group]]
+}
+
+function filter(key) {
+  const terms = normalize(search.value).split(' ')
   const list = document.createDocumentFragment()
-  for (const section of entries) {
-    for (const [id, label] of Object.entries(section)) {
+  const subsets = album === 'All' ? Object.keys(catalog[current]) : catalog.albums[album]
+  for (const set of group === 'All' ? subsets : [group]) {
+    for (const [id, label] of Object.entries(catalog[current][set])) {
+      const keywords = normalize([id, label, set].join(' '))
+      if (!terms.every(term => keywords.includes(term))) continue
       const button = document.createElement('button')
       button.className = current === 'buttons' ? 'button-3d' : 'disc'
       button.dataset.key = id
@@ -75,7 +101,23 @@ function filter(group, key) {
     }
   }
   grid.replaceChildren(list)
-  select(entries.some(section => Object.hasOwn(section, key)) ? key : grid.firstElementChild.dataset.key)
+  const hasResults = grid.childElementCount > 0
+  empty.hidden = hasResults
+  preview.closest('aside').hidden = !hasResults
+  if (!hasResults) return
+  const match = Array.from(grid.children).find(item => item.dataset.key === key)
+  select((match || grid.firstElementChild).dataset.key)
+}
+
+function showAlbum(name, key) {
+  album = name
+  group = 'All'
+  const sets = current === 'buttons' ? Object.keys(catalog.buttons) : catalog.albums[album] || []
+  choices(groups, sets, group, value => {
+    group = value
+    filter()
+  })
+  filter(key)
 }
 
 function openCollection() {
@@ -88,15 +130,23 @@ function openCollection() {
     if (id === current) tab.setAttribute('aria-current', 'page')
     else tab.removeAttribute('aria-current')
   }
-  groups.replaceChildren()
-  for (const group of ['All', ...Object.keys(catalog[current])]) {
-    const button = document.createElement('button')
-    button.textContent = group
-    button.addEventListener('click', () => filter(group))
-    groups.append(button)
-  }
-  filter('All', key)
+  grid.dataset.tab = current
+  search.value = ''
+  const names = current === 'stamps' ? Object.keys(catalog.albums) : []
+  const selected = names.find(name => catalog.albums[name].some(set => Object.hasOwn(catalog.stamps[set], key))) || 'All'
+  choices(albums, names, selected, showAlbum)
+  showAlbum(selected, key)
 }
+
+search.addEventListener('input', () => filter())
+
+const zoom = byId('zoom')
+preview.addEventListener('click', () => {
+  zoom.classList.toggle('dark', byId('stage').classList.contains('dark'))
+  zoom.showModal()
+})
+zoom.addEventListener('click', () => zoom.close())
+
 
 byId('light').addEventListener('click', event => {
   const dark = byId('stage').classList.toggle('dark')

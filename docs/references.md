@@ -84,7 +84,7 @@ On about one in four page loads, [the draw](../src/lib/shortcuts.ts) picks one t
 | [TradsFin by chenn19I](https://github.com/chenn19I/TradsFin/tree/3979828b76adedd15454937f675fd6b7a6cadc27/public/icons/3d/) | Compare how the same green material reads across a set of different symbols. |
 | [3D icon walkthrough by hiyongliz](https://github.com/hiyongliz/nuxt-blog/blob/d4ac097fd5f46290506b6c8dcdb8556867089902/content/blog/3D-jerry-icon.md) | Compare the [input](https://github.com/hiyongliz/nuxt-blog/blob/c99bf10849840a56998fb898739cd3a11d0b282e/public/images/3d-icon-input.png) and [output](https://github.com/hiyongliz/nuxt-blog/blob/c99bf10849840a56998fb898739cd3a11d0b282e/public/images/3d-icon-output.png) from this 2025 example. The walkthrough links to the [3D icon prompt by 歸藏](https://m.okjike.com/originalPosts/688c99644e91550d16ef71e0), which describes lighting, color and rounding. |
 
-The GitHub, LinkedIn and X marks on the live buttons come from [Simple Icons](https://simpleicons.org/) via [React Icons](https://github.com/react-icons/react-icons). Those three marks have [separate terms](../NOTICE.md#packages-and-marks) from the 60 shapes in the kit.
+The GitHub, LinkedIn and X marks on the live buttons come from [Simple Icons](https://simpleicons.org/) via [React Icons](https://github.com/react-icons/react-icons). Those three marks have [separate terms](../NOTICE.md#packages-and-marks) from the 120 shapes in the kit.
 
 ### Glossy icon sets on Dribbble
 
@@ -127,15 +127,29 @@ To build the turn, compare [CSS Flip Animation by David Walsh](https://davidwals
 
 Compare the back of the [ID cards](#id-cards) with the standalone album in [Digital Stamp Collection by Marijana Pavlinić](https://marijanapav.com/stamps). A travel stamp can mark a place, while the stamps on the [North Pole ID](https://github.com/uglyunicorn-eh/santa-barbara/pull/240) mark events.
 
-The print references below are saved on Cosmos. The credits identify the people who shared them. Original print artists are not identified on those pins.
+These Cosmos collections and pins informed the lettering, cut edges and print textures. Where the original artist is unknown, the link credits the person who saved the reference.
 
 | Cosmos reference | Detail | In this kit |
 | --- | --- | --- |
 | [Milk cap pin by Arthur Coppens](https://www.cosmos.so/e/2086976841) | Curved type around a central illustration | Bottle caps |
 | [Beer coaster upload by killiankor](https://www.cosmos.so/e/688985244) | Strong borders, contrasting inks and illustrated scenes | Coasters |
 | [Dairy cap pin by littlepocketlife](https://www.cosmos.so/e/1397716693) | Small lettering, flat color and the slight texture of printed stock | Developer dairy |
+| [Stamps by Chanya (@scamlikely)](https://www.cosmos.so/scamlikely/stamps) | Station prints and illustrated postage with finely perforated edges | Railway ink and Beach days |
+| [Price tags saved by neutralservice](https://www.cosmos.so/e/587466844) | Price wheels, number stamps and bright stock | Price tags |
+| [Store Price Stickers by Rhiannon Young](https://www.cosmos.so/e/877551189) | Clipped corners, notches and two-color type | Price tags |
+| [Fruit stickers saved by masterpopular](https://www.cosmos.so/e/173863318) | Tiny fruit mascots and die-cut silhouettes | Fruit stickers |
 
-Browse [all 48 collectible stamps](../public/stamps/), find their [labels and groups](../src/content/clubs.json) or see how the [layout](../src/components/passport/stamp-layout.ts) responds when a stamp expands.
+Browse [all 144 collectible stamps](../public/stamps/), find their [labels and groups](../src/content/clubs.json) or see how the [layout](../src/components/passport/stamp-layout.ts) responds when a stamp expands.
+
+### Café guides
+
+These guides helped me choose the shops for the four city sets. I added Blue Bottle and gave my own espresso cup a stamp. The illustrations are unofficial and the selection is unranked.
+
+- [New York coffee shops by Melissa McCart](https://ny.eater.com/maps/best-cafe-coffee-shop-new-york-city-brooklyn-queens)
+- [San Francisco coffee shops by Paolo Bicchieri](https://sf.eater.com/maps/best-coffee-shops-san-francisco)
+- [San Francisco coffee shops by The Infatuation](https://www.theinfatuation.com/san-francisco/guides/best-coffee-shops-san-francisco)
+- [Los Angeles coffee shops by Sylvio Martins and Garrett Snyder](https://www.theinfatuation.com/los-angeles/guides/best-coffee-in-la)
+- [Seattle coffee shops by Mark DeJoy](https://seattle.eater.com/maps/seattles-best-coffee-shops)
 
 ## Stickers
 
