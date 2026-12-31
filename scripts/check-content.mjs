@@ -28,7 +28,8 @@ test('the build chooses one known opening or keeps the ordinary ID entrance', ()
   for (const value of ['constructor', 'toString', 'rain,emoji', 'unknown']) {
     assert.throws(() => configuredEffect(value), /PORTFOLIO_OPENING_EFFECT/)
   }
-  assert.equal(durations.tunnel, 400)
+  assert.equal(durations.tunnel, 3400)
+  assert.equal(durations.emoji, 2500)
   assert.equal(durations.fireworks, 2500)
 })
 

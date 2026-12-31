@@ -1,74 +1,88 @@
+import { durations } from './catalog'
 import { seededNoise, smooth, surface, type Paint } from './scene'
 
-// Each visit gets a fresh mix. Keep multi-codepoint emoji together.
-const bag = ['🍒', '🐛', '✨', '🍋', '💌', '🌷', '🪩', '🌈', '👾', '🐸', '💗',
-  '🍉', '🦋', '🛼', '🧃', '🍓', '🥐', '🐙', '🌼', '🍄', '🛸', '🫧', '🥝', '🪐']
-const pops = [
-  // Seconds, landscape x/y, portrait x/y
-  [.025, .22, .27, .23, .22], [.16, .82, .63, .69, .75],
-  [.38, .79, .21, .83, .2], [.48, .17, .71, .19, .78],
-  [.74, .54, .82, .5, .76], [.9, .51, .16, .47, .18],
-]
-const tau = Math.PI * 2
+// Preserve multi-codepoint emoji and let the platform draw its own artwork.
+const bag = ['🍒', '🐛', '✨', '🍋', '💌', '🌷', '🪩', '🌈', '👾', '🐸', '💗', '🍉',
+  '🦋', '🛼', '🧃', '🍓', '🥐', '🐙', '🌼', '🍄', '🛸', '🫧', '🥝', '🪐', '🍣', '🌻',
+  '🐥', '🧸', '💖', '💎', '🌎', '⭐', '🐬', '🍩', '🔥', '🎈', '🍑', '🐳', '🌶️', '🌸']
 
-function glyph(text: string) {
-  const pen = surface(96)
-  pen.font = '70px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif'
+// Seconds and launch points in the stage, including volleys across the ID.
+const pops = [
+  [.02, .46, .44], [.12, .83, .7], [.23, .16, .28], [.39, .8, .23],
+  [.47, .26, .77], [.55, .61, .56], [.64, .35, .34], [.73, .91, .53],
+  [.92, .12, .61], [1, .67, .25], [1.1, .38, .82], [1.2, .22, .46],
+  [1.29, .76, .67], [1.39, .51, .32], [1.52, .18, .26], [1.61, .85, .37],
+  [1.77, .56, .79], [1.87, .49, .53],
+]
+
+// Bake all the glyphs into one texture before the first burst.
+const tile = 160
+function atlas() {
+  const pen = surface(8 * tile, Math.ceil(bag.length / 8) * tile)
+  pen.font = '114px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif'
   pen.textAlign = 'center'
   pen.textBaseline = 'middle'
-  pen.fillText(text, 48, 50, 88)
+  pen.shadowColor = '#280b383b'
+  pen.shadowOffsetY = 5
+  pen.shadowBlur = 6
+  bag.forEach((text, i) => pen.fillText(text, i % 8 * tile + 80, Math.floor(i / 8) * tile + 82, 140))
   return pen.canvas
 }
 
 export function emoji(ctx: CanvasRenderingContext2D, seed = Math.random() * 2 ** 32): Paint {
   const random = seededNoise(seed)
-  const draws = [...bag]
-  const bursts = pops.map(([at, x, y, px, py]) => {
-    const sprites = Array.from({ length: 3 }, () => {
-      const [item] = draws.splice(Math.floor(random() * draws.length), 1)
-      return glyph(item)
-    })
-    const pieces = Array.from({ length: 23 }, (_, i) => {
-      const angle = (i + random()) * tau / 23
-      const speed = .4 + random() * .98
+  const sheet = atlas()
+  const choices = bag.map((_, i) => i)
+  const sprites = bag.map(() => choices.splice(Math.floor(random() * choices.length), 1)[0])
+  const particles = pops.flatMap(([at, x, y], burst) => {
+    const phase = random() * Math.PI * 2
+    const swirl = random() < .5 ? -1 : 1
+    const originX = x + (random() - .5) * .14
+    const originY = y + (random() - .5) * .14
+    return Array.from({ length: 64 }, (_, i) => {
+      const angle = phase + 2.4 * i + .4 * random()
+      const depth = random()
+      const speed = (.14 + random() ** .78) * (1 + depth * .32)
+      const sprite = sprites[(burst * 2 + i % 6) % sprites.length]
       return {
-        image: sprites[i % sprites.length], dx: Math.cos(angle) * speed, dy: Math.sin(angle) * speed,
-        size: 18 + random() ** 2 * 44, spin: (random() - .5) * 8, delay: .046 * random(),
+        at: at + .082 * random(), originX, originY, depth, angle,
+        sx: sprite % 8 * tile, sy: Math.floor(sprite / 8) * tile,
+        life: .62 + random() * .58, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+        spin: (random() - .5) * 17, curve: swirl * (.09 + .55 * random()),
+        size: (16 + depth ** 3 * 80) * (.65 + .58 * random()),
       }
     })
-    return { at, x, y, px, py, pieces }
-  })
+  }).sort((a, b) => a.depth - b.depth)
 
-  return (age, { width, height, dark }) => {
-    const narrow = width < 760 || height > width
-    const radius = Math.min(narrow ? width * .37 : width * .21, height * .26, 310)
-    for (const group of bursts) {
-      const t = age - group.at
-      if (t < 0 || t > .88) continue
-      const x = width * (narrow ? group.px : group.x)
-      const y = height * (narrow ? group.py : group.y)
-      if (t < .24) {
-        ctx.globalAlpha = 1 - t / .24
-        ctx.strokeStyle = dark ? '#ffea99' : '#ff9e23'
-        ctx.lineWidth = 3
-        ctx.beginPath()
-        ctx.arc(x, y, radius * .62 * (1 - Math.exp(-t * 10)), 0, tau)
-        ctx.stroke()
+  return (age, { width, height }) => {
+    const unit = Math.min(1.6, Math.sqrt(width * height / 670000))
+    const reach = Math.min(width * .61, height * .56, 680)
+    const tail = smooth((durations.emoji / 1000 - age) / .32)
+    for (const p of particles) {
+      const t = age - p.at
+      if (t <= 0 || t >= p.life) continue
+
+      // Air drag slows the radial kick. The nearest pieces keep growing
+      // as they pass the viewer, while the smaller ones curl back down.
+      const kick = 1 - Math.exp(-5.2 * t)
+      const turn = kick * p.curve
+      const zoom = 1 / (1 - .78 * p.depth ** 9 * smooth(t / .66))
+      const radius = reach * kick * zoom
+      let x = width * p.originX + radius * (p.vx - p.vy * turn)
+      const y = height * p.originY + radius * (p.vy + p.vx * turn) + height * t * (1.45 * t - .45)
+      if (p.depth < .76) {
+        if (x < 0) x *= -.64
+        if (x > width) x = width - (x - width) * .64
       }
-      for (const piece of group.pieces) {
-        const u = t - piece.delay
-        if (u < 0) continue
-        const fade = smooth(Math.min(.82 - u, 1.7 - age) / .22)
-        const s = piece.size * (narrow ? .8 : 1) * smooth(u / .065) * fade
-        if (s < 1) continue
-        const r = radius * (1 - Math.exp(-u * 5))
-        ctx.save()
-        ctx.translate(x + piece.dx * r, y + piece.dy * r + radius * (2.15 * u * u - .66 * u))
-        ctx.rotate(piece.spin * (u + .08))
-        ctx.globalAlpha = fade
-        ctx.drawImage(piece.image, -s / 2, -s / 2, s, s)
-        ctx.restore()
-      }
+      const fade = Math.min(tail, smooth((p.life - t) / .26))
+      const size = unit * p.size * zoom * smooth(t / .085) * fade
+      if (size < 1 || x < -size || x > width + size || y < -size || y > height + size) continue
+      ctx.save()
+      ctx.globalAlpha = fade
+      ctx.translate(x, y)
+      ctx.rotate(p.angle * .13 + p.spin * (t + .05))
+      ctx.drawImage(sheet, p.sx, p.sy, tile, tile, -size / 2, -size / 2, size, size)
+      ctx.restore()
     }
   }
 }

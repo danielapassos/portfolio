@@ -60,7 +60,7 @@ Kai Nair’s portfolio inspired the flip from an ID to passport stamps. I later 
 
 ### Opening effects
 
-<a href="src/components/effects/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/components/opening-effects.jpg"><img src="docs/components/opening-effects.gif" width="100%" alt="Fireworks, lightning, rain, an emoji burst, a light tunnel and six postmarks."></picture></a>
+<a href="src/components/effects/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/components/opening-effects.jpg"><img src="docs/components/opening-effects.webp" width="100%" alt="Six homepage openings show fireworks behind the card, lightning, rain and emoji in front, a tunnel opening onto the ID and six postmarks."></picture></a>
 
 To open your homepage through the tunnel, add this line to `.env.local` and restart the dev server.
 
@@ -73,13 +73,15 @@ Choose one effect per build by setting the same variable on your host. Leaving i
 | Setting | What happens | Duration |
 | --- | --- | --- |
 | [`fireworks`](src/components/effects/fireworks.ts) | 29 bursts, including a double heart and a shower of gold | 2.5 s |
-| [`lightning`](src/components/effects/lightning.ts) | Forks meet the corners of the card before the thunder rolls in | 1.8 s |
-| [`rain`](src/components/effects/rain.ts) | Drops bounce off the ID and leave rings on the ground | 2.8 s |
-| [`emoji`](src/components/effects/emoji.ts) | Six pops with a fresh mix of emoji on each visit | 1.7 s |
-| [`tunnel`](src/components/effects/tunnel.ts) | 200 ms of black or white, then 200 ms of accelerating motion straight into the page | 0.4 s |
+| [`lightning`](src/components/effects/lightning.ts) | Two forks light up the clouds and cut across the ID as the thunder rolls in | 1.8 s |
+| [`rain`](src/components/effects/rain.ts) | Rain splashes off the card as drops collect on the glass and run down the screen | 2.8 s |
+| [`emoji`](src/components/effects/emoji.ts) | 1,152 emoji tumble toward you in 18 bursts with a fresh mix on each visit | 2.5 s |
+| [`tunnel`](src/components/effects/tunnel.ts) | After 200 ms of black or white, the tunnel picks up speed and opens onto the ID | 3.4 s |
 | [`postmarks`](src/components/effects/postmarks.ts) | Six city stamps land with a thump of the stamp pad | 2.2 s |
 
-I slowed the tunnel down in the preview so you can see how the ID comes into view. The [homepage](src/components/effects/arrival.tsx) starts the reveal as soon as the ID arrives in the HTML, using the visitor’s saved theme or the system setting on a first visit. You can [change the shading](scripts/render-tunnel.mjs) and run `npm run render:tunnel` to regenerate the two layers.
+The [tunnel](src/components/effects/arrival.tsx) starts as soon as the browser receives the ID in the HTML. It follows the visitor’s saved theme or their system setting on a first visit. Tap, scroll or press Tab or Escape to skip straight to the page.
+
+To change the lighting, edit the [tunnel shading](scripts/render-tunnel.mjs) or the [clouds and water drops](scripts/render-weather.mjs), then run `npm run render:tunnel` or `npm run render:weather` to rebuild the textures.
 
 Fireworks are available year-round in this repo. Each scene respects the [speaker in the footer](#sound-effects). If the browser needs a gesture before it can play audio, the sound joins the animation at the current frame and stays silent once the scene ends.
 

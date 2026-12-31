@@ -76,8 +76,8 @@ test('section links and reduced motion bypass the opening', async ({ page }) => 
 })
 
 if (opening === 'tunnel') {
-  for (const [saved, color] of [[null, 'rgb(0, 0, 0)'], ['light', 'rgb(255, 255, 255)']]) {
-    test('monochrome tunnel reaches the page in 400 ms before hydration in ' + (saved ?? 'dark') + ' mode', async ({ page }) => {
+  for (const [saved, color] of [[null, 0], ['light', 255]]) {
+    test('monochrome tunnel accelerates for 3.4 s without waiting for hydration in ' + (saved ?? 'dark') + ' mode', async ({ page }) => {
       await page.emulateMedia({ colorScheme: 'dark' })
       const errors = []
       page.on('pageerror', e => errors.push(e.message))
@@ -90,30 +90,33 @@ if (opening === 'tunnel') {
           const card = document.querySelector('#visas > div')
           const animations = [...stage.getAnimations({ subtree: true }), ...card.getAnimations()]
           for (const anim of animations) anim.pause()
-          const plane = stage.firstElementChild
-          await plane.decode()
           const canvas = document.createElement('canvas')
-          canvas.width = plane.naturalWidth
-          canvas.height = plane.naturalHeight
-          const ctx = canvas.getContext('2d')
-          ctx.filter = getComputedStyle(plane).filter
-          ctx.drawImage(plane, 0, 0)
-          const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height)
-          let low = 255, high = 0, grey = true
-          for (let i = 0; i < data.length; i += 4) {
-            if (data[i + 3] !== 255) continue
-            grey &&= data[i] === data[i + 1] && data[i] === data[i + 2]
-            low = Math.min(low, data[i])
-            high = Math.max(high, data[i])
-          }
-          const frames = [199, 240, 260, 300, 340, 365, 400].map(ms => {
+          canvas.width = canvas.height = 160
+          const ctx = canvas.getContext('2d', { willReadFrequently: true })
+          ctx.filter = getComputedStyle(stage).filter
+          const frames = []
+          let previous
+          // Sample the rendered tunnel, including the dark-mode inversion.
+          for (const ms of [199, 500, 533, 1500, 1533, 2450, 2483, 2920, 3130, 3290, 3400]) {
             for (const anim of animations) anim.currentTime = ms
-            const cover = getComputedStyle(stage.lastElementChild)
-            const scale = new DOMMatrix(getComputedStyle(plane).transform)
-            return [cover.backgroundColor, Number(cover.opacity), Number(getComputedStyle(stage).opacity),
-              Math.hypot(scale.a, scale.b), new DOMMatrix(getComputedStyle(card).transform).a]
-          })
-          window.samples = { frames, low, high, grey, text: stage.textContent }
+            await new Promise(requestAnimationFrame)
+            ctx.clearRect(0, 0, 160, 160)
+            ctx.drawImage(stage, 0, 0, 160, 160)
+            const { data } = ctx.getImageData(0, 0, 160, 160)
+            let low = 255, high = 0, grey = true, change = 0
+            for (let i = 0; i < data.length; i += 4) {
+              if (data[i + 3] !== 255) continue
+              grey &&= data[i] === data[i + 1] && data[i] === data[i + 2]
+              low = Math.min(low, data[i])
+              high = Math.max(high, data[i])
+              if (previous) change += Math.abs(data[i] - previous[i])
+            }
+            previous = data
+            frames.push({ low, high, grey, change: change / (160 * 160),
+              opacity: Number(getComputedStyle(stage).opacity),
+              scale: new DOMMatrix(getComputedStyle(card).transform).a })
+          }
+          window.samples = { frames, text: stage.textContent }
           for (const anim of animations) anim.finish()
         })
         watch.observe(document, { childList: true, subtree: true })
@@ -127,20 +130,23 @@ if (opening === 'tunnel') {
       try {
         await page.goto('/', { waitUntil: 'commit' })
         await page.waitForFunction(() => window.samples, null, { timeout: 10_000 })
-        const { frames, low, high, grey, text } = await page.evaluate(() => window.samples)
+        const { frames, text } = await page.evaluate(() => window.samples)
         expect(text).toBe('')
-        expect(grey).toBe(true)
-        // The browser can round one channel level inward when inverting the texture.
-        expect(low).toBeGreaterThanOrEqual(saved ? 204 : 13)
-        expect(high).toBeLessThanOrEqual(saved ? 242 : 51)
-        expect(high - low).toBeGreaterThanOrEqual(37)
-        expect(frames[0].slice(0, 3)).toEqual([color, 1, 1])
-        for (const frame of frames.slice(1, -1)) expect(frame.slice(1, 3)).toEqual([0, 1])
-        expect(frames.at(-1)[2]).toBe(0)
-        expect(frames[2][4]).toBeLessThan(frames[3][4])
-        expect(frames[3][4]).toBeLessThan(frames[4][4])
-        expect(frames.at(-1)[4]).toBe(1)
-        expect(frames[4][3] / frames[3][3]).toBeGreaterThan(frames[2][3] / frames[1][3])
+        expect(frames[0]).toMatchObject({ low: color, high: color, opacity: 1 })
+        for (const frame of frames.slice(1, 7)) {
+          expect(frame.grey).toBe(true)
+          expect(frame.low).toBeGreaterThanOrEqual(saved ? 202 : 11)
+          expect(frame.high).toBeLessThanOrEqual(saved ? 244 : 53)
+          expect(frame.high - frame.low).toBeGreaterThan(30)
+        }
+        // More light crosses the viewport per frame as the camera accelerates.
+        expect(frames[2].change).toBeGreaterThan(.1)
+        expect(frames[4].change).toBeGreaterThan(frames[2].change)
+        expect(frames[6].change).toBeGreaterThan(frames[4].change)
+        expect(frames[5].scale).toBeLessThan(.05)
+        expect(frames[7].scale).toBeLessThan(frames[8].scale)
+        expect(frames[8].scale).toBeLessThan(frames[9].scale)
+        expect(frames.at(-1)).toMatchObject({ scale: 1, opacity: 0 })
         await expect(layers(page)).toHaveCount(0)
         expect(await page.evaluate(() => Boolean(window.hydrated))).toBe(false)
       } finally { allowScripts() }
@@ -150,25 +156,52 @@ if (opening === 'tunnel') {
       expect(errors).toEqual([])
     })
   }
-} else if (opening !== 'none') {
+  test('the tunnel gives way immediately on interaction', async ({ page }) => {
+    for (const gesture of [() => page.keyboard.press('Escape'), () => page.mouse.click(16, 180)]) {
+      await visit(page)
+      await expect(layers(page)).toHaveCount(1)
+      await gesture()
+      await expect(layers(page)).toHaveCount(0, { timeout: 700 })
+      await expect(page.locator('#visas > div').first()).toHaveCSS('transform', 'none')
+    }
+  })
+}
+
+if (opening !== 'none') {
   test.use({ launchOptions: { args: ['--autoplay-policy=no-user-gesture-required'] } })
 
   test('the selected scene paints, plays its cue and stops on Escape', async ({ page }) => {
     const heard = await observeAudio(page)
     const files = []
+    const art = []
     page.on('request', request => {
       const match = request.url().match(/\/sounds\/(fireworks|rain|tunnel|emoji|lightning)\.mp3/)
       if (match) files.push(match[1])
+      const image = request.url().match(/\/images\/passport\/(beads|storm)\.webp/)
+      if (image) art.push(image[1])
     })
-    await visit(page)
+    // Observe the opening immediately. Waiting for all page assets can
+    // miss a short scene entirely when the rest of the page loads slowly.
+    await page.goto('/', { waitUntil: 'commit' })
     const layer = layers(page)
     await expect(layer).toHaveAttribute('data-effect', opening)
-    await expect.poll(heard).toContain((opening === 'postmarks' ? 'stamp' : opening) + '.mp3')
-    await expect.poll(() => layer.evaluate(canvas => {
-      const data = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data
-      return new Uint32Array(data.buffer).some(pixel => pixel !== 0)
-    })).toBe(true)
+    const inFront = ['rain', 'emoji', 'lightning'].includes(opening)
+    await Promise.all([
+      expect.poll(heard).toContain((opening === 'postmarks' ? 'stamp' : opening) + '.mp3'),
+      opening !== 'tunnel' && expect.poll(() => layer.evaluate((canvas, front) => {
+        const card = document.querySelector('#visas > div')
+        if ((Number(getComputedStyle(canvas).zIndex) > 0) !== front) return false
+        const ctx = canvas.getContext('2d')
+        const k = canvas.width / canvas.clientWidth
+        const pixels = front
+          ? ctx.getImageData(k * (card.offsetLeft + card.offsetWidth / 4), k * (card.offsetTop + card.offsetHeight / 4),
+            k * card.offsetWidth / 2, k * card.offsetHeight / 2)
+          : ctx.getImageData(0, 0, canvas.width, canvas.height)
+        return new Uint32Array(pixels.data.buffer).some(pixel => pixel !== 0)
+      }, inFront)).toBe(true),
+    ])
     expect(files).toEqual(opening === 'postmarks' ? [] : [opening])
+    expect(art.sort()).toEqual(opening === 'rain' ? ['beads', 'storm'] : opening === 'lightning' ? ['storm'] : [])
     await page.keyboard.press('Escape')
     await expect(layer).toHaveCount(0)
   })

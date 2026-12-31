@@ -10,6 +10,7 @@ type Cue = keyof typeof interval
 type Motion = 'glide' | 'print'
 type Clip = Cue | Motion | Exclude<Effect, 'postmarks'>
 const all: Clip[] = [...(Object.keys(interval) as Cue[]), 'glide', 'print']
+let firstClip: Clip | undefined
 const last = new Map<Cue, number>()
 let latest: Cue | undefined
 const clips = new Map<Clip, Promise<AudioBuffer | undefined>>()
@@ -87,7 +88,7 @@ function leadIn(name: keyof typeof samples, buffer: AudioBuffer) {
 function prepareSounds(audio: AudioContext, bank = all) {
   for (const name of bank) {
     if (clips.has(name)) continue
-    const loading = fetch('/sounds/' + name + '.mp3')
+    const loading = fetch('/sounds/' + name + '.mp3', { priority: bank === all ? 'auto' : 'high' })
       .then(response => {
         if (!response.ok) throw new Error('Could not load ' + name)
         return response.arrayBuffer()
@@ -149,6 +150,7 @@ function openOutput(activated: boolean) {
     }
     context.onstatechange = outputChanged
   }
+  if (firstClip) prepareSounds(context, [firstClip])
   prepareSounds(context)
   if (opening) outputChanged()
   if (context.state !== 'running') {
@@ -179,13 +181,15 @@ export function disableSounds() {
   clips.clear()
 }
 
-// The footer reads the mute setting later in the same React commit. Start
-// decoding alongside the scene import as soon as it has opened the output.
+// The footer reads the mute setting later in this React commit. Let it
+// fetch the short opening cue before the other sounds if audio is enabled.
 export function prepareOpening(name: Effect) {
-  if (name === 'postmarks' || name === 'tunnel') return
-  queueMicrotask(() => {
-    if (context && !document.hidden) prepareSounds(context, [name])
-  })
+  if (name === 'postmarks' || document.hidden) return
+  if (name === 'tunnel' && document.getElementById('tunnel-arrival')?.dataset.played
+    && !document.querySelector('#tunnel-host > [data-effect]')) return
+  if (context) return prepareSounds(context, [name])
+  firstClip = name
+  queueMicrotask(() => { firstClip = undefined })
 }
 
 // Always join a running animation at the current frame, even if decoding

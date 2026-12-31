@@ -71,17 +71,30 @@ function animate(
   const ctx = canvas.getContext('2d')
   if (!ctx) return
   const paint = create(ctx)
+  const weather = name === 'rain' || name === 'lightning'
+  const foreground = name === 'emoji' || weather
   canvas.dataset.effect = name
   canvas.setAttribute('aria-hidden', 'true')
   Object.assign(canvas.style, {
     position: 'absolute', inset: '0', width: '100%', height: '100%',
-    zIndex: '-1', pointerEvents: 'none',
+    zIndex: foreground ? '1' : '-1', pointerEvents: 'none',
+    maskImage: weather ? 'linear-gradient(#0006 36px, #000 120px)'
+      : name === 'emoji' ? 'linear-gradient(transparent 32px, #000 92px)' : 'none',
   })
   host.appendChild(canvas)
 
+  // Build the cloud layer and both lightning channels before the clock
+  // starts, so their setup time can't eat the first flash.
+  let budget = weather ? 1450000 : 2500000
+  if (!render(0)) {
+    canvas.remove()
+    return
+  }
   const start = performance.now()
   const end = start + duration
   const quiet = sync(start, end)
+  let previous = start
+  let late = 0
   let frame = 0
   let stopped = false
   const timeout = window.setTimeout(stop, duration)
@@ -101,14 +114,11 @@ function animate(
   function escape(event: KeyboardEvent) {
     if (event.key === 'Escape') stop()
   }
-  function draw(now: number) {
+  function render(seconds: number) {
     const width = canvas.clientWidth, height = canvas.clientHeight
     const bounds = host.getBoundingClientRect()
-    if (now >= end || !width || !height || !ctx) return stop()
-    if (bounds.bottom <= 0 || bounds.top >= innerHeight) return stop()
-
-    // Cap the backing store at 2.5 megapixels on Retina screens.
-    const ratio = Math.min(2, window.devicePixelRatio || 1, Math.sqrt(2500000 / (width * height)))
+    if (!width || !height || !ctx || bounds.bottom <= 0 || bounds.top >= innerHeight) return false
+    const ratio = Math.min(2, window.devicePixelRatio || 1, Math.sqrt(budget / (width * height)))
     const w = Math.round(width * ratio), h = Math.round(height * ratio)
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w
@@ -117,13 +127,22 @@ function animate(
     ctx.setTransform(w / width, 0, 0, h / height, 0, 0)
     ctx.clearRect(0, 0, width, height)
     ctx.save()
-    paint(Math.max(0, now - start) / 1000, {
+    paint(seconds, {
       width, height, dark: document.documentElement.dataset.theme === 'dark',
       card: card ? {
         left: card.offsetLeft, top: card.offsetTop, width: card.offsetWidth, height: card.offsetHeight,
       } : { left: width * .35, top: height * .43, width: width * .3, height: height * .14 },
     })
     ctx.restore()
+    return true
+  }
+  function draw(now: number) {
+    // Back off once if the browser is missing consecutive frames. Keep
+    // the cached artwork at full resolution and the sound on its clock.
+    late = now - previous > 50 ? late + 1 : 0
+    if (weather && late === 2) budget = 680000
+    previous = now
+    if (now >= end || !render(Math.max(0, now - start) / 1000)) return stop()
     frame = requestAnimationFrame(draw)
   }
 
@@ -131,6 +150,6 @@ function animate(
   document.addEventListener('keydown', escape)
   document.addEventListener('visibilitychange', stop)
   window.addEventListener('pagehide', stop)
-  draw(start)
+  frame = requestAnimationFrame(draw)
   return stop
 }

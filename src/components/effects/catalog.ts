@@ -2,11 +2,16 @@ export const durations = {
   fireworks: 2500,
   lightning: 1800,
   rain: 2800,
-  emoji: 1700,
-  tunnel: 400,
+  emoji: 2500,
+  tunnel: 3400,
   postmarks: 2200,
 } as const
 export type Effect = keyof typeof durations
+
+export const weatherArt = {
+  storm: '/images/passport/storm.webp',
+  beads: '/images/passport/beads.webp',
+}
 
 // Read by the server when generating the homepage.
 export function configuredEffect(value?: string): Effect | null {

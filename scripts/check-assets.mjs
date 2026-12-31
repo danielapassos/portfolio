@@ -28,6 +28,19 @@ async function checkImage(path, size, fullBleed = false) {
   }
 }
 
+test('Weather textures include a full sky and eight transparent droplets', async () => {
+  const sky = await sharp('public/images/passport/storm.webp').metadata()
+  assert.deepEqual([sky.width, sky.height], [1024, 600])
+  const drops = sharp('public/images/passport/beads.webp')
+  const { width, height } = await drops.metadata()
+  assert.deepEqual([width, height], [8 * 72, 72])
+  const alpha = await drops.extractChannel('alpha').raw().toBuffer()
+  for (let i = 0; i < width; i += height) {
+    assert.ok(alpha[i] < 8)
+    assert.ok(alpha[i + width * 36 + 36] > 40)
+  }
+})
+
 test('Both tunnel surfaces are monochrome with an open center and 80–95% shading', async () => {
   for (const plane of [0, 1]) {
     const { data, info } = await sharp('public/images/passport/tunnel-' + plane + '.webp')

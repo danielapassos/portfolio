@@ -1,7 +1,7 @@
 import sharp from 'sharp'
 import { fileURLToPath } from 'node:url'
 
-// Render the two planes once so a phone can spend the full 400 ms on the reveal.
+// Precompute the shading so the browser can animate the flight with transforms.
 // Depth increases towards the vanishing point. Slightly different twists let
 // the light catch both surfaces as they pass the viewer.
 for (let plane = 0; plane < 2; plane++) {

@@ -5,7 +5,7 @@ import dynamic from 'next/dynamic'
 import { Writing } from '@/components/writing/reading-list'
 import { PortfolioHeader } from '@/components/portfolio-header'
 import { TunnelArrival } from '@/components/effects/arrival'
-import { configuredEffect } from '@/components/effects/catalog'
+import { configuredEffect, weatherArt } from '@/components/effects/catalog'
 import projects from '@/content/work-projects.json'
 import { Building } from '@/components/building'
 import { Work } from '@/components/work'
@@ -45,6 +45,10 @@ export default async function Home() {
   const contributions = await getContributions()
   return (
     <>
+      {(opening === 'lightning' || opening === 'rain') &&
+        <link rel="preload" as="image" href={weatherArt.storm} media="(prefers-reduced-motion: no-preference)" />}
+      {opening === 'rain' &&
+        <link rel="preload" as="image" href={weatherArt.beads} media="(prefers-reduced-motion: no-preference)" />}
       {opening === 'tunnel' && <TunnelArrival />}
       <PortfolioHeader opening={opening}>
         {projects.length > 0 && <Making projects={projects} />}

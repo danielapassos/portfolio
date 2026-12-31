@@ -1,5 +1,4 @@
-// This function also runs directly in the initial HTML. It deliberately has
-// no runtime imports or free variables from the bundle.
+// Also runs in the initial HTML. Keep this function free of runtime imports.
 export function lightTunnel(
   duration: number,
   card?: HTMLElement,
@@ -10,46 +9,88 @@ export function lightTunnel(
   if (motion.matches || document.hidden || !Element.prototype.animate) return
   const theme = document.documentElement.dataset.theme
   const dark = theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
-  const base = dark ? '#000' : '#fff'
-  const stage = document.createElement('div')
+  const stage = document.createElement('canvas')
+  const ctx = stage.getContext('2d')
+  if (!ctx) return
   stage.dataset.effect = 'tunnel'
   stage.setAttribute('aria-hidden', 'true')
-  stage.style.cssText = 'position:fixed;inset:0;overflow:hidden;z-index:100;pointer-events:none'
-  const cover = document.createElement('div')
-  cover.style.cssText = 'position:absolute;inset:0;background:' + base
-  const diameter = Math.ceil(Math.hypot(innerWidth, innerHeight))
-  // The same two greyscale surfaces, inverted in dark mode. The server
-  // embeds them so that a cold cache never turns the tunnel into a cut.
+  stage.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:100;pointer-events:none'
   const planes = [0, 1].map(plane => {
-    const layer = new Image()
-    layer.alt = ''
-    layer.style.cssText = 'position:absolute;top:50%;left:50%;max-width:none;width:' + diameter + 'px;height:' + diameter + 'px;margin:' + (-diameter / 2) + 'px'
-    if (dark) layer.style.filter = 'invert(1)'
-    layer.src = textures?.[plane] || '/images/passport/tunnel-' + plane + '.webp'
-    stage.appendChild(layer)
-    return layer
+    const image = new Image()
+    image.src = textures?.[plane] || '/images/passport/tunnel-' + plane + '.webp'
+    return image
   })
-  stage.appendChild(cover)
+  // The soft greyscale walls need much less resolution than the real ID
+  // behind them. Keep one fixed-size surface even as a fold passes the lens.
+  function resize() {
+    const ratio = Math.min(1, Math.sqrt(480000 / (innerWidth * innerHeight)))
+    stage.width = Math.ceil(innerWidth * ratio)
+    stage.height = Math.ceil(innerHeight * ratio)
+  }
+  resize()
   host.appendChild(stage)
+
   const timing = { duration, fill: 'both' as const }
-  // Start the cover, light, and actual ID together on the first paint.
-  // During parsing, document.timeline.currentTime can still be zero.
   const flight = stage.animate([{ opacity: 1 }, { opacity: 0 }], { ...timing, easing: 'steps(1, end)' })
   const approach = card?.animate([
-    { offset: 0, transform: 'scale(.07)', opacity: 0 },
-    { offset: .5, transform: 'scale(.07)', opacity: 0 },
-    { offset: .62, transform: 'scale(.16)', opacity: .86 },
-    { offset: .73, transform: 'scale(.34)', opacity: 1 },
-    { offset: .81, transform: 'scale(.63)' },
-    { offset: .89, transform: 'scale(.92)' },
-    { offset: .95, transform: 'scale(.99)' },
+    { offset: 0, transform: 'scale(.015)', opacity: 0 },
+    { offset: .78, transform: 'scale(.015)', opacity: 0 },
+    { offset: .835, transform: 'scale(.044)', opacity: .95 },
+    { offset: .868, transform: 'scale(.085)', opacity: 1 },
+    { offset: .90, transform: 'scale(.173)' },
+    { offset: .93, transform: 'scale(.37)' },
+    { offset: .95, transform: 'scale(.605)' },
+    { offset: .97, transform: 'scale(.88)' },
+    { offset: .985, transform: 'scale(.979)' },
     { offset: 1, transform: 'scale(1)' },
   ], timing)
+
+  // The camera and the ID share the document timeline, including before
+  // hydration. Each copy hides the outer seam of the next, smaller copy.
+  let frame = 0
+  function draw() {
+    if (!stage.isConnected || !ctx) return stop()
+    const { width, height } = stage
+    const p = Math.max(0, (Number(flight.currentTime) - 200) / (duration - 200))
+    const travel = p * (3.3 + p * (4.4 + 5.28 * p))
+    const diameter = Math.hypot(width, height)
+    const bend = diameter * .047 * Math.sin(Math.PI * p) ** 2
+    const x = width / 2 + bend * Math.sin(travel * .87)
+    const y = height / 2 + bend * Math.cos(travel * .71) * .61
+    ctx.clearRect(0, 0, width, height)
+    if (p > 0) {
+      for (let depth = 6; depth >= 0; depth--) {
+        const scale = 1.12 * Math.exp(travel - depth * 1.64)
+        const size = diameter * scale
+        if (size < 2 || scale > 21) continue
+        ctx.globalAlpha = Math.min(1, (21 - scale) / 10)
+        for (const [light, image] of planes.entries()) {
+          if (!image.naturalWidth) continue
+          ctx.save()
+          ctx.translate(x, y)
+          ctx.rotate((depth * 127 + travel * (light ? 43 : -29)) * Math.PI / 180)
+          ctx.drawImage(image, -size / 2, -size / 2, size, size)
+          ctx.restore()
+        }
+      }
+    }
+    if (p < .06) {
+      ctx.globalAlpha = 1 - p / .06
+      ctx.fillStyle = 'white'
+      ctx.fillRect(0, 0, width, height)
+    }
+    frame = requestAnimationFrame(draw)
+  }
+  if (dark) stage.style.filter = 'invert(1)'
   flight.onfinish = stop
   flight.oncancel = stop
   function stop() {
     if (!stage.parentNode) return
+    cancelAnimationFrame(frame)
+    window.removeEventListener('resize', resize)
     window.removeEventListener('pagehide', stop)
+    window.removeEventListener('pointerdown', stop)
+    window.removeEventListener('scroll', stop)
     document.removeEventListener('visibilitychange', stop)
     document.removeEventListener('keydown', escape)
     motion.removeEventListener('change', stop)
@@ -58,20 +99,15 @@ export function lightTunnel(
     if (flight.playState === 'running') flight.cancel()
   }
   function escape(event: KeyboardEvent) {
-    if (event.key === 'Escape') stop()
+    if (event.key === 'Escape' || event.key === 'Tab') stop()
   }
   motion.addEventListener('change', stop)
   document.addEventListener('keydown', escape)
   document.addEventListener('visibilitychange', stop)
   window.addEventListener('pagehide', stop)
-
-  cover.animate([{ opacity: 1, offset: .5 }, { opacity: 0, offset: .575 }, { opacity: 0 }], timing)
-  planes.forEach((layer, plane) => {
-    layer.animate([1, 1.045, 1.13, 1.34, 1.71, 2.36, 3.61, 5.85, 9.6, 15, 22].map((scale, i) => ({
-      offset: .5 + i / 20,
-      transform: 'scale(' + Math.min(22, scale ** (1 + plane * .36)) + ') rotate(' + i * i * (plane ? .62 : -.29) + 'deg)',
-      opacity: Math.min(1, (10 - i) / (plane ? 5 : 2)),
-    })), timing)
-  })
+  window.addEventListener('pointerdown', stop)
+  window.addEventListener('scroll', stop)
+  window.addEventListener('resize', resize)
+  draw()
   return flight
 }
