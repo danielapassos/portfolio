@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { runInNewContext } from 'node:vm'
+import { configuredEffect, durations } from '../src/components/effects/catalog.ts'
 import { cardScript, cardStorage, cardVisit, defaultCard, editions, roundStorage } from '../src/components/passport/card-edition.ts'
 import { spread } from '../src/components/passport/stamp-layout.ts'
 import { cardRatio, designs, initial, position, restore, sheet } from '../src/components/passport/sticker-layout.ts'
@@ -20,6 +21,16 @@ const content = name => JSON.parse(readFileSync(new URL('../src/content/' + name
 const originals = content('writing')
 const posts = [...originals, ...content('lead-devrel')]
 const slugs = new Set(posts.map(post => post.slug))
+
+test('the build chooses one known opening or keeps the ordinary ID entrance', () => {
+  for (const value of [undefined, '', '   ', 'none']) assert.equal(configuredEffect(value), null)
+  for (const name of Object.keys(durations)) assert.equal(configuredEffect(' ' + name + ' '), name)
+  for (const value of ['constructor', 'toString', 'rain,emoji', 'unknown']) {
+    assert.throws(() => configuredEffect(value), /PORTFOLIO_OPENING_EFFECT/)
+  }
+  assert.equal(durations.tunnel, 400)
+  assert.equal(durations.fireworks, 2500)
+})
 
 test('PostHog only runs on the portfolio and respects privacy signals', () => {
   assert.ok(canMeasure('danizer.es'))

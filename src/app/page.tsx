@@ -4,6 +4,8 @@ import { site } from '@/lib/site'
 import dynamic from 'next/dynamic'
 import { Writing } from '@/components/writing/reading-list'
 import { PortfolioHeader } from '@/components/portfolio-header'
+import { TunnelArrival } from '@/components/effects/arrival'
+import { configuredEffect } from '@/components/effects/catalog'
 import projects from '@/content/work-projects.json'
 import { Building } from '@/components/building'
 import { Work } from '@/components/work'
@@ -39,10 +41,12 @@ export const metadata: Metadata = {
 export const revalidate = 3600
 
 export default async function Home() {
+  const opening = configuredEffect(process.env.PORTFOLIO_OPENING_EFFECT)
   const contributions = await getContributions()
   return (
     <>
-      <PortfolioHeader>
+      {opening === 'tunnel' && <TunnelArrival />}
+      <PortfolioHeader opening={opening}>
         {projects.length > 0 && <Making projects={projects} />}
         <Building data={contributions} profile={githubProfile(contributions)} />
         <Writing />

@@ -4,10 +4,12 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import type { PointerEvent } from 'react'
 import { ArrowDown, RefreshCw } from 'lucide-react'
 import { track } from '@/lib/analytics'
-import { playCardEntrance, playSound, soundRunning, subscribeSoundOutput } from '@/lib/sounds'
+import { playCardEntrance, playOpening, playSound, prepareOpening, soundRunning, subscribeSoundOutput } from '@/lib/sounds'
 import { IdFront } from './id-front'
 import { cardVisit } from './card-edition'
 import { CardOptions } from './card-options'
+import { play } from '../effects/play'
+import type { Effect } from '../effects/catalog'
 import type { Collection } from '@/lib/stamp-collection'
 import { StampPicker } from '../stamp-picker'
 import { VisaPage } from './visa-page'
@@ -16,7 +18,7 @@ import { Powder, type Brush } from './powder'
 import { Snowfall } from './snowfall'
 import styles from './passport.module.css'
 
-export function Passport({ snow }: { snow: boolean }) {
+export function Passport({ snow, opening }: { snow: boolean, opening: Effect | null }) {
   const [collection, setCollection] = useState<Collection>('Travel')
   const [reverse, setReverse] = useState(false)
   const [cleared, setCleared] = useState(false)
@@ -38,6 +40,11 @@ export function Passport({ snow }: { snow: boolean }) {
 
   useEffect(() => {
     if (location.hash && location.hash !== '#id') return
+    const card = holder.current
+    if (opening && card?.parentElement && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      prepareOpening(opening)
+      return play(opening, card.parentElement, card, playOpening)
+    }
     const unsubscribe = subscribeSoundOutput(onReady)
     function onReady() {
       if (!soundRunning()) return
@@ -46,7 +53,7 @@ export function Passport({ snow }: { snow: boolean }) {
     }
     onReady()
     return unsubscribe
-  }, [])
+  }, [holder, opening])
 
   useEffect(() => {
     function followHash() {

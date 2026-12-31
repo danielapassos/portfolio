@@ -30,7 +30,7 @@ Select a GIF to open the live example or the matching files. Run this repo local
 <samp>[ID cards](#id-cards)               [Postcard studio](#postcard-studio)  [Skier’s backflip](#skiers-backflip)       [Contact dock](#contact-dock)   <br>
 [Passport stamps](#passport-stamps)        [3D buttons](#3d-buttons)       [Contribution calendar](#contribution-calendar)  [Reading receipt](#reading-receipt)<br>
 [Collectible stamps](#collectible-stamps)     [Brushable snow](#brushable-snow)   [Developer funnel](#developer-funnel)       [Sound effects](#sound-effects)  <br>
-[Peelable stickers](#peelable-stickers)</samp>
+[Peelable stickers](#peelable-stickers)       [Opening effects](#opening-effects)</samp>
 
 The [reference notes](docs/references.md) explain what inspired the site and what I discovered later. Open **Credits** under each component for examples and code.
 
@@ -55,6 +55,54 @@ Kai Nair’s portfolio inspired the flip from an ID to passport stamps. I later 
 [Card Flip by David DeSandro](https://3dtransforms.desandro.com/card-flip)\
 [CSS Flip Animation by David Walsh](https://davidwalsh.name/css-flip)\
 [CSS card effects by Simon Goellner](https://github.com/simeydotme/pokemon-cards-css)
+
+</details>
+
+### Opening effects
+
+<a href="src/components/effects/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/components/opening-effects.jpg"><img src="docs/components/opening-effects.gif" width="100%" alt="Fireworks, lightning, rain, an emoji burst, a light tunnel and six postmarks."></picture></a>
+
+To open your homepage through the tunnel, add this line to `.env.local` and restart the dev server.
+
+```dotenv
+PORTFOLIO_OPENING_EFFECT=tunnel
+```
+
+Choose one effect per build by setting the same variable on your host. Leaving it unset or choosing `none` keeps the usual ID entrance. Visitors who prefer reduced motion or follow a link to a specific section skip the opening.
+
+| Setting | What happens | Duration |
+| --- | --- | --- |
+| [`fireworks`](src/components/effects/fireworks.ts) | 29 bursts, including a double heart and a shower of gold | 2.5 s |
+| [`lightning`](src/components/effects/lightning.ts) | Forks meet the corners of the card before the thunder rolls in | 1.8 s |
+| [`rain`](src/components/effects/rain.ts) | Drops bounce off the ID and leave rings on the ground | 2.8 s |
+| [`emoji`](src/components/effects/emoji.ts) | Six pops with a fresh mix of emoji on each visit | 1.7 s |
+| [`tunnel`](src/components/effects/tunnel.ts) | 200 ms of black or white, then 200 ms of accelerating motion straight into the page | 0.4 s |
+| [`postmarks`](src/components/effects/postmarks.ts) | Six city stamps land with a thump of the stamp pad | 2.2 s |
+
+I slowed the tunnel down in the preview so you can see how the ID comes into view. The [homepage](src/components/effects/arrival.tsx) starts the reveal as soon as the ID arrives in the HTML, using the visitor’s saved theme or the system setting on a first visit. You can [change the shading](scripts/render-tunnel.mjs) and run `npm run render:tunnel` to regenerate the two layers.
+
+Fireworks are available year-round in this repo. Each scene respects the [speaker in the footer](#sound-effects). If the browser needs a gesture before it can play audio, the sound joins the animation at the current frame and stays silent once the scene ends.
+
+<details>
+<summary>Use an effect on another page</summary>
+
+To make rain splash off a card, give the stage `position: relative` and `isolation: isolate`, then call [play](src/components/effects/play.ts) from a client component once the stage and its positioned child are mounted.
+
+```ts
+import { play } from '@/components/effects/play'
+import { playOpening } from '@/lib/sounds'
+
+const stop = play('rain', stage, card, playOpening)
+```
+
+You can omit the fourth argument for a silent scene. Call `stop?.()` before replacing a scene or unmounting the stage. The [browser tests](tests/effects.spec.mjs) show how to check timing and reduced motion.
+
+</details>
+
+<details>
+<summary>Credits</summary>
+
+[Opening effects by Dani Bauer](src/components/effects/) with [Sound](public/sounds/) in Codex. Postmarks uses the [Cities illustrations](public/stamps/) and the stamp sound from the passport. [Media terms](NOTICE.md) apply to the sound files.
 
 </details>
 

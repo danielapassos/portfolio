@@ -19,7 +19,7 @@ This repository is a reusable Next.js portfolio. The sample runs locally without
 | Contributions and releases | `src/lib/github.ts`, `src/content/contributions.json` and `src/content/receipts.json` |
 | Postcards and stamps | `src/content/countries.json`, `src/content/clubs.json`, `src/lib/stamp-collection.ts` and `src/components/postcards/` |
 | Asset picker | `public/kit/`, `public/buttons/` and `public/stamps/` |
-| Motion and sound | `src/components/passport/`, `src/components/receipt/`, `src/lib/sounds.ts` and `src/components/sound-toggle.tsx` |
+| Motion and sound | `src/components/effects/`, `src/components/passport/`, `src/components/receipt/`, `src/lib/sounds.ts` and `src/components/sound-toggle.tsx` |
 
 - Search for the example name, domain, handle and social links across the app, accessible descriptions, images, receipt printing code, fallback snapshot and asset gallery. Replace them with the builder’s details. Keep author credits and license notices intact.
 - Use a portrait or illustration cleared for public display. Keep document scans, document numbers, raw photo files, secrets, personal exports and unpublished drafts out of the project. Everything in `public/` and the static output can be downloaded by visitors. Review [reuse terms](NOTICE.md) before shipping.
@@ -51,6 +51,7 @@ This repository is a reusable Next.js portfolio. The sample runs locally without
 
 ### Snow and audio
 
+- For an opening effect, set `PORTFOLIO_OPENING_EFFECT` in `.env.local` or the build environment. Keep selection on the server. The light tunnel runs from the initial HTML, so keep its function self-contained. Use `npm run render:tunnel` if you change the shading formula. Run `npm run test:e2e -- tests/effects.spec.mjs` with the same setting as the optimized build.
 - `snowdrift.ts` measures text after wrapping. `snow-dump.ts` animates the drop. `powder.tsx` replays normalized strokes when `snow-worker.ts` finishes. Keep stroke boundaries, resize handling and the clear button intact. `npm run render:snow` regenerates texture assets only when they need to change.
 - Test the jump with keyboard and pointer, brush before the worker finishes, and verify reduced motion. Sleep or stop animation work offscreen. The speaker lives in the home footer. Sound starts enabled by default and must respect saved mute, browser gesture requirements and hidden tabs. A browser emulator cannot establish physical iPhone Silent Mode behavior.
 

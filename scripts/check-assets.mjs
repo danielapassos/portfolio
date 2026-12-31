@@ -28,6 +28,25 @@ async function checkImage(path, size, fullBleed = false) {
   }
 }
 
+test('Both tunnel surfaces are monochrome with an open center and 80–95% shading', async () => {
+  for (const plane of [0, 1]) {
+    const { data, info } = await sharp('public/images/passport/tunnel-' + plane + '.webp')
+      .raw().toBuffer({ resolveWithObject: true })
+    assert.equal(info.channels, 4)
+    const center = Math.floor(info.height / 2) * info.width + Math.floor(info.width / 2)
+    assert.equal(data[center * 4 + 3], 0)
+    let low = 255, high = 0
+    for (let i = 0; i < data.length; i += 4) {
+      if (data[i + 3] === 0) continue
+      assert.equal(data[i], data[i + 1])
+      assert.equal(data[i], data[i + 2])
+      low = Math.min(low, data[i])
+      high = Math.max(high, data[i])
+    }
+    assert.deepEqual([low, high], [Math.round(.8 * 255), Math.round(.95 * 255)])
+  }
+})
+
 test('Each 3D button has artwork, a unique name and a place in the offline kit', async () => {
   const seen = new Set()
   assert.deepEqual(Object.keys(catalog.buttons), Object.keys(moulds))

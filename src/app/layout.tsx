@@ -20,7 +20,12 @@ export const metadata: Metadata = {
 }
 
 // Set the color preference before the first paint. Reading also works with storage disabled.
-const themeScript = "try{if(localStorage.getItem('danizer-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}"
+const themeScript = `(() => {
+  let mode
+  try { mode = localStorage.getItem('danizer-theme') } catch {}
+  if (mode === 'light' || mode === 'dark') document.documentElement.dataset.theme = mode
+  else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark'
+})()`
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

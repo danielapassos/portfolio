@@ -13,6 +13,7 @@
     "check": "node --test scripts/check-content.mjs scripts/check-assets.mjs",
     "test:e2e": "playwright test",
     "render:snow": "node scripts/render-snow.mjs",
+    "render:tunnel": "node scripts/render-tunnel.mjs",
     "render:buttons": "node scripts/render-buttons.mjs",
     "render:catalog": "node scripts/render-catalog.mjs"
   },

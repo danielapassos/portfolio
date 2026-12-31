@@ -1,3 +1,5 @@
+import type { Effect } from '../components/effects/catalog'
+
 // Milliseconds between strikes. A sweep over the dock or the stamps
 // should sound like individual detents, even with a high polling rate mouse.
 const interval = {
@@ -6,7 +8,7 @@ const interval = {
 }
 type Cue = keyof typeof interval
 type Motion = 'glide' | 'print'
-type Clip = Cue | Motion
+type Clip = Cue | Motion | Exclude<Effect, 'postmarks'>
 const all: Clip[] = [...(Object.keys(interval) as Cue[]), 'glide', 'print']
 const last = new Map<Cue, number>()
 let latest: Cue | undefined
@@ -81,10 +83,9 @@ function leadIn(name: keyof typeof samples, buffer: AudioBuffer) {
   return buffer.duration > samples[name] / 48000 + .01 ? 1105 / 48000 : 0
 }
 
-// The whole bank is small. Decode the landing, hover and scroll effects
-// on the same clock so the first visit to any section is audible.
-function prepareSounds(audio: AudioContext) {
-  for (const name of all) {
+// The base bank covers the normal page. Fetch optional openings individually.
+function prepareSounds(audio: AudioContext, bank = all) {
+  for (const name of bank) {
     if (clips.has(name)) continue
     const loading = fetch('/sounds/' + name + '.mp3')
       .then(response => {
@@ -148,7 +149,7 @@ function openOutput(activated: boolean) {
     }
     context.onstatechange = outputChanged
   }
-  if (clips.size !== all.length) prepareSounds(context)
+  prepareSounds(context)
   if (opening) outputChanged()
   if (context.state !== 'running') {
     const pending = context.resume().catch(() => {})
@@ -176,6 +177,65 @@ function stopOutput() {
 export function disableSounds() {
   stopOutput()
   clips.clear()
+}
+
+// The footer reads the mute setting later in the same React commit. Start
+// decoding alongside the scene import as soon as it has opened the output.
+export function prepareOpening(name: Effect) {
+  if (name === 'postmarks' || name === 'tunnel') return
+  queueMicrotask(() => {
+    if (context && !document.hidden) prepareSounds(context, [name])
+  })
+}
+
+// Always join a running animation at the current frame, even if decoding
+// or browser activation took time. Stopping cancels scheduled hits too.
+export function playOpening(name: Effect, start: number, end: number, hits: number[]) {
+  const clip = name === 'postmarks' ? 'stamp' : name
+  let pending: AudioContext | undefined
+  let stopped = false
+  const voices: AudioBufferSourceNode[] = []
+  function sync() {
+    const audio = context
+    if (!audio || stopped || document.hidden || pending === audio) return
+    prepareSounds(audio, [clip])
+    if (audio.state !== 'running') return
+    pending = audio
+    void clips.get(clip)?.then(buffer => {
+      if (stopped || !buffer || audio !== context || document.hidden || audio.state !== 'running') return
+      const now = performance.now()
+      const delay = buffer.duration > (end - start) / 1000 + .01 ? 1105 / 48000 : 0
+      for (const [i, hit] of hits.entries()) {
+        const remaining = (start - now) / 1000 + hit
+        const offset = delay + Math.max(0, -remaining)
+        const duration = (end - now) / 1000 - Math.max(0, remaining)
+        if (duration < .04 || offset >= buffer.duration) continue
+        const time = audio.currentTime + Math.max(0, remaining)
+        const voice = audio.createBufferSource()
+        const volume = audio.createGain()
+        volume.gain.setValueAtTime(0, time)
+        volume.gain.linearRampToValueAtTime(1, time + .006)
+        volume.gain.setValueAtTime(1, time + duration - .02)
+        volume.gain.linearRampToValueAtTime(0, time + duration)
+        voice.buffer = buffer
+        if (clip === 'stamp') voice.playbackRate.value = .9 + i % 3 * .09
+        voice.connect(volume).connect(audio.destination)
+        voice.start(time, offset, duration)
+        voices.push(voice)
+      }
+    })
+  }
+  const unsubscribe = subscribeSoundOutput(sync)
+  const timer = window.setTimeout(quiet, Math.max(0, end - performance.now()))
+  function quiet() {
+    if (stopped) return
+    stopped = true
+    window.clearTimeout(timer)
+    unsubscribe()
+    for (const voice of voices) voice.stop()
+  }
+  sync()
+  return quiet
 }
 
 // The first load can be slow. Keep the entrance eligible while the card
