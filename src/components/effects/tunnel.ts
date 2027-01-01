@@ -32,8 +32,11 @@ export function lightTunnel(
 
   const timing = { duration, fill: 'both' as const }
   const flight = stage.animate([{ opacity: 1 }, { opacity: 0 }], { ...timing, easing: 'steps(1, end)' })
+  // At a nonzero scale WebKit can paint the card's engravings even at
+  // zero opacity. Start scaling up just before the card comes into view.
   const approach = card?.animate([
-    { offset: 0, transform: 'scale(.015)', opacity: 0 },
+    { offset: 0, transform: 'scale(0)', opacity: 0 },
+    { offset: .77, transform: 'scale(0)', opacity: 0 },
     { offset: .78, transform: 'scale(.015)', opacity: 0 },
     { offset: .835, transform: 'scale(.044)', opacity: .95 },
     { offset: .868, transform: 'scale(.085)', opacity: 1 },
@@ -46,37 +49,52 @@ export function lightTunnel(
   ], timing)
 
   // The camera and the ID share the document timeline, including before
-  // hydration. Each copy hides the outer seam of the next, smaller copy.
+  // hydration. Travel is measured in waves, with a faster pass at each crest.
   let frame = 0
   function draw() {
     if (!stage.isConnected || !ctx) return stop()
     const { width, height } = stage
-    const p = Math.max(0, (Number(flight.currentTime) - 200) / (duration - 200))
-    const travel = p * (3.3 + p * (4.4 + 5.28 * p))
+    const p = Math.min(1, Math.max(0, (Number(flight.currentTime) - 200) / (duration - 200)))
+    const travel = p * (3.7 + p * (6.6 + 8.65 * p))
+    const roll = p * (2.47 + 3.3 * p) + .38 * Math.sin(9 * p)
     const diameter = Math.hypot(width, height)
-    const bend = diameter * .047 * Math.sin(Math.PI * p) ** 2
-    const x = width / 2 + bend * Math.sin(travel * .87)
-    const y = height / 2 + bend * Math.cos(travel * .71) * .61
-    ctx.clearRect(0, 0, width, height)
+    // Bank into the turns, then level out over the real ID.
+    const bank = Math.min(1, (1 - p) * 5)
+    const bend = Math.min(width, height) * .127 * Math.sin(Math.PI * p) ** 2
+    const x = width / 2 + bend * Math.sin(roll * 1.7 + .7)
+    const y = height / 2 + bend * Math.cos(roll * 1.59 + .2)
+    // Keep the page out of the distant opening until the approach.
+    const backdrop = Math.min(1, (.8 - p) * 12)
+    if (backdrop < 1) ctx.clearRect(0, 0, width, height)
+    ctx.fillStyle = 'white'
+    if (backdrop > 0) {
+      ctx.globalAlpha = backdrop
+      ctx.fillRect(0, 0, width, height)
+    }
     if (p > 0) {
-      for (let depth = 6; depth >= 0; depth--) {
-        const scale = 1.12 * Math.exp(travel - depth * 1.64)
+      // Composite back to front. Exponential scale gives each wave the
+      // same perspective and lets us skip ones that have passed the lens.
+      for (let depth = 15; depth >= 0; depth--) {
+        const scale = 1.16 * Math.exp((travel - depth) * .438)
         const size = diameter * scale
-        if (size < 2 || scale > 21) continue
-        ctx.globalAlpha = Math.min(1, (21 - scale) / 10)
-        for (const [light, image] of planes.entries()) {
-          if (!image.naturalWidth) continue
-          ctx.save()
-          ctx.translate(x, y)
-          ctx.rotate((depth * 127 + travel * (light ? 43 : -29)) * Math.PI / 180)
-          ctx.drawImage(image, -size / 2, -size / 2, size, size)
-          ctx.restore()
-        }
+        const image = planes[depth % 2]
+        if (size < 2.5 || scale > 10.5 || !image.naturalWidth) continue
+        const phase = depth * .61 - roll * .8
+        const twist = roll + depth * .425 + .38 * Math.sin(phase + 3.5 * p)
+        const lean = 1 - bank * (.11 + .104 * Math.sin(depth * .68 + p * 10.6))
+        ctx.save()
+        // Offset the peaks so a fully opaque crest passes over a softer one.
+        const pulse = .5 + .5 * Math.cos(2.05 * depth - p * 9.7)
+        ctx.globalAlpha = .93 + .07 * pulse
+        ctx.translate(x + bank * size * .026 * Math.cos(phase), y + bank * size * .021 * Math.sin(phase))
+        ctx.rotate(twist)
+        ctx.scale(1, lean)
+        ctx.drawImage(image, -size / 2, -size / 2, size, size)
+        ctx.restore()
       }
     }
-    if (p < .06) {
-      ctx.globalAlpha = 1 - p / .06
-      ctx.fillStyle = 'white'
+    if (p > 0 && p < .055) {
+      ctx.globalAlpha = 1 - p / .055
       ctx.fillRect(0, 0, width, height)
     }
     frame = requestAnimationFrame(draw)

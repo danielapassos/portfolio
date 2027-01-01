@@ -71,6 +71,11 @@
   transform-origin: 50% calc(50% + clamp(0px, 50svh - 325px, 34px));
   animation: none;
 }
+/* WebKit can rasterize all the stamps behind the front during the zoom.
+   Removing the tunnel on first input restores the back before a flip. */
+:global(#tunnel-host:not(:empty)) ~ :global(#id) .back[aria-hidden=true] {
+  display: none;
+}
 .stageButton {
   display: block;
   width: 100%;

@@ -94,6 +94,15 @@ if (opening === 'tunnel') {
           canvas.width = canvas.height = 160
           const ctx = canvas.getContext('2d', { willReadFrequently: true })
           ctx.filter = getComputedStyle(stage).filter
+          // A composited pixel mixes several waves. Measure each wave's
+          // opacity at draw time, separately from the rendered contrast.
+          const paint = stage.getContext('2d')
+          const opacities = []
+          const draw = paint.drawImage
+          paint.drawImage = function (...args) {
+            opacities.push(this.globalAlpha)
+            return draw.apply(this, args)
+          }
           const frames = []
           let previous
           // Sample the rendered tunnel, including the dark-mode inversion.
@@ -103,8 +112,9 @@ if (opening === 'tunnel') {
             ctx.clearRect(0, 0, 160, 160)
             ctx.drawImage(stage, 0, 0, 160, 160)
             const { data } = ctx.getImageData(0, 0, 160, 160)
-            let low = 255, high = 0, grey = true, change = 0
+            let low = 255, high = 0, grey = true, change = 0, visible = 0
             for (let i = 0; i < data.length; i += 4) {
+              if (data[i + 3] > 0) visible++
               if (data[i + 3] !== 255) continue
               grey &&= data[i] === data[i + 1] && data[i] === data[i + 2]
               low = Math.min(low, data[i])
@@ -112,11 +122,12 @@ if (opening === 'tunnel') {
               if (previous) change += Math.abs(data[i] - previous[i])
             }
             previous = data
-            frames.push({ low, high, grey, change: change / (160 * 160),
+            frames.push({ low, high, grey, visible, change: change / (160 * 160),
               opacity: Number(getComputedStyle(stage).opacity),
               scale: new DOMMatrix(getComputedStyle(card).transform).a })
           }
-          window.samples = { frames, text: stage.textContent }
+          paint.drawImage = draw
+          window.samples = { frames, text: stage.textContent, opacities }
           for (const anim of animations) anim.finish()
         })
         watch.observe(document, { childList: true, subtree: true })
@@ -130,23 +141,26 @@ if (opening === 'tunnel') {
       try {
         await page.goto('/', { waitUntil: 'commit' })
         await page.waitForFunction(() => window.samples, null, { timeout: 10_000 })
-        const { frames, text } = await page.evaluate(() => window.samples)
+        const { frames, text, opacities } = await page.evaluate(() => window.samples)
         expect(text).toBe('')
+        expect(Math.min(...opacities)).toBeCloseTo(.93, 3)
+        expect(Math.max(...opacities)).toBeCloseTo(1, 3)
         expect(frames[0]).toMatchObject({ low: color, high: color, opacity: 1 })
         for (const frame of frames.slice(1, 7)) {
           expect(frame.grey).toBe(true)
-          expect(frame.low).toBeGreaterThanOrEqual(saved ? 202 : 11)
-          expect(frame.high).toBeLessThanOrEqual(saved ? 244 : 53)
-          expect(frame.high - frame.low).toBeGreaterThan(30)
+          expect(frame.visible).toBe(160 * 160)
+          expect(frame.high - frame.low).toBeGreaterThan(150)
         }
         // More light crosses the viewport per frame as the camera accelerates.
         expect(frames[2].change).toBeGreaterThan(.1)
         expect(frames[4].change).toBeGreaterThan(frames[2].change)
         expect(frames[6].change).toBeGreaterThan(frames[4].change)
-        expect(frames[5].scale).toBeLessThan(.05)
+        expect(frames[5].scale).toBe(0)
         expect(frames[7].scale).toBeLessThan(frames[8].scale)
         expect(frames[8].scale).toBeLessThan(frames[9].scale)
-        expect(frames.at(-1)).toMatchObject({ scale: 1, opacity: 0 })
+        expect(frames[7].visible).toBeGreaterThan(frames[8].visible)
+        expect(frames[8].visible).toBeGreaterThan(frames[9].visible)
+        expect(frames.at(-1)).toMatchObject({ scale: 1, opacity: 0, visible: 0 })
         await expect(layers(page)).toHaveCount(0)
         expect(await page.evaluate(() => Boolean(window.hydrated))).toBe(false)
       } finally { allowScripts() }
@@ -157,12 +171,18 @@ if (opening === 'tunnel') {
     })
   }
   test('the tunnel gives way immediately on interaction', async ({ page }) => {
+    const stamps = page.locator('#visas [role="toolbar"][aria-label="Passport stamps"]')
     for (const gesture of [() => page.keyboard.press('Escape'), () => page.mouse.click(16, 180)]) {
-      await visit(page)
+      await page.goto('/', { waitUntil: 'domcontentloaded' })
+      await page.waitForFunction(() => window.hydrated)
       await expect(layers(page)).toHaveCount(1)
+      await expect(stamps).toBeAttached()
+      await expect(stamps).toBeHidden()
       await gesture()
       await expect(layers(page)).toHaveCount(0, { timeout: 700 })
       await expect(page.locator('#visas > div').first()).toHaveCSS('transform', 'none')
+      await page.getByRole('button', { name: 'Flip ID' }).click()
+      await expect(page.getByRole('toolbar', { name: 'Passport stamps' })).toBeVisible()
     }
   })
 }

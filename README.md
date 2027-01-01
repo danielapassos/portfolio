@@ -76,10 +76,10 @@ Choose one effect per build by setting the same variable on your host. Leaving i
 | [`lightning`](src/components/effects/lightning.ts) | Two forks light up the clouds and cut across the ID as the thunder rolls in | 1.8 s |
 | [`rain`](src/components/effects/rain.ts) | Rain splashes off the card as drops collect on the glass and run down the screen | 2.8 s |
 | [`emoji`](src/components/effects/emoji.ts) | 1,152 emoji tumble toward you in 18 bursts with a fresh mix on each visit | 2.5 s |
-| [`tunnel`](src/components/effects/tunnel.ts) | After 200 ms of black or white, the tunnel picks up speed and opens onto the ID | 3.4 s |
+| [`tunnel`](src/components/effects/tunnel.ts) | After 200 ms of black or white, you fly through 16 twisting waves that open onto the ID | 3.4 s |
 | [`postmarks`](src/components/effects/postmarks.ts) | Six city stamps land with a thump of the stamp pad | 2.2 s |
 
-The [tunnel](src/components/effects/arrival.tsx) starts as soon as the browser receives the ID in the HTML. It follows the visitor’s saved theme or their system setting on a first visit. Tap, scroll or press Tab or Escape to skip straight to the page.
+The [tunnel](src/components/effects/arrival.tsx) starts as soon as the browser receives the ID in the HTML. Each wave varies from 93% to 100% opacity as the camera accelerates. The tunnel follows the visitor’s saved theme or their system setting on a first visit. Tap, scroll or press Tab or Escape to skip straight to the page.
 
 To change the lighting, edit the [tunnel shading](scripts/render-tunnel.mjs) or the [clouds and water drops](scripts/render-weather.mjs), then run `npm run render:tunnel` or `npm run render:weather` to rebuild the textures.
 

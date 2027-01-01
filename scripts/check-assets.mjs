@@ -41,22 +41,27 @@ test('Weather textures include a full sky and eight transparent droplets', async
   }
 })
 
-test('Both tunnel surfaces are monochrome with an open center and 80–95% shading', async () => {
+test('Both tunnel waves have a clear opening, feathered edges and contrasting grey folds', async () => {
   for (const plane of [0, 1]) {
     const { data, info } = await sharp('public/images/passport/tunnel-' + plane + '.webp')
       .raw().toBuffer({ resolveWithObject: true })
     assert.equal(info.channels, 4)
     const center = Math.floor(info.height / 2) * info.width + Math.floor(info.width / 2)
     assert.equal(data[center * 4 + 3], 0)
-    let low = 255, high = 0
+    assert.equal(data[3], 0)
+    let low = 255, high = 0, feathered = 0
     for (let i = 0; i < data.length; i += 4) {
       if (data[i + 3] === 0) continue
       assert.equal(data[i], data[i + 1])
       assert.equal(data[i], data[i + 2])
-      low = Math.min(low, data[i])
-      high = Math.max(high, data[i])
+      if (data[i + 3] < 255) feathered++
+      else {
+        low = Math.min(low, data[i])
+        high = Math.max(high, data[i])
+      }
     }
-    assert.deepEqual([low, high], [Math.round(.8 * 255), Math.round(.95 * 255)])
+    assert.ok(feathered > info.width * info.height * .05)
+    assert.ok(high - low > 180)
   }
 })
 
