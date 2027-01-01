@@ -5,15 +5,17 @@ import dynamic from 'next/dynamic'
 import { Writing } from '@/components/writing/reading-list'
 import { PortfolioHeader } from '@/components/portfolio-header'
 import { TunnelArrival } from '@/components/effects/arrival'
-import { configuredEffect, weatherArt } from '@/components/effects/catalog'
+import { weatherArt } from '@/components/effects/catalog'
 import projects from '@/content/work-projects.json'
 import { Building } from '@/components/building'
-import { Work } from '@/components/work'
+import { HomeEditions } from '@/components/editions/home'
+import { homeMode, opening } from '@/components/editions/config'
+import { experience, Work } from '@/components/work'
 import { SiteFooter } from '@/components/site-footer'
 import { ReceiptRoll } from '@/components/receipt/receipt-roll'
 import { ticket } from '@/components/receipt/ticket'
 import { getContributions, githubProfile } from '@/lib/github'
-import { readingReceipt } from '@/lib/posts'
+import { posts, readingReceipt } from '@/lib/posts'
 
 const Making = dynamic(() => import('@/components/making'))
 
@@ -41,9 +43,22 @@ export const metadata: Metadata = {
 export const revalidate = 3600
 
 export default async function Home() {
-  const opening = configuredEffect(process.env.PORTFOLIO_OPENING_EFFECT)
   const contributions = await getContributions()
-  return (
+  const making = projects.length > 0 && <Making projects={projects} />
+  const calendar = { data: contributions, profile: githubProfile(contributions) }
+  const building = <Building {...calendar} />
+  const sections = (
+    <>
+      {building}
+      <Writing />
+    </>
+  )
+  const footer = (
+    <ReceiptRoll items={readingReceipt} fallback={ticket(readingReceipt)}>
+      <SiteFooter home />
+    </ReceiptRoll>
+  )
+  const original = (
     <>
       {(opening === 'lightning' || opening === 'rain') &&
         <link rel="preload" as="image" href={weatherArt.storm} media="(prefers-reduced-motion: no-preference)" />}
@@ -51,14 +66,22 @@ export default async function Home() {
         <link rel="preload" as="image" href={weatherArt.beads} media="(prefers-reduced-motion: no-preference)" />}
       {opening === 'tunnel' && <TunnelArrival />}
       <PortfolioHeader opening={opening}>
-        {projects.length > 0 && <Making projects={projects} />}
-        <Building data={contributions} profile={githubProfile(contributions)} />
-        <Writing />
+        {making}
+        {sections}
         <Work />
       </PortfolioHeader>
-      <ReceiptRoll items={readingReceipt} fallback={ticket(readingReceipt)}>
-        <SiteFooter home />
-      </ReceiptRoll>
+      {footer}
     </>
+  )
+  if (homeMode === 'original') return original
+  const stories = posts.map(({ title, href }) => ({ title, href }))
+  return (
+    <HomeEditions
+      mode={homeMode}
+      profile={{ name: 'Dani Bauer', roles: experience, stories }}
+      activity={<Building {...calendar} terminal />}
+    >
+      {original}
+    </HomeEditions>
   )
 }

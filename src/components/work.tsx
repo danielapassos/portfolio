@@ -27,6 +27,8 @@ const jobs = [
   ['Reebok CrossFit', 'Content Strategist', <SiReebok key="reebok" />],
 ] as const
 
+export const experience = jobs.map(([company, title]) => ({ company, title }))
+
 export function Work() {
   return (
     <>

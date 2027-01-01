@@ -10,7 +10,7 @@ async function visit(page) {
   const heard = await observeAudio(page)
   const speaker = page.getByRole('button', { name: 'Sound effects' })
   const ready = page.waitForResponse(response => response.url().endsWith('/sounds/foil.mp3'))
-  await page.goto('/')
+  await page.goto('/#id')
   await ready
   await expect(speaker).toHaveAttribute('title', 'Start sound effects')
   await expect(speaker).toHaveAttribute('aria-pressed', 'false')

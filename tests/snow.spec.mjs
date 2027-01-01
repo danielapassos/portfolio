@@ -20,7 +20,7 @@ async function stroke(page, fromX, toX, y) {
 }
 
 test('one more pixel triggers the final gust', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/#id')
   await page.waitForFunction(selector => document.querySelector(selector + ' canvas')?.width === 1440 &&
     document.querySelector(selector + ' canvas').style.opacity === '1', layer)
   await settle(page, 1440, 721)
@@ -74,7 +74,7 @@ for (const [width, height, preview] of [[720, 900, 360], [390, 844, 260]]) {
   test('two swipes keep their gap at ' + width + 'px', async ({ page }) => {
     await page.setViewportSize({ width, height })
     await page.addInitScript(holdSnow)
-    await page.goto('/')
+    await page.goto('/#id')
     await page.waitForFunction(() => window.snowTest.ready())
     const box = await page.locator('#snow h1').boundingBox()
     const top = Math.round(box.y + box.height / 2 - height * .46)

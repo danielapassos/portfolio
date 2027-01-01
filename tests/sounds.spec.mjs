@@ -8,7 +8,7 @@ test('a fresh reload plays the card and the first snow drop before any click', a
   // A cold download can outlast the old 1500 ms cutoff for the first cue.
   const heard = await observeAudio(page, 1950)
   const loading = page.waitForResponse(response => response.url().endsWith('/sounds/foil.mp3'))
-  await page.goto('/', { waitUntil: 'domcontentloaded' })
+  await page.goto('/#id', { waitUntil: 'domcontentloaded' })
   await loading
   // An early hover shares the opening sound while the file is decoding.
   await page.locator('[aria-describedby="card-content"]').hover()
@@ -40,7 +40,7 @@ test('a tiny scroll before the first measurement keeps the snow drop armed', asy
       }
     }
   })
-  await page.goto('/')
+  await page.goto('/#id')
   await page.waitForFunction(() => Boolean(window.measureSnow))
   await expect.poll(heard).toContain('foil.mp3')
   await page.evaluate(async () => {
@@ -57,7 +57,7 @@ test('a tiny scroll before the first measurement keeps the snow drop armed', asy
 })
 
 test('muted reloads skip audio requests and the first tap can turn sound back on', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/#id')
   const speaker = page.getByRole('button', { name: 'Sound effects' })
   await expect(speaker).toHaveAttribute('aria-pressed', 'true')
   await speaker.click()

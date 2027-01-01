@@ -58,6 +58,12 @@ Kai Nair’s portfolio inspired the flip from an ID to passport stamps. I later 
 
 </details>
 
+### Homepage skins
+
+The first visit picks the ID or the [1984 computer](src/components/editions/terminal.tsx) at random. Refreshing draws the other one. Following a direct link such as `/#visas` always opens the matching section of the ID. To pin the homepage, set `PORTFOLIO_EDITION=original` or `PORTFOLIO_EDITION=terminal` in `.env.local` and restart the dev server. The default is `rotate`.
+
+On the computer, press 1–4 to open work history, the contribution calendar, recent writing or contact. Press the same key again or Escape to close a section. The calendar shares the ID’s data. Use the arrow keys to inspect a square. On a narrow screen, turning the phone sideways puts the menu to the left of the text.
+
 ### Opening effects
 
 <a href="src/components/effects/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/components/opening-effects.jpg"><img src="docs/components/opening-effects.webp" width="100%" alt="Six homepage openings show fireworks behind the card, lightning, rain and emoji in front, a tunnel opening onto the ID and six postmarks."></picture></a>
@@ -68,7 +74,7 @@ To open your homepage through the tunnel, add this line to `.env.local` and rest
 PORTFOLIO_OPENING_EFFECT=tunnel
 ```
 
-Choose one effect per build by setting the same variable on your host. Leaving it unset or choosing `none` keeps the usual ID entrance. Visitors who prefer reduced motion or follow a link to a specific section skip the opening.
+Choose one effect per build by setting the same variable on your host. An opening effect pins the ID for that build. Leave it unset or choose `none` to use the homepage setting above. Visitors who prefer reduced motion or follow a link to a specific section skip the opening.
 
 | Setting | What happens | Duration |
 | --- | --- | --- |

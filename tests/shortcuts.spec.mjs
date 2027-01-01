@@ -8,7 +8,7 @@ async function visit(page, lucky) {
     Math.random = () => lucky ? random() * .16 : .25 + random() * .75
     window.restoreDraw = () => { Math.random = random }
   }, lucky)
-  await page.goto('/')
+  await page.goto('/#id')
   await page.waitForFunction(() => document.querySelector('#snow canvas')?.style.opacity === '1')
   await page.evaluate(() => window.restoreDraw())
 }

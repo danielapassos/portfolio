@@ -64,13 +64,17 @@ export const cardScript = `(() => {
   }
 
   // Paint the first ID immediately. Hydration must not spend another draw.
-  let preselected = location.pathname === '/'
+  function onCardPage() {
+    const mode = document.documentElement.dataset.edition
+    return location.pathname === '/' && (!mode || mode === 'original')
+  }
+  let preselected = onCardPage()
   if (preselected) draw()
   window.addEventListener(${JSON.stringify(cardVisit)}, () => {
     if (!preselected) draw()
     preselected = false
   })
   window.addEventListener('pageshow', event => {
-    if (event.persisted && location.pathname === '/') draw()
+    if (event.persisted && onCardPage()) draw()
   })
 })()`

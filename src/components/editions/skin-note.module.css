@@ -1,0 +1,22 @@
+.note {
+  margin: 0;
+  width: 100%;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  color: var(--muted, #696969);
+  font-size: 8px;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 12px;
+  text-align: center;
+  text-transform: none;
+  pointer-events: none;
+  -webkit-text-size-adjust: 100%;
+}
+.note[data-skin-note="terminal"] {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 2%;
+  padding: 0;
+  color: var(--phosphor);
+  text-shadow: 0 0 3px #65ff8466;
+}

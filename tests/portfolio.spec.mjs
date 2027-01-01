@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises'
 const button = (page, name) => page.getByRole('button', { name, exact: true })
 
 test('changing the face keeps the sticker and the same 23 stamps', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/#id')
   await expect(page.locator('html')).toHaveAttribute('data-card', /^(ltu|rg|cin|classic)$/)
   await button(page, 'Stickers').click()
   await button(page, 'Airplane').press('Enter')
@@ -34,7 +34,7 @@ test('changing the face keeps the sticker and the same 23 stamps', async ({ page
 })
 
 test('the homepage links to the open-source repo and keeps the speaker in the footer', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/#id')
   const header = page.getByRole('banner')
   const footer = page.getByRole('contentinfo')
   const fork = header.getByRole('link', { name: 'Fork portfolio on GitHub' })
@@ -54,7 +54,7 @@ test('a phone can mute, skip the animation and clear the snow', async ({ browser
     isMobile: true, reducedMotion: 'reduce',
   })
   try {
-    await page.goto('/')
+    await page.goto('/#id')
     const audio = button(page, 'Sound effects')
     await page.waitForFunction(() => document.querySelector('#snow canvas')?.style.opacity === '1')
     await button(page, 'Flip ID').tap()

@@ -6,6 +6,7 @@ import { observeAudio } from './observe-audio.mjs'
 // Build and run with the same environment. An ordinary build has no overlay.
 if (existsSync('.env.local')) loadEnvFile('.env.local')
 const opening = process.env.PORTFOLIO_OPENING_EFFECT?.trim() || 'none'
+const cardPage = opening === 'none' ? '/#id' : '/'
 const override = opening === 'rain' ? 'emoji' : 'rain'
 const layers = page => page.locator('[data-effect]')
 const played = page => page.evaluate(() => window.openings)
@@ -29,7 +30,7 @@ test.beforeEach(async ({ page }) => {
   })
 })
 
-async function visit(page, url = '/') {
+async function visit(page, url = cardPage) {
   await page.goto(url)
   await page.waitForFunction(() => window.hydrated)
   await expect(page.getByRole('button', { name: 'Flip ID' })).toBeVisible()
@@ -47,7 +48,7 @@ test('only the build setting can select an entrance, and the ID stays interactiv
   page.on('request', request => {
     if (request.url().includes('/sounds/')) files.push(request.url())
   })
-  await visit(page, '/?effect=' + override)
+  await visit(page, '/?effect=' + override + (opening === 'none' ? '#id' : ''))
   const expected = opening === 'none' ? [] : [{ name: opening, hidden: 'true', pointer: 'none' }]
   await expect.poll(() => played(page)).toEqual(expected)
   await expect(page.getByRole('button', { name: /^(Effects|Replay |Copy link to )/ })).toHaveCount(0)

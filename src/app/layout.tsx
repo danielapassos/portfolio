@@ -1,4 +1,6 @@
 import './globals.css'
+import { homeScript } from '@/components/editions/selection'
+import { homeMode } from '@/components/editions/config'
 import { site } from '@/lib/site'
 import { cardScript } from '@/components/passport/card-edition'
 import localFont from 'next/font/local'
@@ -30,7 +32,7 @@ const themeScript = `(() => {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: cardScript + ';' + themeScript }} /></head>
+      <head><script dangerouslySetInnerHTML={{ __html: homeScript(homeMode) + cardScript + ';' + themeScript }} /></head>
       <body className={[geist.variable, mono.variable, terminal.variable, pencil.variable, 'antialiased'].join(' ')}>
         {children}
         {process.env.VERCEL && process.env.ENABLE_VERCEL_ANALYTICS === 'true' && <Analytics />}

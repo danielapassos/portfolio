@@ -8,7 +8,7 @@ const button = (page, name) => page.getByRole('button', { name, exact: true })
 test.use({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', deviceScaleFactor: 1 })
 
 test('a visitor can pin any ID, reload, and switch shuffle back on', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/#id')
   const menu = button(page, 'Card settings')
   const toggle = page.getByRole('switch', { name: 'Shuffle on refresh' })
   await menu.click()
@@ -44,7 +44,7 @@ test('a visitor can pin any ID, reload, and switch shuffle back on', async ({ pa
 
 test('the coffee album fits a short phone and supports tap and keyboard enlargement', async ({ page }) => {
   await page.setViewportSize({ width: 478, height: 565 })
-  await page.goto('/')
+  await page.goto('/#id')
   await button(page, 'Flip ID').click()
   const picker = page.getByRole('group', { name: 'Stamp collection' })
   await expect(picker.getByRole('button')).toHaveCount(7)
@@ -69,7 +69,7 @@ test('the coffee album fits a short phone and supports tap and keyboard enlargem
 })
 
 test('all seven stamp albums can share a postcard', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/#id')
   await button(page, 'Flip ID').click()
   const stamps = page.getByRole('toolbar', { name: 'Passport stamps' }).getByRole('button')
   for (const id of ['Clubs', 'Vintage', 'Post', 'Labels', 'Retro', 'Coffee']) {

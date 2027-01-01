@@ -105,3 +105,23 @@
   .controls button { min-width: 30px; padding-inline: 3px; }
   .caption { font-size: 10px; }
 }
+
+/* The CRT uses the same daily levels as the paper calendar. */
+.terminal .chart { gap: clamp(1px, .2em, 3px); }
+.terminal .chart:focus-visible { outline: 1px dashed currentColor; outline-offset: .26em; }
+.terminal .cell {
+  border-radius: 0;
+  background: currentColor;
+  transition: none;
+}
+.terminal .cell[data-level='0'] { background: #20372a; }
+.terminal .cell[data-level='1'] { background: #3a8152; }
+.terminal .cell[data-level='2'] { background: #5dbd78; }
+.terminal .cell[data-level='3'] { background: #80ef99; }
+.terminal .cell[data-level='4'] { background: #cdffd5; box-shadow: 0 0 .22em #76ff93a8; }
+.terminal .cell[data-active='true'] {
+  outline: 1px solid #0d2618;
+  background: white;
+  box-shadow: 0 0 .4em #82ff91;
+  scale: 1.42;
+}

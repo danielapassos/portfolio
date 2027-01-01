@@ -10,7 +10,7 @@
     "build:site": "node scripts/export-site.mjs",
     "start": "next start",
     "lint": "eslint src",
-    "check": "node --test scripts/check-content.mjs scripts/check-assets.mjs",
+    "check": "node --test scripts/check-editions.mjs scripts/check-content.mjs scripts/check-assets.mjs",
     "test:e2e": "playwright test",
     "render:snow": "node scripts/render-snow.mjs",
     "render:tunnel": "node scripts/render-tunnel.mjs",

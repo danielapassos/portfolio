@@ -18,6 +18,7 @@ The following font files retain their original licenses and copyright notices.
 
 - [Geist and Geist Mono](src/app/fonts/Geist-OFL.txt), SIL Open Font License 1.1
 - [Caveat](src/app/fonts/Caveat-OFL.txt), SIL Open Font License 1.1
+- [Inter](src/app/fonts/Inter-OFL.txt), SIL Open Font License 1.1
 - [Instrument Serif](src/app/fonts/InstrumentSerif-OFL.txt), SIL Open Font License 1.1
 - [IBM Plex Mono](src/app/fonts/IBMPlexMono-OFL.txt), SIL Open Font License 1.1
 - [Inconsolata](src/app/fonts/Inconsolata-OFL.txt), SIL Open Font License 1.1
