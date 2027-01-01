@@ -38,7 +38,7 @@ test('fresh visits use a full round and do not spend a second draw on hydration'
     }
     if (which === 'original') await expect(page.getByRole('button', { name: 'Flip ID' })).toBeVisible()
     else await expect(page.locator('[data-layout="' + which + '"]')).toBeVisible()
-    const note = page.getByText('Refresh to see more site skins.', { exact: true })
+    const note = page.getByText('Refresh page to test another skin for this site :)', { exact: true })
     await expect(note).toBeVisible()
     await expect(note).toHaveCSS('font-size', '8px')
     await expect(note).toHaveCSS('font-family', /Inter/i)
